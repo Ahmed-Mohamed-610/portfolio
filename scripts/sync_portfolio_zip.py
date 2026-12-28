@@ -2,6 +2,8 @@
 
 The original compiled MediTrack demo and legacy asset paths are preserved; the
 canonical CV and portrait are copied byte-for-byte. No network or build needed.
+The compiled dart2js CanvasKit build needs regular and Chromium CanvasKit;
+unused alternate WASM renderers and debugging symbols are omitted.
 """
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
@@ -15,14 +17,22 @@ files = {name: root / name for name in (
     "projects.js", "release-data.js", "mark.svg", "README.md", "Ahmed_Khater_CV.pdf"
 )}
 files.update({"tests/"+name: root / name for name in (
-    "portfolio-selection.test.cjs",
+    "portfolio-selection.test.cjs", "portfolio-browser.test.cjs",
 )})
 for f in (root / "assets").rglob("*"):
     if f.is_file():
         files[f.relative_to(root).as_posix()] = f
+def obsolete(name):
+    if name == "assets/aws-local-tests.txt" or name.startswith("assets/projects/"):
+        return True
+    if name.startswith("demos/meditrack/canvaskit/"):
+        tail = name.removeprefix("demos/meditrack/canvaskit/")
+        return tail.endswith(".symbols") or tail.startswith(("skwasm", "wimp", "webparagraph/"))
+    return False
+
 with ZipFile(archive) as original, ZipFile(temp,"w",compression=ZIP_DEFLATED,compresslevel=6) as output:
     for info in original.infolist():
-        if info.filename not in files:
+        if info.filename not in files and not obsolete(info.filename):
             output.writestr(info,original.read(info))
     for name, file in sorted(files.items()):
         output.write(file,name)

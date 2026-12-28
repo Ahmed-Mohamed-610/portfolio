@@ -35,10 +35,11 @@ function cards() {
         ${p.image ? `<span class="visual authentic"><img loading="lazy" decoding="async" alt="${esc(txt(p.name))}" src="${report(p)}"></span>` : `<span class="visual text-evidence"><strong dir="ltr">${p.metric}</strong><span>${L('Verified test / evaluation summary','ملخص اختبارات أو تقييم فعلي')}</span></span>`}
         <span class="desc"><small dir="ltr">${p.tool}</small><span class="evidence-mark">${txt(p.evidence)}</span>${release? `<span class="release-mark">${txt(release.state)}</span>`:""}<strong>${txt(p.name)}</strong><span>${txt(p.question)}</span><span class="card-metric"><bdi>${p.metric}</bdi> · ${txt(p.caption)}</span><span class="more">${L('Read case study','اقرأ دراسة الحالة')}</span></span>
       </button>
-      <div class="project-repo-row">${release?.github ? `<a class="github-project" href="${release.github}" target="_blank" rel="noopener" aria-label="${L('View GitHub repository for','عرض مستودع GitHub لمشروع')} ${txt(p.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-14-4 16"/></svg><span>${L('View source on GitHub','عرض الكود على GitHub')}</span></a>` : `<span class="repo-pending">${L('Source not yet published','المصدر لم يُنشر بعد')}</span>`}${release?.demo ? `<a class="github-project live-project" href="${esc(release.demo)}" target="_blank" rel="noopener noreferrer">${L('Live demo','عرض مباشر')} ↗</a>` : ''}</div>
+      <div class="project-repo-row">${release?.github ? `<a class="github-project" href="${release.github}" target="_blank" rel="noopener" aria-label="${L('View GitHub repository for','عرض مستودع GitHub لمشروع')} ${txt(p.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-14-4 16"/></svg><span>${L('View source on GitHub','عرض الكود على GitHub')}</span></a>` : release?.publication ? `<a class="github-project publication-project" href="${esc(release.publication)}" target="_blank" rel="noopener noreferrer">${L('View team post on LinkedIn','عرض منشور الفريق على LinkedIn')} ↗</a>` : `<span class="repo-pending">${L('Source not available','المصدر غير متاح')}</span>`}${release?.gallery?.length ? `<button type="button" class="github-project dashboard-project" data-gallery-key="${projects.indexOf(p)}">${L('View dashboard pages','عرض صفحات لوحة البيانات')} ↗</button>` : ''}${release?.demo ? `<a class="github-project live-project" href="${esc(release.demo)}" target="_blank" rel="noopener noreferrer">${L('Live demo','عرض مباشر')} ↗</a>` : ''}</div>
     </article>`;
   }).join('');
   all('.card').forEach(b => b.onclick = () => { openedFrom = b; openCase(projects[b.dataset.key]); });
+  all('[data-gallery-key]').forEach(b => b.onclick = () => { openedFrom = b; openCase(projects[b.dataset.galleryKey]); $('.dashboard-gallery')?.scrollIntoView({block:'start'}); });
 }
 function filters() {
   const visibleGroups = groups.filter(([id]) => !id || projects.some(p => p.group===id || p.groups?.includes(id)));
@@ -60,10 +61,12 @@ function openCase(p) {
   $("#detail").innerHTML = `<small dir="ltr">${p.tool}</small><h2 id="title">${txt(p.name)}</h2><p class="evidence-detail">${txt(p.evidence)}</p><p>${txt(p.question)}</p><h3>${L('Approach','المنهجية')}</h3><p>${txt(p.approach)}</p><h3>${L('Result','النتيجة')}</h3><p>${txt(p.result)}</p>`;
   const release=releaseFor(p);
   if (release) {
-    $("#detail").insertAdjacentHTML('beforeend',`<section class="release-panel"><small>${txt(release.state)}</small><h3>${L('Updated edition & verification','النسخة المحدثة والتحقق')}</h3><p>${txt(release.changes)}</p><h4>${L('What was checked','ما تم اختباره')}</h4><p>${txt(release.checks)}</p><div class="release-actions">${release.demo? `<a href="${release.demo}" class="release-demo">${L('Try interactive companion','جرّب التطبيق التفاعلي')}</a>`:''}${release.github? `<a href="${release.github}" target="_blank" rel="noopener">${L('View public GitHub edition, README & run commands','عرض نسخة GitHub العامة وREADME وأوامر التشغيل')}</a>`:''}${release.source? `<a href="${release.source}" target="_blank" rel="noopener">${L('Original archived source','أرشيف الكود الأصلي')}</a>`:''}${release.original? `<a href="assets/${release.original}" target="_blank" rel="noopener">${L('Original interface screenshot','لقطة الواجهة الأصلية')}</a>`:''}${release.evaluation? `<a href="assets/${release.evaluation}" target="_blank" rel="noopener">${L('Actual model evaluation chart','رسم تقييم النموذج الفعلي')}</a>`:''} ${release.testLog? `<a href="assets/${esc(release.testLog)}" target="_blank" rel="noopener">${L('Actual local test log','سجل الاختبارات المحلية الفعلي')}</a>`:''}${release.historicalImage? `<a href="assets/${esc(release.historicalImage)}" target="_blank" rel="noopener">${L('Earlier interface screenshot','لقطة سابقة للواجهة')}</a>`:''}${release.mobileImage? `<a href="assets/${esc(release.mobileImage)}" target="_blank" rel="noopener">${L('Current mobile screenshot','لقطة الهاتف الحالية')}</a>`:''}${release.resultImage? `<a href="assets/${release.resultImage}" target="_blank" rel="noopener">${L('Actual result screen','لقطة شاشة النتيجة الفعلية')}</a>`:''}</div></section>`);
+    $("#detail").insertAdjacentHTML('beforeend',`<section class="release-panel"><small>${txt(release.state)}</small><h3>${L('Updated edition & verification','النسخة المحدثة والتحقق')}</h3><p>${txt(release.changes)}</p><h4>${L('What was checked','ما تم اختباره')}</h4><p>${txt(release.checks)}</p><div class="release-actions">${release.demo? `<a href="${release.demo}" class="release-demo">${L('Try interactive companion','جرّب التطبيق التفاعلي')}</a>`:''}${release.github? `<a href="${release.github}" target="_blank" rel="noopener">${L('View public GitHub edition, README & run commands','عرض نسخة GitHub العامة وREADME وأوامر التشغيل')}</a>`:''}${release.publication? `<a href="${esc(release.publication)}" target="_blank" rel="noopener noreferrer">${L('Public team post and attribution','منشور الفريق العام ونسبة العمل')}</a>`:''}${release.dashboard? `<a href="${esc(release.dashboard)}" target="_blank" rel="noopener noreferrer">${L('Dashboard link from team post','رابط لوحة البيانات من منشور الفريق')}</a>`:''}${release.source? `<a href="${release.source}" target="_blank" rel="noopener">${L('Original archived source','أرشيف الكود الأصلي')}</a>`:''}${release.original? `<a href="assets/${release.original}" target="_blank" rel="noopener">${L('Original interface screenshot','لقطة الواجهة الأصلية')}</a>`:''}${release.evaluation? `<a href="assets/${release.evaluation}" target="_blank" rel="noopener">${L('Actual model evaluation chart','رسم تقييم النموذج الفعلي')}</a>`:''} ${release.testLog? `<a href="assets/${esc(release.testLog)}" target="_blank" rel="noopener">${L('Actual local test log','سجل الاختبارات المحلية الفعلي')}</a>`:''}${release.historicalImage? `<a href="assets/${esc(release.historicalImage)}" target="_blank" rel="noopener">${L('Earlier interface screenshot','لقطة سابقة للواجهة')}</a>`:''}${release.mobileImage? `<a href="assets/${esc(release.mobileImage)}" target="_blank" rel="noopener">${L('Current mobile screenshot','لقطة الهاتف الحالية')}</a>`:''}${release.resultImage? `<a href="assets/${release.resultImage}" target="_blank" rel="noopener">${L('Actual result screen','لقطة شاشة النتيجة الفعلية')}</a>`:''}</div></section>`);
     if ($('.release-demo')) $('.release-demo').onclick=()=>dialog.close();
   }
-  if (p.image) $("#detail").insertAdjacentHTML('beforeend',`<figure><a rel="noopener" target="_blank" href="${report(p)}"><img src="${report(p)}" alt="${esc(txt(p.name))}">${L('Open screenshot / output / evaluation','افتح لقطة التشغيل أو الناتج أو التقييم')}</a><figcaption>${txt(p.evidence)}</figcaption></figure>`);
+  if (release?.gallery?.length) {
+    $("#detail").insertAdjacentHTML('beforeend',`<section class="dashboard-gallery"><h3>${L('Published team dashboard screenshots','لقطات منشورة للوحة الفريق')}</h3><p>${L('Constructed dataset; not real patient records or verified operational outcomes. Click any view for the original report image.','مجموعة بيانات مصممة؛ لا تمثل سجلات مرضى حقيقية أو نتائج تشغيلية مثبتة. اضغط على أي صفحة لعرض اللقطة الأصلية.')}</p><div class="dashboard-gallery-grid">${release.gallery.map(view=>`<a href="assets/${esc(view.image)}" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/${esc(view.image)}" alt="${esc(txt(view.label))}"><span>${esc(txt(view.label))} ↗</span></a>`).join('')}</div></section>`);
+  } else if (p.image) $("#detail").insertAdjacentHTML('beforeend',`<figure><a rel="noopener" target="_blank" href="${report(p)}"><img src="${report(p)}" alt="${esc(txt(p.name))}">${L('Open screenshot / output / evaluation','افتح لقطة التشغيل أو الناتج أو التقييم')}</a><figcaption>${txt(p.evidence)}</figcaption></figure>`);
   dialog.showModal(); dialog.scrollTop = 0;
 }
 $("#close").onclick = () => dialog.close();
@@ -80,26 +83,87 @@ dialog.onclick = (e) => {
 function journey() {
   const training = [
     [
-      L("Training","تدريب"),
-      L("Data Analysis Training","تدريب تحليل البيانات"),
-      L("Digital Egypt Pioneers Initiative (DEPI)","مبادرة رواد مصر الرقمية (DEPI)"),
-      L("Data analytics","تحليل البيانات"),
-      L("I practiced data preparation and modeling with Power Query and Power Pivot, and explored dashboard building in Excel and Power BI.","تدرّبت على تجهيز البيانات ونمذجتها باستخدام Power Query وPower Pivot، وتعرّفت على تصميم لوحات البيانات في Excel وPower BI.")
+      L("Aug – Dec 2026", "أغسطس – ديسمبر ٢٠٢٦"),
+      L("HCIA-AI V4.0 Course (Self-Paced Training)", "برنامج HCIA-AI V4.0 (تعلم ذاتي)"),
+      L("Huawei ICT Academy-Egypt", "أكاديمية هواوي لتكنولوجيا المعلومات والاتصالات – مصر"),
+      L("Alexandria · Remote", "الإسكندرية · عن بُعد"),
+      L("Completed coursework covering AI fundamentals, machine learning, development frameworks and Huawei AI tools; this was course completion, not a professional HCIA exam certification.", "أكملت دورة في أساسيات الذكاء الاصطناعي وتعلّم الآلة وأطر التطوير وأدوات هواوي؛ شهادة إتمام دورة وليست شهادة اجتياز امتحان HCIA المهني."),
     ],
     [
-      L("Training","تدريب"),
-      L("AI & Machine Learning Training","تدريب الذكاء الاصطناعي وتعلّم الآلة"),
-      L("Information Technology Institute (ITI)","معهد تكنولوجيا المعلومات (ITI)"),
-      L("Applied AI","الذكاء الاصطناعي التطبيقي"),
-      L("Training in artificial intelligence and machine learning.","تدريب في مجال الذكاء الاصطناعي وتعلّم الآلة.")
+      L("Nov 2025 – Jul 2026", "نوفمبر ٢٠٢٥ – يوليو ٢٠٢٦"),
+      L("Data Analysis Intern", "متدرب تحليل بيانات"),
+      L(
+        "Digital Egypt Pioneers Initiative (DEPI)",
+        "مبادرة رواد مصر الرقمية (DEPI)",
+      ),
+      L("Alexandria · Hybrid", "الإسكندرية · تدريب هجين"),
+      L(
+        "I worked on data cleaning, data modeling and dashboard reporting using Python, SQL, Power Query, Power BI and Excel.",
+        "عملت على تنظيف البيانات ونمذجتها وتصميم لوحات التقارير باستخدام Python وSQL وPower Query وPower BI وExcel.",
+      ),
     ],
     [
-      L("Summer training","تدريب صيفي"),
-      L("Industrial Summer Training","تدريب صناعي صيفي"),
-      L("Alexandria Petroleum Company","شركة الإسكندرية للبترول"),
-      L("Alexandria, Egypt","الإسكندرية، مصر"),
-      L("Explored industrial departments, safety practices and cybersecurity topics during summer training.","تعرّفت على الأقسام الصناعية وممارسات السلامة وموضوعات الأمن السيبراني خلال التدريب الصيفي.")
-    ]
+      L("Jul 2026", "يوليو ٢٠٢٦"),
+      L("AI & Machine Learning Trainee", "متدرب ذكاء اصطناعي وتعلّم آلة"),
+      L(
+        "Information Technology Institute (ITI)",
+        "معهد تكنولوجيا المعلومات (ITI)",
+      ),
+      L("El Arish · Remote", "فرع العريش · عن بُعد"),
+      L(
+        "I prepared datasets with Pandas and NumPy, trained classification and regression models in Python and compared their performance in practical labs.",
+        "جهزت البيانات باستخدام Pandas وNumPy، ودربت نماذج للتصنيف والانحدار بلغة Python وقارنت أداءها في تطبيقات عملية.",
+      ),
+    ],
+    [
+      L("Jul 2026", "يوليو ٢٠٢٦"),
+      L("Generative AI Intern", "متدرب ذكاء اصطناعي توليدي"),
+      L("CIB Egypt", "البنك التجاري الدولي (CIB)"),
+      L("Alexandria · Remote", "الإسكندرية · عن بُعد"),
+      L(
+        "I explored how banks use generative AI and analytics in customer service and risk management. The program also covered cybersecurity and financial inclusion.",
+        "درست استخدامات الذكاء الاصطناعي التوليدي وتحليل البيانات في خدمة العملاء وإدارة المخاطر المصرفية. تناول التدريب أيضًا الأمن السيبراني والشمول المالي.",
+      ),
+    ],
+    [
+      L("Aug – Sep 2026", "أغسطس – سبتمبر ٢٠٢٦"),
+      L("CS50 Summer Trainee", "متدرب صيفي في برنامج CS50"),
+      L(
+        "Information Technology Institute (ITI)",
+        "معهد تكنولوجيا المعلومات (ITI)",
+      ),
+      L("New Valley · Remote", "فرع الوادي الجديد · عن بُعد"),
+      L(
+        "I studied programming, algorithms and computer science fundamentals through Harvard’s CS50 curriculum in the ITI summer program.",
+        "درست أساسيات البرمجة والخوارزميات وعلوم الحاسب ضمن التدريب الصيفي للمعهد باستخدام منهج CS50 من جامعة هارفارد.",
+      ),
+    ],
+    [
+      L("Aug 2026", "أغسطس ٢٠٢٦"),
+      L("Intelligent Systems Trainee", "متدرب نظم ذكية"),
+      L("Alexandria Petroleum Company", "شركة الإسكندرية للبترول"),
+      L("El Dekheila, Alexandria · On-site", "الدخيلة، الإسكندرية · حضوري"),
+      L(
+        "I learned how production departments work together in petroleum operations and studied health, safety and environmental practices and introductory cybersecurity on site.",
+        "تعرّفت على دور أقسام الإنتاج في العمليات البترولية ودرست ممارسات الصحة والسلامة والبيئة ومقدمة الأمن السيبراني في موقع العمل.",
+      ),
+    ],
+    [
+      L("Jul – Aug 2026", "يوليو – أغسطس ٢٠٢٦"),
+      L(
+        "Industrial Automation & Control Systems Trainee",
+        "متدرب أتمتة صناعية ونظم تحكم",
+      ),
+      L(
+        "Amreya Petroleum Refining Company (APRC)",
+        "شركة العامرية لتكرير البترول (APRC)",
+      ),
+      L("Amreya, Alexandria · On-site", "العامرية، الإسكندرية · حضوري"),
+      L(
+        "I was introduced to DCS, PLCs, reliability, operational technology and troubleshooting during industrial automation training.",
+        "تعرّفت على أنظمة التحكم الموزّع وPLC والاعتمادية والتقنيات التشغيلية واستكشاف الأعطال خلال التدريب على الأتمتة الصناعية.",
+      ),
+    ],
   ];
   $("#history").innerHTML = training
     .map(

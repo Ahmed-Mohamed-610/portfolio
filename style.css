@@ -1466,3 +1466,12 @@ html[dir="rtl"] #history :is(h3, small) {
 .project-repo-row .live-project{background:#153c3c;color:#a9f4e4;border-color:#377f76}
 .project-repo-row .live-project:hover{background:#205554}
 @media(max-width:790px){.project-search{max-width:none;flex-basis:100%}.project-controls .filters{flex-basis:100%}}
+
+.dashboard-gallery { margin-block:1.5rem; }
+.dashboard-gallery-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.75rem; }
+.dashboard-gallery-grid a { display:block;overflow:hidden;border:1px solid currentColor;border-radius:10px;text-decoration:none; }
+.dashboard-gallery-grid img { display:block;width:100%;height:auto;aspect-ratio:1280/719;object-fit:contain; }
+.dashboard-gallery-grid span { display:block;padding:.55rem;font-size:.85rem; }
+.certs a { display:inline-block;margin-top:.45rem;font-size:.85rem; }
+
+.dashboard-project { cursor:pointer; font-family:inherit; }
