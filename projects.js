@@ -1,63 +1,254 @@
-// Each text pair is [English, Arabic]. Gallery screenshots are from the original work,
-// not generated covers. Coursework entries explicitly distinguish evidence and scope.
+// Curated eight distinct projects; bilingual text and authentic visual evidence.
 const projects = [
- {group:2,tool:'Python · Streamlit · SVD',image:'movie.jpg',metric:'Hybrid',caption:['Content + collaborative filtering','تشابه المحتوى والتصفية التعاونية'],name:['Hybrid movie recommender','نظام ترشيح الأفلام الهجين'],question:['How can content similarity and user ratings be combined?','كيف يمكن الجمع بين تشابه المحتوى وتقييمات المستخدمين؟'],approach:['The original Streamlit interface provides content-based, collaborative and hybrid modes, with an adjustable weighting and recommendation count.','تتيح واجهة Streamlit الأصلية الاختيار بين التشابه والتصفية التعاونية والنظام الهجين، مع تعديل الوزن وعدد الترشيحات.'],result:['The application displays recommendations and scores for the selected configuration. The original interface is shown, without claiming a live deployed demo.','يعرض التطبيق الترشيحات والدرجات بناءً على الإعدادات المختارة. المعروض هو الواجهة الأصلية دون ادعاء وجود نسخة منشورة تعمل مباشرة.'],evidence:['Original Streamlit application screenshot','لقطة من تطبيق Streamlit الأصلي']},
- {group:3,tool:'Python · OpenCV · Tesseract',image:'ocr.webp',metric:'OCR',caption:['Windows GUI test','اختبار الواجهة على Windows'],name:['Book page enhancement & OCR','تحسين صفحات الكتب واستخراج النص'],question:['Can image enhancement improve text extraction from degraded pages?','هل تحسين الصورة يساعد في استخراج النص من الصفحات المشوشة؟'],approach:['University team project: compares original and enhanced book pages with OCR using image preprocessing, deskewing and thresholding in a desktop GUI.','مشروع جامعي جماعي: مقارنة صفحات الكتب الأصلية والمحسّنة واستخراج النص باستخدام معالجة الصور وتصحيح الميل والعتبة في واجهة سطح مكتب.'],result:['The original Windows screenshot shows a selected test page with character error rate changing from 68.86% to 1.99% after enhancement. This is one sample, not overall accuracy.','تعرض لقطة Windows الأصلية تجربة على صفحة واحدة انخفض فيها معدل خطأ الحروف من ٦٨٫٨٦٪ إلى ١٫٩٩٪ بعد التحسين؛ ليست نسبة دقة عامة.'],evidence:['Original Windows GUI screenshot · team coursework','لقطة Windows أصلية · مشروع جامعي جماعي'],team:true},
- {group:3,tool:'Python · SMTP · IMAP · TLS',image:'mail-lab.png',metric:'SMTP / IMAP',caption:['Local mail exchange','تبادل بريد إلكتروني محلي'],name:['Mail Lab — Email Client','Mail Lab — تطبيق البريد الإلكتروني'],question:['How do sending, receiving and status notifications work across protocols?','كيف يعمل إرسال البريد واستقباله والإشعارات عبر البروتوكولات؟'],approach:['University team project using a Tkinter client, two local mail servers, SMTP/IMAP over TLS and a separate TCP notification listener.','مشروع جامعي جماعي بواجهة Tkinter وسيرفرين محليين للبريد وبروتوكولي SMTP وIMAP عبر TLS ومستمع TCP منفصل للإشعارات.'],result:['The team report documents a successful local send/fetch using fictional lab accounts and captures the associated network traffic. It is a lab system, not a production email service.','يوثق تقرير الفريق إرسال واستقبال بريد محلي باستخدام حسابات اختبار وهمية وتحليل حركة الشبكة. نظام مختبري وليس خدمة بريد إنتاجية.'],evidence:['Original test screenshot from team report','لقطة الاختبار الأصلية من تقرير الفريق'],team:true},
- {group:3,tool:'Flutter · Dart · Firebase',metric:'Android / Web',caption:['Course application','تطبيق ضمن المقرر'],name:['MediTrack','MediTrack'],question:['How can a mobile app organize medicines and appointments?','كيف ينظم تطبيق للموبايل الأدوية والمواعيد؟'],approach:['Course application with Firebase authentication, medicine tracking and appointments. The source also includes a medication-label API and medical-record screens.','تطبيق ضمن المقرر يستخدم Firebase لتسجيل الدخول ومتابعة الأدوية والمواعيد، ويحتوي الكود أيضًا على خدمة البحث عن معلومات الأدوية وشاشات السجلات الطبية.'],result:['Account creation, sign-in and persistence of test medicines and appointments were personally checked on a device. Live drug search and medical-record upload were not fully verified.','تمت تجربة إنشاء الحساب وتسجيل الدخول واستمرار حفظ الأدوية والمواعيد التجريبية على جهاز فعلي. لم يكتمل التحقق من البحث الخارجي ورفع الملفات الطبية.'],evidence:['Source project and device-test notes · no screenshot available','ملفات المشروع وتجربة الجهاز · لا توجد لقطة متاحة'],noImage:true}
+  {
+    "group": 3,
+    "tool": "Python · Flask · Socket.IO · SQLite",
+    "image": "quizarena-host.jpg",
+    "metric": "Real-time",
+    "caption": [
+      "Two-player browser verification",
+      "تحقق مباشر في المتصفح بلاعبين"
+    ],
+    "name": [
+      "QuizArena",
+      "QuizArena — مسابقات متعددة اللاعبين"
+    ],
+    "question": [
+      "How can a host and multiple devices play a synchronized trivia game?",
+      "كيف يتزامن المضيف واللاعبون في مسابقة عبر أجهزة متعددة؟"
+    ],
+    "approach": [
+      "A CS50 coursework-derived full-stack multiplayer trivia platform. A host opens a room, players join on their phones with a room code, and Flask-SocketIO synchronizes rounds and scoring. SQLite persists questions and scores.",
+      "منصة مسابقات جماعية متكاملة مبنية على مشروع CS50. ينشئ المضيف غرفة، وينضم اللاعبون من هواتفهم برمز الغرفة، ويزامن Flask-SocketIO الجولات والنقاط. يحفظ SQLite الأسئلة والنتائج."
+    ],
+    "result": [
+      "A local browser verification completed two rounds with two fictional players, retained an answer after refresh and checked the persisted Hall of Fame. The current screenshot shows the actual host interface; the multiplayer server runs locally, not as a hosted public service.",
+      "أكمل تحقق محلي في المتصفح جولتين بلاعبين تجريبيين، وحافظ على الإجابة بعد تحديث الصفحة وتحقق من النتائج المحفوظة. تعرض الصورة واجهة المضيف الفعلية؛ يعمل الخادم محليًا وليس كخدمة عامة مستضافة."
+    ],
+    "evidence": [
+      "Actual local multiplayer game · host view",
+      "لعبة جماعية محلية فعلية · واجهة المضيف"
+    ]
+  },
+  {
+    "group": 3,
+    "groups": [
+      2
+    ],
+    "tool": "JavaScript · Python · A* · BFS · DFS · CSP",
+    "image": "puzzle-studio-cover.png",
+    "metric": "4 vs 11",
+    "caption": [
+      "A* vs BFS expanded states · one puzzle",
+      "حالات التوسع لـA* مقابل BFS · عينة واحدة"
+    ],
+    "name": [
+      "AI Puzzle Studio",
+      "AI Puzzle Studio — مختبر خوارزميات الذكاء الاصطناعي"
+    ],
+    "question": [
+      "How do graph search and constraint propagation solve puzzles?",
+      "كيف تحل خوارزميات البحث ونشر القيود الألغاز؟"
+    ],
+    "approach": [
+      "An interactive browser edition of original Python coursework. The 8-puzzle compares breadth-first, bounded depth-first and A* search with Manhattan distance, solvability checks and path playback. Sudoku uses AC-3, MRV and backtracking. All computation stays in the browser.",
+      "نسخة تفاعلية على المتصفح من مشاريع Python الأصلية. يقارن لغز الثمانية بين BFS وDFS محدود العمق وA* باستخدام مسافة Manhattan وفحص قابلية الحل وعرض خطوات المسار. يستخدم Sudoku خوارزميات AC-3 وMRV والتراجع. تُنفّذ الحسابات داخل المتصفح."
+    ],
+    "result": [
+      "In the bundled three-move example, A* expanded 4 states versus 11 for BFS. Both found a shortest path; bounded DFS may not find an optimal solution. The Sudoku example infers 51 cells with AC-3. These are example-run results, not universal performance claims.",
+      "في المثال المرفق ذي الثلاث حركات، وسّع A* أربع حالات مقابل ١١ حالة لـBFS. وجد كلاهما أقصر مسار؛ قد لا يجد DFS محدود العمق الحل الأمثل. يستنتج مثال Sudoku ‏٥١ خلية باستخدام AC-3. هذه نتائج أمثلة محددة وليست ادعاء أداء عامًا."
+    ],
+    "evidence": [
+      "Actual browser interface · working local search engine",
+      "واجهة متصفح فعلية · محرك بحث محلي يعمل"
+    ]
+  },
+  {
+    "group": 2,
+    "tool": "Python · Streamlit · SVD",
+    "image": "cinemascope-current.webp",
+    "metric": "48 films",
+    "caption": [
+      "Current synthetic demonstration",
+      "العرض التجريبي الاصطناعي الحالي"
+    ],
+    "name": [
+      "Hybrid movie recommender",
+      "نظام ترشيح الأفلام الهجين"
+    ],
+    "question": [
+      "How can content similarity and user ratings be combined?",
+      "كيف يمكن الجمع بين تشابه المحتوى وتقييمات المستخدمين؟"
+    ],
+    "approach": [
+      "The original Streamlit interface provides content-based, collaborative and hybrid modes, with an adjustable weighting and recommendation count.",
+      "تتيح واجهة Streamlit الأصلية الاختيار بين التشابه والتصفية التعاونية والنظام الهجين، مع تعديل الوزن وعدد الترشيحات."
+    ],
+    "result": [
+      "The current browser run shows recommendations on the public synthetic fixture (48 films, 288 ratings, 12 viewers). In a separate earlier real-data evaluation, the revised model achieved RMSE 0.9013 and MAE 0.6971 on 20,417 chronological held-out ratings versus bias-only baseline RMSE 0.9076. These are rating-prediction errors, not ranking accuracy; the current screenshot does not reproduce those historical real-data results.",
+      "يعرض التشغيل الحالي للمتصفح ترشيحات على العينة الاصطناعية العامة (٤٨ فيلمًا و٢٨٨ تقييمًا و١٢ مشاهدًا). في تقييم سابق منفصل على بيانات حقيقية، حقق النموذج RMSE ‏٠٫٩٠١٣ وMAE ‏٠٫٦٩٧١ على ٢٠٬٤١٧ تقييمًا زمنيًا للاختبار مقابل RMSE ‏٠٫٩٠٧٦ للمرجع. هذه أخطاء توقع التقييم لا دقة الترتيب؛ ولا تعيد الصورة الحالية إنتاج تلك النتائج التاريخية."
+    ],
+    "evidence": [
+      "Actual current local UI · fictional demo data",
+      "لقطة التشغيل المحلية الحالية · بيانات تجريبية وهمية"
+    ]
+  },
+  {
+    "group": 3,
+    "tool": "Python · OpenCV · Tesseract",
+    "image": "documentlens-current.webp",
+    "metric": "2.16% → 0.24%",
+    "caption": [
+      "Current CER · one synthetic page",
+      "خطأ الحروف الحالي · صفحة اصطناعية واحدة"
+    ],
+    "name": [
+      "Book page enhancement & OCR",
+      "تحسين صفحات الكتب واستخراج النص"
+    ],
+    "question": [
+      "Can image enhancement improve text extraction from degraded pages?",
+      "هل تحسين الصورة يساعد في استخراج النص من الصفحات المشوشة؟"
+    ],
+    "approach": [
+      "University team project: compares original and enhanced book pages with OCR using image preprocessing, deskewing and thresholding in a desktop GUI.",
+      "مشروع جامعي جماعي: مقارنة صفحات الكتب الأصلية والمحسّنة واستخراج النص باستخدام معالجة الصور وتصحيح الميل والعتبة في واجهة سطح مكتب."
+    ],
+    "result": [
+      "The current DocumentLens browser run on one bundled self-authored synthetic page with Upright Grayscale mode yielded CER 2.16% before and 0.24% after processing. Earlier browser evidence on a different configuration showed 37.26% to 0.24%. Neither result measures general OCR accuracy.",
+      "حقق التشغيل الحالي لـDocumentLens على المتصفح لصفحة اصطناعية من إعدادنا باستخدام Upright Grayscale انخفاض CER من ٢٫١٦٪ إلى ٠٫٢٤٪. أظهر تشغيل سابق بإعداد مختلف انخفاضًا من ٣٧٫٢٦٪ إلى ٠٫٢٤٪. ولا تمثل أي منهما دقة OCR عامة."
+    ],
+    "evidence": [
+      "Actual current local UI · synthetic page · team coursework",
+      "لقطة التشغيل الحالية · صفحة اصطناعية · مشروع جامعي جماعي"
+    ],
+    "team": true
+  },
+  {
+    "group": 3,
+    "tool": "Flutter · Dart · Firebase",
+    "metric": "Demo mode",
+    "caption": [
+      "Current browser recheck · compiled edition",
+      "إعادة تحقق بالمتصفح · النسخة المبنية"
+    ],
+    "name": [
+      "MediTrack",
+      "MediTrack"
+    ],
+    "question": [
+      "How can a mobile app organize medicines and appointments?",
+      "كيف ينظم تطبيق للموبايل الأدوية والمواعيد؟"
+    ],
+    "approach": [
+      "Course application with Firebase authentication, medicine tracking and appointments. The source also includes a medication-label API and medical-record screens.",
+      "تطبيق ضمن المقرر يستخدم Firebase لتسجيل الدخول ومتابعة الأدوية والمواعيد، ويحتوي الكود أيضًا على خدمة البحث عن معلومات الأدوية وشاشات السجلات الطبية."
+    ],
+    "result": [
+      "The previously compiled fictional-data demo was opened in the current local browser; the dashboard and fictional drug-label finder were rechecked. The earlier Flutter suite recorded 20 passing tests and the historical Dart public-reference smoke returned 16 labels. Flutter compilation/tests were not rerun due to an unavailable SDK; live Firebase, actual reminders and clinical use are not verified.",
+      "فُتحت نسخة العرض المبنية سابقًا ببيانات وهمية على المتصفح المحلي الحالي؛ أُعيد التحقق من لوحة التحكم والبحث عن الملصقات الوهمية. سجلت اختبارات Flutter السابقة نجاح ٢٠ اختبارًا وأعاد اختبار Dart المرجعي العام السابق ١٦ نتيجة. لم تُعد عملية البناء أو الاختبارات لعدم توفر SDK، ولم يُتحقق من Firebase والتنبيهات الفعلية أو الاستخدام الطبي."
+    ],
+    "evidence": [
+      "Actual current browser · compiled fictional-data demo",
+      "لقطة المتصفح الحالية · نسخة مبنية ببيانات وهمية"
+    ],
+    "noImage": false,
+    "image": "meditrack-current.webp"
+  },
+  {
+    "group": 2,
+    "tool": "Python · FastAPI · React",
+    "metric": "1,011",
+    "caption": [
+      "Synthetic hold-out rows",
+      "صف اختبار اصطناعي"
+    ],
+    "name": [
+      "House price modeling",
+      "نمذجة أسعار المنازل"
+    ],
+    "question": [
+      "How does a regression model estimate prices from property features?",
+      "كيف يقدّر نموذج الانحدار السعر من خصائص العقار؟"
+    ],
+    "approach": [
+      "Original application with an API and a web interface. The available data generator is synthetic, not transaction data.",
+      "التطبيق الأصلي يحتوي على API وواجهة ويب. مولّد البيانات المتاح اصطناعي وليس بيانات معاملات عقارية حقيقية."
+    ],
+    "result": [
+      "The current local browser received an actual backend scenario estimate; the model card shows the historical synthetic evaluation with 1,011 held-out rows, MAE ₹4.37M versus ₹5.41M median baseline and R² 0.133. These synthetic results remain substantial errors and establish no real-market validation.",
+      "استقبل المتصفح المحلي الحالي تقديرًا حقيقيًا من الخادم؛ تعرض بطاقة النموذج التقييم الاصطناعي السابق على ١٬٠١١ صف اختبار، MAE ‏٤٫٣٧ مليون روبية مقابل ٥٫٤١ مليون للمرجع، وR² ‏٠٫١٣٣. تظل الأخطاء كبيرة ولا يوجد تحقق من سوق حقيقي."
+    ],
+    "evidence": [
+      "Actual current local browser · synthetic property model",
+      "لقطة المتصفح المحلية الحالية · نموذج عقاري اصطناعي"
+    ],
+    "image": "ghar-current.webp"
+  },
+  {
+    "group": 2,
+    "groups": [
+      4
+    ],
+    "tool": "Python · Machine learning · Model evaluation",
+    "image": "fifa-holdout-evaluation.svg",
+    "metric": "0.8266 macro-F1",
+    "caption": [
+      "Hold-out classification evaluation",
+      "تقييم تصنيف على عينة اختبار"
+    ],
+    "name": [
+      "FIFA player model evaluation",
+      "تقييم نماذج لاعبي FIFA"
+    ],
+    "question": [
+      "How can classification and regression models be evaluated without tuning on the hold-out set?",
+      "كيف يمكن تقييم نماذج التصنيف والانحدار دون ضبطها على عينة الاختبار؟"
+    ],
+    "approach": [
+      "An educational analysis of FIFA video-game metadata, not actual player scouting, transfer valuation or real-world performance. The revised evaluation keeps validation tuning separate from final hold-out evaluation. The dataset has 19,667 rows: 11,801 train, 3,931 validation, and 3,935 held out. Raw data is excluded because redistribution rights are not yet verified; supply an authorized dataset to rerun.",
+      "مشروع تعليمي لتحليل بيانات لعبة FIFA، وليس تقييمًا لأداء اللاعبين الحقيقي أو الكشافة أو أسعار الانتقالات. يفصل التقييم المحدث ضبط النماذج على التحقق عن تقييم عينة الاختبار النهائية. تحتوي البيانات على ١٩٬٦٦٧ صفًا: ١١٬٨٠١ للتدريب و٣٬٩٣١ للتحقق و٣٬٩٣٥ للاختبار. لم يُدرج ملف البيانات الخام بسبب عدم التحقق من حقوق إعادة النشر؛ يلزم توفير بيانات من مصدر مصرح به لإعادة التشغيل."
+    ],
+    "result": [
+      "KNN (k=63, chosen on validation) achieved hold-out accuracy 0.8254 and macro-F1 0.8266 against majority-baseline values 0.2745/0.1077. Ridge RMSE was 4.851M versus median-baseline 7.348M, R² 0.535; MAE 2.560M was worse than the baseline 2.178M. All regression errors are in dataset dollars.",
+      "حقق KNN ‏(k=63) المختار على التحقق دقة ٠٫٨٢٥٤ وmacro-F1 قدره ٠٫٨٢٦٦ مقابل ٠٫٢٧٤٥ و٠٫١٠٧٧ للنموذج المرجعي. بلغ RMSE لنموذج Ridge ‏٤٫٨٥١ مليون مقابل ٧٫٣٤٨ مليون للمرجع، وR² ‏٠٫٥٣٥؛ كان MAE ‏٢٫٥٦٠ مليون أسوأ من المرجع ٢٫١٧٨ مليون. الأخطاء بوحدة الدولار في البيانات."
+    ],
+    "evidence": [
+      "Actual aggregate evaluation chart · dataset redistribution unverified · published source",
+      "رسم تقييم إجمالي فعلي · ترخيص البيانات غير متحقق · المصدر منشور"
+    ],
+    "noImage": false
+  },
+  {
+    "group": 4,
+    "tool": "Power BI · Data analytics · Business intelligence",
+    "metric": "5 pages",
+    "caption": [
+      "Operational dashboard views",
+      "صفحات لوحة التحليل التشغيلي"
+    ],
+    "name": [
+      "Emergency Department Optimization in Egypt",
+      "تحسين أداء أقسام الطوارئ في مصر"
+    ],
+    "question": [
+      "How can emergency-department workflows and crowding be understood with operational data?",
+      "كيف يمكن فهم سير العمل والازدحام في أقسام الطوارئ باستخدام البيانات التشغيلية؟"
+    ],
+    "approach": [
+      "DEPI team project. The team constructed a dataset reflecting the workflow and field visits described in its public post, then used Power BI for descriptive analysis. Views: Overview, Non-Urgent, Crowding, Critical Cases, and Transfers.",
+      "مشروع جماعي ضمن مبادرة رواد مصر الرقمية. صمّم الفريق مجموعة بيانات تعكس سير العمل والزيارات الميدانية الموضحة في منشوره العام، واستخدم Power BI للتحليل الوصفي. الصفحات: النظرة العامة والحالات غير الطارئة والازدحام والحالات الحرجة والتحويلات."
+    ],
+    "result": [
+      "The report explores operational patterns and team recommendations. Smart Triage was a historical team prototype; it is not presented here as a clinical decision tool. No patient outcome improvement, prediction accuracy, or medical advice is claimed. Team: Mohamed Attia, Ahmed Khater, Seif El-Sabaa and Ahmed Shebl; mentor: Abdelrahman Elfarsy.",
+      "يستعرض التقرير الأنماط التشغيلية وتوصيات الفريق. كان Smart Triage نموذجًا أوليًا سابقًا للفريق؛ لا يُقدَّم هنا كأداة اتخاذ قرار طبي. لا ندّعي تحسن نتائج المرضى أو دقة تنبؤ أو نصيحة طبية. الفريق: Mohamed Attia وAhmed Khater وSeif El-Sabaa وAhmed Shebl؛ الإشراف: Abdelrahman Elfarsy."
+    ],
+    "evidence": [
+      "Published team dashboard screenshots · constructed dataset",
+      "لقطات منشورة للوحة الفريق · مجموعة بيانات مصممة"
+    ],
+    "image": "depi-overview.jpg",
+    "noImage": false,
+    "team": true
+  }
 ];
-// Restored projects located in Ahmed's original public source repositories.
-projects.push(
-  {group:2,tool:'Python · scikit-learn · Streamlit',metric:'ML',caption:['Educational evaluation','تقييم تعليمي'],name:['Student performance modeling','نمذجة أداء الطلاب'],question:['How can study-related features help explore score modeling?','كيف نستخدم خصائص الدراسة لاستكشاف نمذجة الدرجات؟'],approach:['An educational machine-learning project comparing regression approaches on a student-performance dataset. It is not a decision tool for identifying or judging individual students.','مشروع تعلم آلة تعليمي يقارن طرق الانحدار على بيانات أداء الطلاب. ليس أداة للحكم على الطلاب أو اتخاذ قرارات تخصهم.'],result:['The source is recovered from the original repository; the revised edition documents the evaluation boundary and model limitations.','تم استرجاع الكود من المستودع الأصلي، وتوضح النسخة الجديدة حدود التقييم والنموذج.'],evidence:['Original public source repository','مستودع الكود الأصلي العام']},
-  {group:2,tool:'Python · FastAPI · React',metric:'Regression',caption:['Synthetic-data demo','تجربة ببيانات اصطناعية'],name:['House price modeling','نمذجة أسعار المنازل'],question:['How does a regression model estimate prices from property features?','كيف يقدّر نموذج الانحدار السعر من خصائص العقار؟'],approach:['Original application with an API and a web interface. The available data generator is synthetic, not transaction data.','التطبيق الأصلي يحتوي على API وواجهة ويب. مولّد البيانات المتاح اصطناعي وليس بيانات معاملات عقارية حقيقية.'],result:['A portfolio demonstration of the modeling workflow, not a market appraisal or a verified real-world price estimator.','عرض لسير عمل النمذجة، وليس تقييمًا للسوق أو مقدّر أسعار عقارية موثوقًا على بيانات حقيقية.'],evidence:['Original public source repository','مستودع الكود الأصلي العام']}
-);
-Object.assign(projects.find(p=>p.name[0]==='Student performance modeling'),{
- name:['Student performance modeling','نمذجة أداء الطلاب'],image:'student-performance-eval.png',metric:'1.34 MAE',caption:['Score points on hold-out data','نقطة خطأ على بيانات الاختبار'],evidence:['Actual hold-out evaluation chart · 1,321 observations','رسم تقييم فعلي · ١٬٣٢١ مشاهدة اختبار'],result:['On a fixed hold-out of 1,321 observations, linear regression MAE was 1.34 points versus 2.91 for the baseline; KNN balanced accuracy was 83.7% versus 50% for the majority baseline. These are educational-dataset results only.','على عينة اختبار ثابتة من ١٬٣٢١ مشاهدة، بلغ متوسط الخطأ المطلق للانحدار الخطي ١٫٣٤ نقطة مقابل ٢٫٩١ للخط الأساسي، وبلغت الدقة المتوازنة لـKNN نحو ٨٣٫٧٪ مقابل ٥٠٪. النتائج تخص بيانات المشروع التعليمية فقط.']
-});
-Object.assign(projects.find(p=>p.name[0]==='Hybrid movie recommender'),{image:'movie-validation.png',metric:'0.9013 RMSE',caption:['20,417 held-out ratings','٢٠٬٤١٧ تقييمًا للاختبار'],evidence:['Actual model evaluation · CinemaScope edition','تقييم حقيقي للنموذج · نسخة CinemaScope'],result:['The revised model obtained RMSE 0.9013 and MAE 0.6971 on 20,417 chronological held-out ratings. The bias-only baseline obtained RMSE 0.9076. These are rating prediction errors, not recommendation-ranking accuracy.','حقق النموذج المحدث RMSE قدره ٠٫٩٠١٣ وMAE قدره ٠٫٦٩٧١ على ٢٠٬٤١٧ تقييمًا للاختبار الزمني. وحقق النموذج الأساسي بالانحياز RMSE قدره ٠٫٩٠٧٦. هذه أخطاء توقع التقييم وليست دقة ترتيب التوصيات.']});
-Object.assign(projects.find(p=>p.name[0]==='Mail Lab — Email Client'),{image:'mail-lab-portfolio.jpg',metric:'SMTP / IMAP',evidence:['Actual revised browser UI · fictional local messages','لقطة تشغيل حقيقية للنسخة المحدثة · رسائل محلية وهمية'],result:['A real local SMTP send was retrieved over IMAP; the revised inbox listed four fictional messages and displayed the selected older message body. Local-only demonstration, not a production email service.','تم إرسال رسالة محلية حقيقية عبر SMTP واستقبالها عبر IMAP؛ عرضت واجهة البريد المحدثة أربع رسائل تجريبية وفتحت محتوى رسالة أقدم. عرض محلي وليس خدمة بريد إلكتروني إنتاجية.']});
-Object.assign(projects.find(p=>p.name[0]==='House price modeling'),{image:'house-price-eval.png',metric:'1,011',caption:['Synthetic hold-out rows','صف اختبار اصطناعي'],evidence:['Actual held-out model evaluation · synthetic data','تقييم فعلي للنموذج · بيانات اصطناعية'],result:['On 1,011 held-out synthetic rows, selected linear regression had MAE ₹4.37M vs ₹5.41M median baseline and R² 0.133. Errors remain substantial and no real-market validation exists.','على ١٬٠١١ صف اختبار اصطناعي، بلغ MAE للنموذج المختار ٤٫٣٧ مليون روبية مقابل ٥٫٤١ مليون للخط الأساسي، وR² بلغ ٠٫١٣٣. الخطأ ما زال كبيرًا ولم يُختبر النموذج على سوق حقيقي.']});
-Object.assign(projects.find(p=>p.name[0]==='Book page enhancement & OCR'),{image:'documentlens-running.jpg',metric:'37.26% → 0.24%',caption:['Historical CER · one synthetic demo','خطأ الحروف السابق · عينة تجريبية واحدة'],evidence:['Actual revised web workbench · team coursework','لقطة تشغيل حقيقية للنسخة المطورة · مشروع جماعي'],result:['The original team pipeline runs in the updated DocumentLens workbench. The earlier browser verification of one bundled self-authored skewed/noisy page showed CER 37.26% before and 0.24% after enhancement. This is a controlled sample, not a general accuracy claim.','تعمل معالجة الفريق الأصلية داخل واجهة DocumentLens الجديدة. في الاختبار السابق لصفحة تجريبية من إعدادنا بها ميل وتشويش، ظهر معدل خطأ الحروف ٣٧٫٢٦٪ قبل التحسين و٠٫٢٤٪ بعده. هذه عينة مضبوطة وليست نسبة دقة عامة.']});
-Object.assign(projects.find(p=>p.name[0]==='Hybrid movie recommender'),{image:'cinemascope-running.jpg',evidence:['Real CinemaScope interface · original movie data','لقطة تشغيل CinemaScope الفعلية · بيانات الأفلام الأصلية']});
-Object.assign(projects.find(p=>p.name[0]==='Student performance modeling'),{image:'student-studio-running.jpg',evidence:['Real Student Performance Studio interface','لقطة التشغيل الفعلية لـ Student Performance Studio']});
-Object.assign(projects.find(p=>p.name[0]==='House price modeling'),{image:'ghar-form.jpg',evidence:['Actual Ghar interface · synthetic data','لقطة التشغيل الفعلية لـ Ghar · بيانات اصطناعية']});
-Object.assign(projects.find(p=>p.name[0]==='MediTrack'),{image:'meditrack-dashboard.png',noImage:false,metric:'20 tests',caption:['Flutter suite passed','نجحت اختبارات Flutter'],evidence:['Actual Flutter-rendered dashboard · fictional demo','لقطة Flutter فعلية · بيانات تجريبية وهمية'],result:['The portfolio edition separates personal medicine tracking from public drug-label lookup, improves the dashboard, and supports a fully fictional local web demo. The actual Dart client returned 16 labels for a fixed public catalog test; live Firebase and physical notifications are not verified here.','تفصل النسخة المحدثة متابعة الأدوية الشخصية عن البحث الخارجي، وتحسن لوحة التحكم، وتوفر تجربة ويب محلية ببيانات وهمية. أعاد عميل Dart الفعلي ١٦ نتيجة لبحث عام ثابت؛ لم يُتحقق هنا من Firebase الفعلي أو إشعارات الجهاز.']});
-
-// Prioritize the most substantial verified work. Original dashboard screenshots remain in the private source history.
-const projectOrder=['Hybrid movie recommender','Book page enhancement & OCR','Student performance modeling','MediTrack','House price modeling','Mail Lab — Email Client'];
-projects.sort((a,b)=>projectOrder.indexOf(a.name[0])-projectOrder.indexOf(b.name[0]));
-
-// Independently sourced projects; FIFA source is public, and the DEPI dashboard has a public team post.
-projects.push(
- {
-   group:2, groups:[4], tool:'Python · Machine learning · Model evaluation', image:'fifa-holdout-evaluation.svg', metric:'0.8266 macro-F1',
-   caption:['Hold-out classification evaluation','تقييم تصنيف على عينة اختبار'],
-   name:['FIFA player model evaluation','تقييم نماذج لاعبي FIFA'],
-   question:['How can classification and regression models be evaluated without tuning on the hold-out set?','كيف يمكن تقييم نماذج التصنيف والانحدار دون ضبطها على عينة الاختبار؟'],
-   approach:['An educational analysis of FIFA video-game metadata, not actual player scouting, transfer valuation or real-world performance. The revised evaluation keeps validation tuning separate from final hold-out evaluation. The dataset has 19,667 rows: 11,801 train, 3,931 validation, and 3,935 held out. Raw data is excluded because redistribution rights are not yet verified; supply an authorized dataset to rerun.','مشروع تعليمي لتحليل بيانات لعبة FIFA، وليس تقييمًا لأداء اللاعبين الحقيقي أو الكشافة أو أسعار الانتقالات. يفصل التقييم المحدث ضبط النماذج على التحقق عن تقييم عينة الاختبار النهائية. تحتوي البيانات على ١٩٬٦٦٧ صفًا: ١١٬٨٠١ للتدريب و٣٬٩٣١ للتحقق و٣٬٩٣٥ للاختبار. لم يُدرج ملف البيانات الخام بسبب عدم التحقق من حقوق إعادة النشر؛ يلزم توفير بيانات من مصدر مصرح به لإعادة التشغيل.'],
-   result:['KNN (k=63, chosen on validation) achieved hold-out accuracy 0.8254 and macro-F1 0.8266 against majority-baseline values 0.2745/0.1077. Ridge RMSE was 4.851M versus median-baseline 7.348M, R² 0.535; MAE 2.560M was worse than the baseline 2.178M. All regression errors are in dataset dollars.','حقق KNN ‏(k=63) المختار على التحقق دقة ٠٫٨٢٥٤ وmacro-F1 قدره ٠٫٨٢٦٦ مقابل ٠٫٢٧٤٥ و٠٫١٠٧٧ للنموذج المرجعي. بلغ RMSE لنموذج Ridge ‏٤٫٨٥١ مليون مقابل ٧٫٣٤٨ مليون للمرجع، وR² ‏٠٫٥٣٥؛ كان MAE ‏٢٫٥٦٠ مليون أسوأ من المرجع ٢٫١٧٨ مليون. الأخطاء بوحدة الدولار في البيانات.'],
-   evidence:['Actual aggregate evaluation chart · dataset redistribution unverified · published source','رسم تقييم إجمالي فعلي · ترخيص البيانات غير متحقق · المصدر منشور'],
-   noImage:false
- }
-);
-
-// Actual current local browser captures; previous real-data metrics remain separate.
-Object.assign(projects.find(p=>p.name[0]==="Hybrid movie recommender"),{"image": "cinemascope-current.webp", "metric": "48 films", "caption": ["Current synthetic demonstration", "العرض التجريبي الاصطناعي الحالي"], "evidence": ["Actual current local UI · fictional demo data", "لقطة التشغيل المحلية الحالية · بيانات تجريبية وهمية"], "result": ["The current browser run shows recommendations on the public synthetic fixture (48 films, 288 ratings, 12 viewers). In a separate earlier real-data evaluation, the revised model achieved RMSE 0.9013 and MAE 0.6971 on 20,417 chronological held-out ratings versus bias-only baseline RMSE 0.9076. These are rating-prediction errors, not ranking accuracy; the current screenshot does not reproduce those historical real-data results.", "يعرض التشغيل الحالي للمتصفح ترشيحات على العينة الاصطناعية العامة (٤٨ فيلمًا و٢٨٨ تقييمًا و١٢ مشاهدًا). في تقييم سابق منفصل على بيانات حقيقية، حقق النموذج RMSE ‏٠٫٩٠١٣ وMAE ‏٠٫٦٩٧١ على ٢٠٬٤١٧ تقييمًا زمنيًا للاختبار مقابل RMSE ‏٠٫٩٠٧٦ للمرجع. هذه أخطاء توقع التقييم لا دقة الترتيب؛ ولا تعيد الصورة الحالية إنتاج تلك النتائج التاريخية."]});
-Object.assign(projects.find(p=>p.name[0]==="Student performance modeling"),{"image": "student-studio-current.webp", "metric": "2.75 MAE", "caption": ["Score points · current synthetic fixture", "نقاط الخطأ · العينة الاصطناعية الحالية"], "evidence": ["Actual current local UI · fictional study scenarios", "لقطة التشغيل المحلية الحالية · سيناريوهات دراسية وهمية"], "result": ["The current public synthetic fixture has 640 valid rows and 128 held out; its score MAE is 2.75 points and KNN balanced accuracy is 74.2%. A separate earlier educational dataset evaluation had 1,321 held-out observations, regression MAE 1.34 points versus 2.91 baseline and KNN balanced accuracy 83.7% versus 50%. Neither result supports decisions about real students.", "تتضمن العينة الاصطناعية العامة الحالية ٦٤٠ صفًا صحيحًا و١٢٨ للاختبار؛ MAE ‏٢٫٧٥ نقطة والدقة المتوازنة لـKNN ‏٧٤٫٢٪. في تقييم سابق منفصل لبيانات تعليمية كان عدد مشاهدات الاختبار ١٬٣٢١ وMAE ‏١٫٣٤ نقطة مقابل ٢٫٩١ للمرجع ودقة KNN المتوازنة ٨٣٫٧٪ مقابل ٥٠٪. لا تصلح النتيجتان لاتخاذ قرارات عن طلاب حقيقيين."]});
-Object.assign(projects.find(p=>p.name[0]==="Book page enhancement & OCR"),{"image": "documentlens-current.webp", "metric": "2.16% → 0.24%", "caption": ["Current CER · one synthetic page", "خطأ الحروف الحالي · صفحة اصطناعية واحدة"], "evidence": ["Actual current local UI · synthetic page · team coursework", "لقطة التشغيل الحالية · صفحة اصطناعية · مشروع جامعي جماعي"], "result": ["The current DocumentLens browser run on one bundled self-authored synthetic page with Upright Grayscale mode yielded CER 2.16% before and 0.24% after processing. Earlier browser evidence on a different configuration showed 37.26% to 0.24%. Neither result measures general OCR accuracy.", "حقق التشغيل الحالي لـDocumentLens على المتصفح لصفحة اصطناعية من إعدادنا باستخدام Upright Grayscale انخفاض CER من ٢٫١٦٪ إلى ٠٫٢٤٪. أظهر تشغيل سابق بإعداد مختلف انخفاضًا من ٣٧٫٢٦٪ إلى ٠٫٢٤٪. ولا تمثل أي منهما دقة OCR عامة."]});
-Object.assign(projects.find(p=>p.name[0]==="House price modeling"),{"image": "ghar-current.webp", "evidence": ["Actual current local browser · synthetic property model", "لقطة المتصفح المحلية الحالية · نموذج عقاري اصطناعي"], "result": ["The current local browser received an actual backend scenario estimate; the model card shows the historical synthetic evaluation with 1,011 held-out rows, MAE ₹4.37M versus ₹5.41M median baseline and R² 0.133. These synthetic results remain substantial errors and establish no real-market validation.", "استقبل المتصفح المحلي الحالي تقديرًا حقيقيًا من الخادم؛ تعرض بطاقة النموذج التقييم الاصطناعي السابق على ١٬٠١١ صف اختبار، MAE ‏٤٫٣٧ مليون روبية مقابل ٥٫٤١ مليون للمرجع، وR² ‏٠٫١٣٣. تظل الأخطاء كبيرة ولا يوجد تحقق من سوق حقيقي."]});
-Object.assign(projects.find(p=>p.name[0]==="MediTrack"),{"image": "meditrack-current.webp", "metric": "Demo mode", "caption": ["Current browser recheck · compiled edition", "إعادة تحقق بالمتصفح · النسخة المبنية"], "evidence": ["Actual current browser · compiled fictional-data demo", "لقطة المتصفح الحالية · نسخة مبنية ببيانات وهمية"], "result": ["The previously compiled fictional-data demo was opened in the current local browser; the dashboard and fictional drug-label finder were rechecked. The earlier Flutter suite recorded 20 passing tests and the historical Dart public-reference smoke returned 16 labels. Flutter compilation/tests were not rerun due to an unavailable SDK; live Firebase, actual reminders and clinical use are not verified.", "فُتحت نسخة العرض المبنية سابقًا ببيانات وهمية على المتصفح المحلي الحالي؛ أُعيد التحقق من لوحة التحكم والبحث عن الملصقات الوهمية. سجلت اختبارات Flutter السابقة نجاح ٢٠ اختبارًا وأعاد اختبار Dart المرجعي العام السابق ١٦ نتيجة. لم تُعد عملية البناء أو الاختبارات لعدم توفر SDK، ولم يُتحقق من Firebase والتنبيهات الفعلية أو الاستخدام الطبي."]});
-Object.assign(projects.find(p=>p.name[0]==="Mail Lab — Email Client"),{"image": "mail-lab-current.webp", "evidence": ["Actual current local browser · fictional lab messages", "لقطة المتصفح المحلية الحالية · رسائل مختبرية وهمية"], "result": ["Current browser verification shows a local inbox with three fictional sandbox messages; the earlier local SMTP/IMAP send/fetch and four-message screenshot are retained as historical evidence. Current checks use loopback lab accounts only, not a public production email service.", "يعرض التحقق الحالي بالمتصفح صندوقًا محليًا يضم ثلاث رسائل وهمية؛ يظل الإرسال والاستقبال المحلي السابق عبر SMTP وIMAP ولقطة الرسائل الأربع توثيقًا تاريخيًا. تستخدم الاختبارات الحالية حسابات مختبرية محلية فقط وليست خدمة بريد عامة."]});
-
-
-// DEPI team project: authentic operational analytics work, not a clinical product.
-projects.push({
- group:4, tool:'Power BI · Data analytics · Business intelligence',
- metric:'5 pages',caption:['Operational dashboard views','صفحات لوحة التحليل التشغيلي'],
- name:['Emergency Department Optimization in Egypt','تحسين أداء أقسام الطوارئ في مصر'],
- question:['How can emergency-department workflows and crowding be understood with operational data?','كيف يمكن فهم سير العمل والازدحام في أقسام الطوارئ باستخدام البيانات التشغيلية؟'],
- approach:['DEPI team project. The team constructed a dataset reflecting the workflow and field visits described in its public post, then used Power BI for descriptive analysis. Views: Overview, Non-Urgent, Crowding, Critical Cases, and Transfers.','مشروع جماعي ضمن مبادرة رواد مصر الرقمية. صمّم الفريق مجموعة بيانات تعكس سير العمل والزيارات الميدانية الموضحة في منشوره العام، واستخدم Power BI للتحليل الوصفي. الصفحات: النظرة العامة والحالات غير الطارئة والازدحام والحالات الحرجة والتحويلات.'],
- result:['The report explores operational patterns and team recommendations. Smart Triage was a historical team prototype; it is not presented here as a clinical decision tool. No patient outcome improvement, prediction accuracy, or medical advice is claimed. Team: Mohamed Attia, Ahmed Khater, Seif El-Sabaa and Ahmed Shebl; mentor: Abdelrahman Elfarsy.','يستعرض التقرير الأنماط التشغيلية وتوصيات الفريق. كان Smart Triage نموذجًا أوليًا سابقًا للفريق؛ لا يُقدَّم هنا كأداة اتخاذ قرار طبي. لا ندّعي تحسن نتائج المرضى أو دقة تنبؤ أو نصيحة طبية. الفريق: Mohamed Attia وAhmed Khater وSeif El-Sabaa وAhmed Shebl؛ الإشراف: Abdelrahman Elfarsy.'],
- evidence:['Published team dashboard screenshots · constructed dataset','لقطات منشورة للوحة الفريق · مجموعة بيانات مصممة'],
- image:'depi-overview.jpg', noImage:false, team:true
-});

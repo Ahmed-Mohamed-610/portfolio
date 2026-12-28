@@ -22,6 +22,10 @@ files.update({"tests/"+name: root / name for name in (
 for f in (root / "assets").rglob("*"):
     if f.is_file():
         files[f.relative_to(root).as_posix()] = f
+for f in (root / "demos" / "ai-puzzle-studio").rglob("*"):
+    if f.is_file():
+        files[f.relative_to(root).as_posix()] = f
+
 def obsolete(name):
     if name == "assets/aws-local-tests.txt" or name.startswith("assets/projects/"):
         return True
@@ -41,5 +45,6 @@ with ZipFile(temp) as result:
     assert result.read("Ahmed_Khater_CV.pdf") == files["Ahmed_Khater_CV.pdf"].read_bytes()
     assert result.read("assets/profile.jpg") == files["assets/profile.jpg"].read_bytes()
     assert "demos/meditrack/index.html" in result.namelist()
+    assert "demos/ai-puzzle-studio/index.html" in result.namelist()
 os.replace(temp,archive)
 print("Portable archive refreshed; existing MediTrack demo retained.")

@@ -11,7 +11,7 @@ const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;",
 const normalize = value => String(value ?? "").normalize("NFKC").toLocaleLowerCase().replace(/[\u064B-\u065F\u0670]/g,"").replace(/[أإآ]/g,"ا");
 const groups = [
   [0,"All","الكل"],
-  [2,"Machine learning","تعلم الآلة"],
+  [2,"AI & machine learning","الذكاء الاصطناعي وتعلم الآلة"],
   [3,"Coursework & software","مشاريع جامعية وبرمجة"],
   [4,"Data & BI","البيانات وذكاء الأعمال"],
   [5,"Cloud & infrastructure","الحوسبة السحابية والبنية التحتية"],
