@@ -9,28 +9,28 @@ const projects = [
     "image": "puzzle-studio-cover.png",
     "metric": "4 vs 11",
     "caption": [
-      "A* vs BFS expanded states · one puzzle",
-      "حالات التوسع لـA* مقابل BFS · عينة واحدة"
+      "States expanded by A* vs BFS · one puzzle",
+      "الحالات اللي A* وBFS استكشفوها · في لغز واحد"
     ],
     "name": [
       "AI Puzzle Studio",
       "AI Puzzle Studio — مختبر خوارزميات الذكاء الاصطناعي"
     ],
     "question": [
-      "How do graph search and constraint propagation solve puzzles?",
-      "كيف تحل خوارزميات البحث ونشر القيود الألغاز؟"
+      "How do search algorithms and constraint solving help solve puzzles?",
+      "إزاي خوارزميات البحث وحل القيود بتساعدنا نحل الألغاز؟"
     ],
     "approach": [
-      "An interactive browser edition of original Python coursework. The 8-puzzle compares breadth-first, bounded depth-first and A* search with Manhattan distance, solvability checks and path playback. Sudoku uses AC-3, MRV and backtracking. All computation stays in the browser.",
-      "نسخة تفاعلية على المتصفح من مشاريع Python الأصلية. يقارن لغز الثمانية بين BFS وDFS محدود العمق وA* باستخدام مسافة Manhattan وفحص قابلية الحل وعرض خطوات المسار. يستخدم Sudoku خوارزميات AC-3 وMRV والتراجع. تُنفّذ الحسابات داخل المتصفح."
+      "An interactive web app based on original Python coursework. The 8-puzzle compares BFS, depth-limited DFS and A* with Manhattan distance, checks whether each puzzle is solvable and animates the solution path. Sudoku uses AC-3, MRV and backtracking. Everything runs in the browser.",
+      "تطبيق ويب تفاعلي مبني على مشروع Python. في الـ8-puzzle بنقارن BFS وDFS محدود العمق وA* باستخدام Manhattan Distance، وبنتأكد إن اللغز قابل للحل ونعرض خطوات الحل. Sudoku بيستخدم AC-3 وMRV وBacktracking، وكل الحسابات بتحصل في المتصفح."
     ],
     "result": [
-      "In the bundled three-move example, A* expanded 4 states versus 11 for BFS. Both found a shortest path; bounded DFS may not find an optimal solution. The Sudoku example infers 51 cells with AC-3. These are example-run results, not universal performance claims.",
-      "في المثال المرفق ذي الثلاث حركات، وسّع A* أربع حالات مقابل ١١ حالة لـBFS. وجد كلاهما أقصر مسار؛ قد لا يجد DFS محدود العمق الحل الأمثل. يستنتج مثال Sudoku ‏٥١ خلية باستخدام AC-3. هذه نتائج أمثلة محددة وليست ادعاء أداء عامًا."
+      "In the included three-move example, A* expanded 4 states, compared with 11 for BFS. Both found the shortest solution; depth-limited DFS may not. In the Sudoku example, AC-3 inferred 51 cells. These results describe the supplied examples, not overall algorithm performance.",
+      "في المثال الموجود اللي بيتحل في 3 حركات، A* استكشف 4 حالات مقابل 11 لـBFS. الاتنين وصلوا لأقصر حل، لكن DFS محدود العمق مش دايمًا بيجيب الحل الأمثل. في مثال Sudoku، AC-3 قدر يملأ 51 خانة. دي نتائج الأمثلة دي، مش حكم عام على أداء الخوارزميات."
     ],
     "evidence": [
-      "Actual browser interface · working local search engine",
-      "واجهة متصفح فعلية · محرك بحث محلي يعمل"
+      "Real browser screenshot · working puzzle solver",
+      "لقطة فعلية من المتصفح والـSolver شغال"
     ]
   },
   {
@@ -39,28 +39,28 @@ const projects = [
     "image": "quizarena-host.jpg",
     "metric": "Real-time",
     "caption": [
-      "Two-player browser verification",
-      "تحقق مباشر في المتصفح بلاعبين"
+      "Verified browser test with two players",
+      "تجربة فعلية في المتصفح بلاعبين"
     ],
     "name": [
       "QuizArena",
       "QuizArena — مسابقات متعددة اللاعبين"
     ],
     "question": [
-      "How can a host and multiple devices play a synchronized trivia game?",
-      "كيف يتزامن المضيف واللاعبون في مسابقة عبر أجهزة متعددة؟"
+      "How can players answer live quiz questions together across different devices?",
+      "إزاي نخلّي كذا لاعب يلعبوا مسابقة مع بعض من أجهزة مختلفة في نفس الوقت؟"
     ],
     "approach": [
-      "A CS50 coursework-derived full-stack multiplayer trivia platform. A host opens a room, players join on their phones with a room code, and Flask-SocketIO synchronizes rounds and scoring. SQLite persists questions and scores.",
-      "منصة مسابقات جماعية متكاملة مبنية على مشروع CS50. ينشئ المضيف غرفة، وينضم اللاعبون من هواتفهم برمز الغرفة، ويزامن Flask-SocketIO الجولات والنقاط. يحفظ SQLite الأسئلة والنتائج."
+      "A full-stack multiplayer quiz platform that grew out of CS50 coursework. The host creates a room, players join from their phones using a code, Flask-SocketIO keeps rounds and scoring synchronized, and SQLite stores the questions and scores.",
+      "منصة مسابقات جماعية Full-stack مبنية على مشروع CS50. المضيف بيعمل Room، واللاعبين بيدخلوا بكود من الموبايل. Flask-SocketIO بيزامن الجولات والنقط، وSQLite بيحفظ الأسئلة والنتائج."
     ],
     "result": [
-      "A real local multi-client game verified rounds, reconnect and persistent scores; another run verified storage-failure recovery. The actual host screenshot shows a two-player test, not a hosted service.",
-      "تحقق تشغيل محلي متعدد العملاء من الجولات وإعادة الاتصال وحفظ النتائج؛ وتحقق تشغيل آخر من استعادة فشل التخزين. تعرض لقطة المضيف اختبارًا بلاعبين، لا خدمة مستضافة."
+      "A local test with real browser clients verified timed rounds, reconnection and saved scores. A separate test verified recovery from a simulated storage failure. The screenshot is from a local two-player test; the multiplayer server is not publicly hosted.",
+      "جربنا اللعبة محليًا على متصفحات حقيقية واتأكدنا من الجولات الموقّتة وإعادة الاتصال وحفظ النقط. وجربنا كمان إن النظام يتعامل مع عطل متعمّد في التخزين ويرجع لحالة واضحة. الصورة من تجربة محلية بلاعبين، مش سيرفر مستضاف بشكل عام."
     ],
     "evidence": [
-      "Actual local multiplayer game · host view",
-      "لعبة جماعية محلية فعلية · واجهة المضيف"
+      "Real local multiplayer test · host interface",
+      "لقطة من تجربة جماعية محلية · واجهة المضيف"
     ]
   },
   {
@@ -69,28 +69,28 @@ const projects = [
     "image": "cinemascope-current.webp",
     "metric": "48 films",
     "caption": [
-      "Current synthetic demonstration",
-      "العرض التجريبي الاصطناعي الحالي"
+      "Current demo using synthetic data",
+      "الـDemo الحالي ببيانات تجريبية"
     ],
     "name": [
       "Hybrid movie recommender",
       "نظام ترشيح الأفلام الهجين"
     ],
     "question": [
-      "How can content similarity and user ratings be combined?",
-      "كيف يمكن الجمع بين تشابه المحتوى وتقييمات المستخدمين؟"
+      "How can movie similarity and viewer ratings improve recommendations?",
+      "إزاي نجمع بين تشابه الأفلام وتقييمات المشاهدين عشان نطلع ترشيحات أحسن؟"
     ],
     "approach": [
-      "The original Streamlit interface provides content-based, collaborative and hybrid modes, with an adjustable weighting and recommendation count.",
-      "تتيح واجهة Streamlit الأصلية الاختيار بين التشابه والتصفية التعاونية والنظام الهجين، مع تعديل الوزن وعدد الترشيحات."
+      "The Streamlit app lets users choose content-based, collaborative or hybrid recommendations and adjust the weighting and number of suggested films.",
+      "تطبيق Streamlit بيخلّيك تختار ترشيحات Content-based أو Collaborative أو Hybrid، وتغيّر الأوزان وعدد الأفلام المقترحة."
     ],
     "result": [
-      "The current browser run shows recommendations on the public synthetic fixture (48 films, 288 ratings, 12 viewers). In a separate earlier real-data evaluation, the revised model achieved RMSE 0.9013 and MAE 0.6971 on 20,417 chronological held-out ratings versus bias-only baseline RMSE 0.9076. These are rating-prediction errors, not ranking accuracy; the current screenshot does not reproduce those historical real-data results.",
-      "يعرض التشغيل الحالي للمتصفح ترشيحات على العينة الاصطناعية العامة (٤٨ فيلمًا و٢٨٨ تقييمًا و١٢ مشاهدًا). في تقييم سابق منفصل على بيانات حقيقية، حقق النموذج RMSE ‏٠٫٩٠١٣ وMAE ‏٠٫٦٩٧١ على ٢٠٬٤١٧ تقييمًا زمنيًا للاختبار مقابل RMSE ‏٠٫٩٠٧٦ للمرجع. هذه أخطاء توقع التقييم لا دقة الترتيب؛ ولا تعيد الصورة الحالية إنتاج تلك النتائج التاريخية."
+      "The current browser demo uses a synthetic dataset of 48 films, 288 ratings and 12 viewers. In a separate earlier evaluation on real data, the revised model achieved RMSE 0.9013 and MAE 0.6971 across 20,417 chronological held-out ratings, compared with RMSE 0.9076 for the bias-only baseline. These are rating-prediction errors, not ranking accuracy; the current demo does not reproduce the earlier results.",
+      "الـDemo الحالي شغال على بيانات تجريبية فيها 48 فيلم و288 تقييم و12 مشاهد. في تقييم سابق على بيانات حقيقية، الموديل حقق RMSE بقيمة 0.9013 وMAE بقيمة 0.6971 على 20,417 تقييم اختبار منفصل زمنيًا، مقابل RMSE بقيمة 0.9076 للموديل المرجعي. دي أخطاء توقّع التقييمات، مش دقة ترتيب الترشيحات، والـDemo الحالي مش إعادة للتقييم السابق."
     ],
     "evidence": [
-      "Actual current local UI · fictional demo data",
-      "لقطة التشغيل المحلية الحالية · بيانات تجريبية وهمية"
+      "Real local screenshot · synthetic demo data",
+      "لقطة تشغيل فعلية محليًا · بيانات تجريبية"
     ]
   },
   {
@@ -99,28 +99,28 @@ const projects = [
     "image": "documentlens-current.webp",
     "metric": "2.16% → 0.24%",
     "caption": [
-      "Current CER · one synthetic page",
-      "خطأ الحروف الحالي · صفحة اصطناعية واحدة"
+      "Character error rate (CER) · one synthetic page",
+      "معدل خطأ الحروف (CER) · صفحة تجريبية واحدة"
     ],
     "name": [
       "Book page enhancement & OCR",
       "تحسين صفحات الكتب واستخراج النص"
     ],
     "question": [
-      "Can image enhancement improve text extraction from degraded pages?",
-      "هل تحسين الصورة يساعد في استخراج النص من الصفحات المشوشة؟"
+      "Can image enhancement improve OCR on hard-to-read book pages?",
+      "هل تحسين الصور يقدر يقلّل أخطاء استخراج النص من صفحات الكتب اللي صعب تتقري؟"
     ],
     "approach": [
-      "University team project: compares original and enhanced book pages with OCR using image preprocessing, deskewing and thresholding in a desktop GUI.",
-      "مشروع جامعي جماعي: مقارنة صفحات الكتب الأصلية والمحسّنة واستخراج النص باستخدام معالجة الصور وتصحيح الميل والعتبة في واجهة سطح مكتب."
+      "A university team project comparing original and enhanced book pages using OCR. The desktop interface applies preprocessing, deskewing and thresholding before extracting text and comparing results.",
+      "مشروع جامعي مع التيم بنقارن فيه صفحات الكتب قبل وبعد التحسين باستخدام OCR. واجهة الكمبيوتر بتطبّق معالجة الصور وتصحيح الميل وThresholding قبل استخراج النص ومقارنة النتيجة."
     ],
     "result": [
-      "The current DocumentLens browser run on one bundled self-authored synthetic page with Upright Grayscale mode yielded CER 2.16% before and 0.24% after processing. Earlier browser evidence on a different configuration showed 37.26% to 0.24%. Neither result measures general OCR accuracy.",
-      "حقق التشغيل الحالي لـDocumentLens على المتصفح لصفحة اصطناعية من إعدادنا باستخدام Upright Grayscale انخفاض CER من ٢٫١٦٪ إلى ٠٫٢٤٪. أظهر تشغيل سابق بإعداد مختلف انخفاضًا من ٣٧٫٢٦٪ إلى ٠٫٢٤٪. ولا تمثل أي منهما دقة OCR عامة."
+      "On a single self-authored synthetic page, the current DocumentLens browser test in Upright Grayscale mode reduced CER from 2.16% to 0.24%. An earlier test with a different setup reported 37.26% to 0.24%. Neither result establishes general OCR accuracy.",
+      "في تجربة المتصفح الحالية على صفحة تجريبية واحدة من إعدادنا، وضع Upright Grayscale قلّل معدل خطأ الحروف (CER) من 2.16% لـ0.24%. وتجربة أقدم بإعداد مختلف قلّلته من 37.26% لـ0.24%. النتايج دي خاصة بالصفحات والإعدادات اللي جربناها، مش دقة عامة للـOCR."
     ],
     "evidence": [
-      "Actual current local UI · synthetic page · team coursework",
-      "لقطة التشغيل الحالية · صفحة اصطناعية · مشروع جامعي جماعي"
+      "Real local screenshot · synthetic page · university team project",
+      "لقطة تشغيل فعلية · صفحة تجريبية · مشروع جامعي مع التيم"
     ],
     "team": true
   },
@@ -129,28 +129,28 @@ const projects = [
     "tool": "Flutter · Dart · Firebase",
     "metric": "27 tests",
     "caption": [
-      "Flutter verification · fictional web edition",
-      "تحقق Flutter · نسخة ويب وهمية"
+      "Flutter tests · fictional-data web demo",
+      "اختبارات Flutter · نسخة ويب ببيانات تجريبية"
     ],
     "name": [
       "MediTrack",
       "MediTrack"
     ],
     "question": [
-      "How can a mobile app organize medicines and appointments?",
-      "كيف ينظم تطبيق للموبايل الأدوية والمواعيد؟"
+      "How can a mobile app help organize medication and appointments?",
+      "إزاي تطبيق موبايل يساعد في تنظيم الأدوية والمواعيد؟"
     ],
     "approach": [
-      "Course application with Firebase authentication, medicine tracking and appointments. The source also includes a medication-label API and medical-record screens.",
-      "تطبيق ضمن المقرر يستخدم Firebase لتسجيل الدخول ومتابعة الأدوية والمواعيد، ويحتوي الكود أيضًا على خدمة البحث عن معلومات الأدوية وشاشات السجلات الطبية."
+      "A course project with Firebase authentication, medication tracking and appointments. The source also includes a medication-label API and medical-record screens.",
+      "تطبيق ضمن الدراسة بيستخدم Firebase لتسجيل الدخول ومتابعة الأدوية والمواعيد. الكود فيه كمان API لمعلومات الأدوية وشاشات للسجلات الطبية."
     ],
     "result": [
-      "A rebuilt fictional-data Flutter edition was tested in a real browser on desktop and mobile. The demo organizes sample medicines and appointments, supports date filters and confirmed resets, and does not connect to Firebase, send actual reminders or upload medical records.",
-      "أعيد بناء نسخة Flutter ببيانات وهمية واختبرت فعليًا على الكمبيوتر والهاتف. ينظم العرض أمثلة للأدوية والمواعيد مع فلاتر التاريخ وتأكيد إعادة الضبط دون اتصال Firebase أو إرسال تنبيهات فعلية أو رفع سجلات طبية."
+      "The rebuilt Flutter web demo uses fictional data and was tested on desktop and mobile browsers. It organizes sample medications and appointments, supports date filters and confirmation before resetting. It does not connect to Firebase, send real reminders or upload medical records.",
+      "نسخة Flutter للويب اتبنت ببيانات تجريبية واتجربت على الكمبيوتر والموبايل. بتعرض أمثلة للأدوية والمواعيد، وفيها فلترة بالتاريخ وتأكيد قبل إعادة الضبط. مش بتتصل بـFirebase، ومش بتبعت تذكيرات حقيقية أو ترفع سجلات طبية."
     ],
     "evidence": [
-      "Actual current browser · compiled fictional-data demo",
-      "لقطة المتصفح الحالية · نسخة مبنية ببيانات وهمية"
+      "Real browser screenshot · compiled fictional-data demo",
+      "لقطة فعلية من المتصفح · نسخة تجريبية مبنية بـFlutter"
     ],
     "noImage": false,
     "image": "meditrack-current.webp"
@@ -160,28 +160,28 @@ const projects = [
     "tool": "Python · FastAPI · React",
     "metric": "1,011",
     "caption": [
-      "Synthetic hold-out rows",
-      "صف اختبار اصطناعي"
+      "Synthetic holdout records",
+      "سجلات اختبار تجريبية"
     ],
     "name": [
       "House price modeling",
       "نمذجة أسعار المنازل"
     ],
     "question": [
-      "How does a regression model estimate prices from property features?",
-      "كيف يقدّر نموذج الانحدار السعر من خصائص العقار؟"
+      "How can regression estimate house prices from property features?",
+      "إزاي موديل Regression يقدّر أسعار البيوت من مواصفات العقار؟"
     ],
     "approach": [
-      "Original application with an API and a web interface. The available data generator is synthetic, not transaction data.",
-      "التطبيق الأصلي يحتوي على API وواجهة ويب. مولّد البيانات المتاح اصطناعي وليس بيانات معاملات عقارية حقيقية."
+      "A web app with a prediction API. The included data generator creates synthetic property records rather than using actual real-estate transactions.",
+      "تطبيق ويب ومعاه API للتوقعات. مولّد البيانات الموجود بيعمل سجلات عقارية تجريبية، مش بيانات بيع وشراء عقارات حقيقية."
     ],
     "result": [
-      "Current browser evidence shows a verified API scenario using the fitted categories and numeric ranges. The 1,011-row synthetic holdout was independently reproduced in this pass (MAE ₹4.37M vs ₹5.41M baseline; R² 0.133). Errors remain substantial; no validation on real transactions is claimed.",
-      "تعرض لقطة المتصفح سيناريو API محققًا باستخدام الفئات والنطاقات الرقمية الملائمة. أُعيد إنتاج تقييم عينة اصطناعية من ١٬٠١١ صفًا في هذه الجولة (MAE ‏٤٫٣٧ مليون روبية مقابل ٥٫٤١ مليون للمرجع؛ R² ‏٠٫١٣٣). الخطأ ما زال كبيرًا ولا ندعي تحققًا من معاملات عقارية حقيقية."
+      "A browser test verified API predictions using the model’s supported categories and numeric ranges. The synthetic holdout set of 1,011 rows was independently evaluated again: MAE ₹4.37M versus a ₹5.41M baseline, R² 0.133. Errors remain substantial, and the model has not been validated on real property transactions.",
+      "جربنا التوقع من الـAPI في المتصفح باستخدام فئات ونطاقات الموديل المدعومة. وأعدنا تقييم 1,011 صف اختبار ببيانات تجريبية: MAE بقيمة 4.37 مليون روبية قدام 5.41 مليون للمرجع، وR² بقيمة 0.133. الخطأ لسه كبير، والموديل مش متراجع على معاملات عقارية حقيقية."
     ],
     "evidence": [
-      "Actual current local browser · synthetic property model",
-      "لقطة المتصفح المحلية الحالية · نموذج عقاري اصطناعي"
+      "Real local browser screenshot · synthetic property data",
+      "لقطة فعلية من المتصفح · بيانات عقارية تجريبية"
     ],
     "image": "ghar-current.webp"
   },
@@ -194,28 +194,28 @@ const projects = [
     "image": "fifa-holdout-evaluation.svg",
     "metric": "0.8266 macro-F1",
     "caption": [
-      "Hold-out classification evaluation",
-      "تقييم تصنيف على عينة اختبار"
+      "Historical holdout classification score",
+      "نتيجة التصنيف في اختبار سابق"
     ],
     "name": [
       "FIFA player model evaluation",
       "تقييم نماذج لاعبي FIFA"
     ],
     "question": [
-      "How can classification and regression models be evaluated without tuning on the hold-out set?",
-      "كيف يمكن تقييم نماذج التصنيف والانحدار دون ضبطها على عينة الاختبار؟"
+      "How can we evaluate classification and regression without tuning models on the final test set?",
+      "إزاي نقيم موديلات Classification وRegression من غير ما نضبطها على بيانات الاختبار النهائي؟"
     ],
     "approach": [
-      "An educational analysis of FIFA video-game metadata, not actual player scouting, transfer valuation or real-world performance. The revised evaluation keeps validation tuning separate from final hold-out evaluation. The dataset has 19,667 rows: 11,801 train, 3,931 validation, and 3,935 held out. Raw data is excluded because redistribution rights are not yet verified; supply an authorized dataset to rerun.",
-      "مشروع تعليمي لتحليل بيانات لعبة FIFA، وليس تقييمًا لأداء اللاعبين الحقيقي أو الكشافة أو أسعار الانتقالات. يفصل التقييم المحدث ضبط النماذج على التحقق عن تقييم عينة الاختبار النهائية. تحتوي البيانات على ١٩٬٦٦٧ صفًا: ١١٬٨٠١ للتدريب و٣٬٩٣١ للتحقق و٣٬٩٣٥ للاختبار. لم يُدرج ملف البيانات الخام بسبب عدم التحقق من حقوق إعادة النشر؛ يلزم توفير بيانات من مصدر مصرح به لإعادة التشغيل."
+      "An educational analysis of FIFA video-game metadata, not actual player scouting or transfer valuation. Validation tuning stays separate from final holdout evaluation. The dataset has 19,667 rows: 11,801 training, 3,931 validation and 3,935 holdout. Raw data is excluded because redistribution rights have not been verified; an authorized dataset is required to reproduce the analysis.",
+      "مشروع تعليمي لتحليل بيانات لعبة FIFA، مش تقييم أداء لاعبين حقيقيين ولا أسعار انتقالات. ضبط الموديلات بيتم على Validation منفصلة عن الاختبار النهائي. البيانات فيها 19,667 صف: 11,801 تدريب و3,931 تحقق و3,935 اختبار. ملف البيانات الخام مش مرفوع لأن حقوق إعادة نشره مش متأكدة، وبيحتاج بيانات مصرح بيها لإعادة التشغيل."
     ],
     "result": [
-      "KNN (k=63, chosen on validation) achieved hold-out accuracy 0.8254 and macro-F1 0.8266 against majority-baseline values 0.2745/0.1077. Ridge RMSE was 4.851M versus median-baseline 7.348M, R² 0.535; MAE 2.560M was worse than the baseline 2.178M. All regression errors are in dataset dollars.",
-      "حقق KNN ‏(k=63) المختار على التحقق دقة ٠٫٨٢٥٤ وmacro-F1 قدره ٠٫٨٢٦٦ مقابل ٠٫٢٧٤٥ و٠٫١٠٧٧ للنموذج المرجعي. بلغ RMSE لنموذج Ridge ‏٤٫٨٥١ مليون مقابل ٧٫٣٤٨ مليون للمرجع، وR² ‏٠٫٥٣٥؛ كان MAE ‏٢٫٥٦٠ مليون أسوأ من المرجع ٢٫١٧٨ مليون. الأخطاء بوحدة الدولار في البيانات."
+      "In the earlier holdout evaluation, KNN (k=63, selected on validation) achieved accuracy 0.8254 and macro-F1 0.8266, compared with the majority-class baseline of 0.2745/0.1077. Ridge achieved RMSE 4.851M versus a median baseline of 7.348M, and R² 0.535; its MAE of 2.560M was worse than the baseline’s 2.178M. Regression errors are in dataset dollars.",
+      "في تقييم سابق على بيانات الاختبار، KNN باستخدام k=63 اللي اختارناه على Validation حقق Accuracy بقيمة 0.8254 وmacro-F1 بقيمة 0.8266، قدام 0.2745 و0.1077 للمرجع. Ridge حقق RMSE بقيمة 4.851 مليون قدام 7.348 مليون للمرجع، وR² بقيمة 0.535، لكن MAE بقيمة 2.560 مليون كان أسوأ من المرجع 2.178 مليون. أخطاء Regression محسوبة بالدولار الخاص بالبيانات."
     ],
     "evidence": [
-      "Historical real-game aggregate evaluation chart · current source verified on fictional fixture",
-      "رسم تقييم إجمالي تاريخي لبيانات اللعبة · المصدر الحالي متحقق بعينة وهمية"
+      "Historical evaluation chart · current code tested on fictional data",
+      "رسم تقييم سابق لبيانات اللعبة · الكود الحالي متجرب ببيانات تجريبية"
     ],
     "noImage": false
   },
@@ -225,27 +225,27 @@ const projects = [
     "metric": "5 pages",
     "caption": [
       "Operational dashboard views",
-      "صفحات لوحة التحليل التشغيلي"
+      "صفحات الداشبورد التشغيلي"
     ],
     "name": [
       "Emergency Department Optimization in Egypt",
       "تحسين أداء أقسام الطوارئ في مصر"
     ],
     "question": [
-      "How can emergency-department workflows and crowding be understood with operational data?",
-      "كيف يمكن فهم سير العمل والازدحام في أقسام الطوارئ باستخدام البيانات التشغيلية؟"
+      "How can operational data help us understand patient flow and overcrowding in emergency departments?",
+      "إزاي البيانات التشغيلية تساعدنا نفهم سير العمل والزحمة في أقسام الطوارئ؟"
     ],
     "approach": [
-      "DEPI team project. The team constructed a dataset reflecting the workflow and field visits described in its public post, then used Power BI for descriptive analysis. Views: Overview, Non-Urgent, Crowding, Critical Cases, and Transfers.",
-      "مشروع جماعي ضمن مبادرة رواد مصر الرقمية. صمّم الفريق مجموعة بيانات تعكس سير العمل والزيارات الميدانية الموضحة في منشوره العام، واستخدم Power BI للتحليل الوصفي. الصفحات: النظرة العامة والحالات غير الطارئة والازدحام والحالات الحرجة والتحويلات."
+      "A DEPI team project. We constructed a dataset reflecting the workflows and field visits described in the team’s public post, then used Power BI for descriptive analysis. The five views cover Overview, Non-Urgent Cases, Crowding, Critical Cases and Transfers.",
+      "مشروع جماعي في DEPI. التيم عمل بيانات تعليمية بتعكس سير العمل والزيارات الميدانية اللي شرحناها في البوست العام، واستخدم Power BI للتحليل الوصفي. أعددنا 5 صفحات: نظرة عامة، حالات غير طارئة، الزحمة، الحالات الحرجة والتحويلات."
     ],
     "result": [
-      "The report explores operational patterns and team recommendations. Smart Triage was a historical team prototype; it is not presented here as a clinical decision tool. No patient outcome improvement, prediction accuracy, or medical advice is claimed. Team: Mohamed Attia, Ahmed Khater, Seif El-Sabaa and Ahmed Shebl; mentor: Abdelrahman Elfarsy.",
-      "يستعرض التقرير الأنماط التشغيلية وتوصيات الفريق. كان Smart Triage نموذجًا أوليًا سابقًا للفريق؛ لا يُقدَّم هنا كأداة اتخاذ قرار طبي. لا ندّعي تحسن نتائج المرضى أو دقة تنبؤ أو نصيحة طبية. الفريق: Mohamed Attia وAhmed Khater وSeif El-Sabaa وAhmed Shebl؛ الإشراف: Abdelrahman Elfarsy."
+      "The report explores operational patterns and the team’s recommendations. Smart Triage was a historical team prototype; it is not presented here as a clinical decision tool. We do not claim improved patient outcomes, predictive accuracy or medical advice. Team: Mohamed Attia, Ahmed Khater, Seif El-Sabaa and Ahmed Shebl; mentor: Abdelrahman Elfarsy.",
+      "التقرير بيوضح أنماط سير العمل وتوصيات التيم. Smart Triage كان نموذج أولي سابق للتيم، ومش بنقدمه هنا كأداة طبية لاتخاذ قرار. مش بندعي إن نتائج المرضى اتحسنت أو إن فيه دقة توقع مثبتة، ومش بنقدم نصايح طبية. التيم: Mohamed Attia وAhmed Khater وSeif El-Sabaa وAhmed Shebl، تحت إشراف Abdelrahman Elfarsy."
     ],
     "evidence": [
-      "Published team dashboard screenshots · constructed dataset",
-      "لقطات منشورة للوحة الفريق · مجموعة بيانات مصممة"
+      "Original team dashboard screenshots · constructed dataset",
+      "صور الداشبورد الأصلية من التيم · بيانات تعليمية مصممة"
     ],
     "image": "depi-overview.jpg",
     "noImage": false,
