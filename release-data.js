@@ -47,6 +47,20 @@ const localChecks = {
 };
 for (const [name,check] of Object.entries(localChecks)) Object.assign(projectReleases[name],check);
 
+projectReleases['AWS face detection workflow']={
+  state:['Published source · 6 local tests passed','المصدر منشور · نجح ٦ اختبارات محلية'],
+  changes:['The local review checks the image annotation workflow while preserving the original S3/Lambda lab design.','تتحقق المراجعة المحلية من معالجة الصور مع الحفاظ على تصميم مختبر S3 وLambda الأصلي.'],
+  checks:['6 isolated local tests passed, including box encoding, invalid inputs, no repeated trigger, oversized image, zero-face PNG and event skipping. No live AWS deployment has been verified and no public demo is claimed.','نجحت ٦ اختبارات محلية معزولة تشمل ترميز المستطيلات والمدخلات الخاطئة ومنع التكرار والصورة كبيرة الحجم وصورة PNG بلا وجوه وتجاهل الحدث غير المطلوب. لم يُتحقق من نشر AWS حي ولا ندّعي وجود عرض عام.'],
+  testLog:'aws-local-tests.txt',
+  github:'https://github.com/Ahmed-Mohamed-610/aws-lambda-face-detection'
+};
+projectReleases['FIFA player model evaluation']={
+  state:['Published source · 4 local tests passed','المصدر منشور · نجح ٤ اختبارات محلية'],
+  changes:['The corrected split separates validation tuning from final hold-out evaluation. The public code excludes the original game dataset, row-level predictions and coursework report; an authorized dataset is required. This is game-metadata modeling, not real-player scouting or transfer valuation.','يفصل التقسيم المصحح ضبط النماذج على مجموعة التحقق عن التقييم النهائي. لا يتضمن المصدر العام بيانات اللعبة الأصلية أو التنبؤات الفردية أو تقرير المقرر؛ يلزم مصدر بيانات مصرح به. هذه نمذجة لبيانات اللعبة وليست تحليل كشافة أو تقييم انتقالات حقيقية.'],
+  checks:['19,667 total rows; 11,801/3,931/3,935 train/validation/test. The validation-selected k=63 KNN achieved hold-out accuracy 0.8254 and macro-F1 0.8266, versus majority baseline 0.2745/0.1077. Ridge RMSE 4.851M (baseline 7.348M), R² 0.535; MAE 2.560M (baseline 2.178M).','١٩٬٦٦٧ صفًا؛ ١١٬٨٠١ تدريب و٣٬٩٣١ تحقق و٣٬٩٣٥ اختبار. بلغ KNN ‏(k=63) دقة ٠٫٨٢٥٤ وmacro-F1 ‏٠٫٨٢٦٦ مقابل ٠٫٢٧٤٥ و٠٫١٠٧٧ للمرجع. RMSE لنموذج Ridge ‏٤٫٨٥١ مليون مقابل ٧٫٣٤٨ مليون، وR² ‏٠٫٥٣٥؛ MAE ‏٢٫٥٦٠ مليون مقابل ٢٫١٧٨ مليون للمرجع.'],
+  evaluation:'fifa-holdout-evaluation.svg',
+  github:'https://github.com/Ahmed-Mohamed-610/fifa-player-modeling'
+};
 
 // Genuine current browser screenshots with historical evidence retained.
 Object.assign(projectReleases["Hybrid movie recommender"],{"historicalImage": "cinemascope-running.jpg", "mobileImage": "cinemascope-current-mobile.webp"});

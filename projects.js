@@ -27,6 +27,30 @@ Object.assign(projects.find(p=>p.name[0]==='MediTrack'),{image:'meditrack-dashbo
 const projectOrder=['Hybrid movie recommender','Book page enhancement & OCR','Student performance modeling','MediTrack','House price modeling','Mail Lab — Email Client'];
 projects.sort((a,b)=>projectOrder.indexOf(a.name[0])-projectOrder.indexOf(b.name[0]));
 
+// Additional independently hosted source projects: local results, no live deployment claim.
+projects.push(
+ {
+   group:5, groups:[3], tool:'AWS S3 · Lambda · Python · OpenCV', metric:'6 tests',
+   caption:['Local verification only','تحقق محلي فقط'],
+   name:['AWS face detection workflow','مسار اكتشاف الوجوه على AWS'],
+   question:['How can an event-driven workflow annotate an uploaded image?','كيف يمكن لمسار يعتمد على الأحداث تحديد الوجوه في صورة مرفوعة؟'],
+   approach:['Course lab: upload to an input S3 bucket, trigger a Lambda function using OpenCV, draw bounding boxes and save the annotated image in a separate output bucket.','تطبيق مختبري: رفع صورة إلى S3 لتشغيل Lambda باستخدام OpenCV، ثم رسم مستطيلات حول الوجوه وحفظ الناتج في حاوية إخراج مستقلة.'],
+   result:['The current isolated local checks passed 6 tests. The source is public, but this does not verify a deployed AWS environment or a live cloud service.','نجحت ٦ اختبارات محلية معزولة حاليًا. المصدر عام، لكن لا يمثل ذلك تحققًا من بيئة AWS منشورة أو خدمة سحابية حية.'],
+   evidence:['Genuine course lab · local test results · published source','مختبر جامعي فعلي · نتائج اختبار محلي · المصدر منشور'],
+   noImage:true
+ },
+ {
+   group:2, groups:[4], tool:'Python · Machine learning · Model evaluation', image:'fifa-holdout-evaluation.svg', metric:'0.8266 macro-F1',
+   caption:['Hold-out classification evaluation','تقييم تصنيف على عينة اختبار'],
+   name:['FIFA player model evaluation','تقييم نماذج لاعبي FIFA'],
+   question:['How can classification and regression models be evaluated without tuning on the hold-out set?','كيف يمكن تقييم نماذج التصنيف والانحدار دون ضبطها على عينة الاختبار؟'],
+   approach:['An educational analysis of FIFA video-game metadata, not actual player scouting, transfer valuation or real-world performance. The revised evaluation keeps validation tuning separate from final hold-out evaluation. The dataset has 19,667 rows: 11,801 train, 3,931 validation, and 3,935 held out. Raw data is excluded because redistribution rights are not yet verified; supply an authorized dataset to rerun.','مشروع تعليمي لتحليل بيانات لعبة FIFA، وليس تقييمًا لأداء اللاعبين الحقيقي أو الكشافة أو أسعار الانتقالات. يفصل التقييم المحدث ضبط النماذج على التحقق عن تقييم عينة الاختبار النهائية. تحتوي البيانات على ١٩٬٦٦٧ صفًا: ١١٬٨٠١ للتدريب و٣٬٩٣١ للتحقق و٣٬٩٣٥ للاختبار. لم يُدرج ملف البيانات الخام بسبب عدم التحقق من حقوق إعادة النشر؛ يلزم توفير بيانات من مصدر مصرح به لإعادة التشغيل.'],
+   result:['KNN (k=63, chosen on validation) achieved hold-out accuracy 0.8254 and macro-F1 0.8266 against majority-baseline values 0.2745/0.1077. Ridge RMSE was 4.851M versus median-baseline 7.348M, R² 0.535; MAE 2.560M was worse than the baseline 2.178M. All regression errors are in dataset dollars.','حقق KNN ‏(k=63) المختار على التحقق دقة ٠٫٨٢٥٤ وmacro-F1 قدره ٠٫٨٢٦٦ مقابل ٠٫٢٧٤٥ و٠٫١٠٧٧ للنموذج المرجعي. بلغ RMSE لنموذج Ridge ‏٤٫٨٥١ مليون مقابل ٧٫٣٤٨ مليون للمرجع، وR² ‏٠٫٥٣٥؛ كان MAE ‏٢٫٥٦٠ مليون أسوأ من المرجع ٢٫١٧٨ مليون. الأخطاء بوحدة الدولار في البيانات.'],
+   evidence:['Actual aggregate evaluation chart · dataset redistribution unverified · published source','رسم تقييم إجمالي فعلي · ترخيص البيانات غير متحقق · المصدر منشور'],
+   noImage:false
+ }
+);
+
 // Actual current local browser captures; previous real-data metrics remain separate.
 Object.assign(projects.find(p=>p.name[0]==="Hybrid movie recommender"),{"image": "cinemascope-current.webp", "metric": "48 films", "caption": ["Current synthetic demonstration", "العرض التجريبي الاصطناعي الحالي"], "evidence": ["Actual current local UI · fictional demo data", "لقطة التشغيل المحلية الحالية · بيانات تجريبية وهمية"], "result": ["The current browser run shows recommendations on the public synthetic fixture (48 films, 288 ratings, 12 viewers). In a separate earlier real-data evaluation, the revised model achieved RMSE 0.9013 and MAE 0.6971 on 20,417 chronological held-out ratings versus bias-only baseline RMSE 0.9076. These are rating-prediction errors, not ranking accuracy; the current screenshot does not reproduce those historical real-data results.", "يعرض التشغيل الحالي للمتصفح ترشيحات على العينة الاصطناعية العامة (٤٨ فيلمًا و٢٨٨ تقييمًا و١٢ مشاهدًا). في تقييم سابق منفصل على بيانات حقيقية، حقق النموذج RMSE ‏٠٫٩٠١٣ وMAE ‏٠٫٦٩٧١ على ٢٠٬٤١٧ تقييمًا زمنيًا للاختبار مقابل RMSE ‏٠٫٩٠٧٦ للمرجع. هذه أخطاء توقع التقييم لا دقة الترتيب؛ ولا تعيد الصورة الحالية إنتاج تلك النتائج التاريخية."]});
 Object.assign(projects.find(p=>p.name[0]==="Student performance modeling"),{"image": "student-studio-current.webp", "metric": "2.75 MAE", "caption": ["Score points · current synthetic fixture", "نقاط الخطأ · العينة الاصطناعية الحالية"], "evidence": ["Actual current local UI · fictional study scenarios", "لقطة التشغيل المحلية الحالية · سيناريوهات دراسية وهمية"], "result": ["The current public synthetic fixture has 640 valid rows and 128 held out; its score MAE is 2.75 points and KNN balanced accuracy is 74.2%. A separate earlier educational dataset evaluation had 1,321 held-out observations, regression MAE 1.34 points versus 2.91 baseline and KNN balanced accuracy 83.7% versus 50%. Neither result supports decisions about real students.", "تتضمن العينة الاصطناعية العامة الحالية ٦٤٠ صفًا صحيحًا و١٢٨ للاختبار؛ MAE ‏٢٫٧٥ نقطة والدقة المتوازنة لـKNN ‏٧٤٫٢٪. في تقييم سابق منفصل لبيانات تعليمية كان عدد مشاهدات الاختبار ١٬٣٢١ وMAE ‏١٫٣٤ نقطة مقابل ٢٫٩١ للمرجع ودقة KNN المتوازنة ٨٣٫٧٪ مقابل ٥٠٪. لا تصلح النتيجتان لاتخاذ قرارات عن طلاب حقيقيين."]});

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+ <title id="title">FIFA player modeling – actual aggregate hold-out results</title>
+ <desc id="desc">A hold-out comparison of tuned KNN classification and majority baseline; ridge regression lowers RMSE but increases MAE compared with the median baseline. No raw player data is shown.</desc>
+ <style>text{font-family:Arial,sans-serif;fill:#e3efff}.heading{font-weight:bold;font-size:38px}.sub{font-size:20px;fill:#9fb4ca}.panel{fill:#102238;stroke:#2b4967;stroke-width:2}.pt{font-weight:bold;font-size:25px}.label{font-size:20px}.value{font-size:21px;font-weight:bold}.muted{fill:#a9bfd6;font-size:17px}.model{fill:#55d6ca}.base{fill:#6e8eb0}</style>
+ <rect width="1200" height="750" fill="#091522"/>
+ <text x="55" y="72" class="heading">FIFA · hold-out model evaluation</text>
+ <text x="55" y="108" class="sub">19,667 rows · Train 11,801 · Validation 3,931 · Test 3,935</text>
+ <rect class="panel" x="50" y="148" width="535" height="460" rx="22"/>
+ <rect class="panel" x="615" y="148" width="535" height="460" rx="22"/>
+ <text x="80" y="199" class="pt">Classification · higher is better</text>
+ <text x="80" y="231" class="muted">KNN, k = 63 (selected on validation)</text>
+ <text x="80" y="279" class="label">Accuracy</text>
+ <rect x="80" y="295" width="288.89" height="28" rx="6" class="model"/><text x="388" y="317" class="value">0.8254</text>
+ <rect x="80" y="333" width="96.08" height="28" rx="6" class="base"/><text x="193" y="355" class="value">0.2745</text>
+ <text x="80" y="408" class="label">Macro-F1</text>
+ <rect x="80" y="424" width="289.31" height="28" rx="6" class="model"/><text x="388" y="446" class="value">0.8266</text>
+ <rect x="80" y="462" width="37.70" height="28" rx="6" class="base"/><text x="136" y="484" class="value">0.1077</text>
+ <rect x="80" y="545" width="17" height="17" rx="4" class="model"/><text x="106" y="559" class="muted">KNN model</text>
+ <rect x="250" y="545" width="17" height="17" rx="4" class="base"/><text x="276" y="559" class="muted">Majority baseline</text>
+ <text x="645" y="199" class="pt">Regression · lower is better</text>
+ <text x="645" y="231" class="muted">Ridge model · errors in dataset million $</text>
+ <text x="645" y="279" class="label">RMSE</text>
+ <rect x="645" y="295" width="207.9" height="28" rx="6" class="model"/><text x="867" y="317" class="value">4.851M</text>
+ <rect x="645" y="333" width="314.9" height="28" rx="6" class="base"/><text x="974" y="355" class="value">7.348M</text>
+ <text x="645" y="408" class="label">MAE</text>
+ <rect x="645" y="424" width="109.7" height="28" rx="6" class="model"/><text x="769" y="446" class="value">2.560M</text>
+ <rect x="645" y="462" width="93.3" height="28" rx="6" class="base"/><text x="753" y="484" class="value">2.178M</text>
+ <rect x="645" y="545" width="17" height="17" rx="4" class="model"/><text x="671" y="559" class="muted">Ridge (R² 0.535)</text>
+ <rect x="860" y="545" width="17" height="17" rx="4" class="base"/><text x="886" y="559" class="muted">Median baseline</text>
+ <text x="55" y="655" class="label">Ridge improved RMSE, but the median baseline had lower MAE.</text>
+ <text x="55" y="695" class="muted">Actual local aggregate metrics · no raw player data · redistribution rights pending.</text>
+</svg>

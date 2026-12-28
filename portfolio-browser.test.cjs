@@ -24,9 +24,9 @@ for(const viewport of [{width:1366,height:900},{width:390,height:844}]){
   const errors=[],bad=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)bad.push(r.url())});
   try{
    await page.goto(base+'/');await page.locator('.card').first().waitFor();
-   const count=await page.locator('.card').count();assert.ok(count>=6&&count<=10);
+   const count=await page.locator('.card').count();assert.equal(count,8);
    assert.equal(await page.title(),'Ahmed Khater | Intelligent Systems · AI & Machine Learning');
-   assert.equal(await page.locator('.contact-card').count(),4);
+   assert.equal(await page.locator('.contact-card').count(),4);assert.equal(await page.locator('.github-project:not(.live-project)').count(),8);
    const pdf=await page.request.get(base+'/Ahmed_Khater_CV.pdf');assert.equal(pdf.status(),200);assert.ok((await pdf.body()).subarray(0,4).equals(Buffer.from('%PDF')));
    assert.ok(await page.locator('canvas').isVisible());await shot('english-hero');
    await page.locator('#reset').click();
@@ -46,7 +46,7 @@ for(const viewport of [{width:1366,height:900},{width:390,height:844}]){
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'no horizontal overflow in '+dir);
    }
    let loaded=0;for(const img of await page.locator('.card img').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());loaded++;}
-   assert.equal(loaded,count);assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);
+   assert.equal(loaded,count-1);assert.equal(await page.locator(".text-evidence").count(),1);assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);
   }finally{await page.close();}
  });
 }

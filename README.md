@@ -1,6 +1,6 @@
 # Ahmed Khater — Portfolio
 
-A responsive bilingual intelligent systems, applied AI, data and software portfolio with selected projects, real interface screenshots, reproducible evaluation notes, source links and a downloadable public-facing CV.
+A responsive bilingual intelligent systems, applied AI, data and software portfolio with eight selected projects, real interface screenshots, reproducible evaluation notes, source links and a downloadable public-facing CV.
 
 [Portfolio website](https://ahmed-mohamed-610.github.io/portfolio/) · [GitHub profile](https://github.com/Ahmed-Mohamed-610) · [LinkedIn](https://www.linkedin.com/in/ahmed-mohamed-ahmed-khater/)
 
@@ -55,4 +55,18 @@ Local review verification: desktop (1366 × 900) and mobile (390 × 844) Chromiu
 
 All six existing case-study cards now use actual fresh local browser capture files. The previous screenshots and historical evaluation figures remain separately available; current synthetic demonstration labels are distinct from real-data results. UI images were losslessly optimized to WebP (pixel equality verified).
 
-Fresh screenshots and verification counts document the local review build. A linked public GitHub repository may still reflect its earlier published edition until its separate reviewed changes are merged. Historical evaluations and current synthetic demos are identified independently; no local test result is presented as proof of a new remote deployment.
+Fresh screenshots and verification counts document the local review build. Linked source repositories are independent from the local portfolio verification, and deployment state is checked separately. Historical evaluations and current synthetic demos are identified independently; no local test result is presented as proof of a new remote deployment.
+
+
+## Source-only additional projects
+
+Two distinct, publicly available source repositories are now included:
+[AWS S3/Lambda face detection workflow](https://github.com/Ahmed-Mohamed-610/aws-lambda-face-detection)
+and [FIFA player model evaluation](https://github.com/Ahmed-Mohamed-610/fifa-player-modeling).
+The AWS card provides its actual six-test local log, not a fabricated UI screenshot;
+no live AWS deployment or detection-accuracy claim is made. The FIFA card presents
+a chart of tested aggregate game-metadata evaluation results, not actual scouting or
+transfer valuation. The public FIFA source excludes the unverified-license raw data,
+row-level predictions, and original coursework report. Reproduction requires an
+authorized dataset. Neither project advertises a fake live demo. All eight cards link
+to real distinct public source repositories.

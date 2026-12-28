@@ -3,9 +3,24 @@ const p='./'; const html=fs.readFileSync(p+'index.html','utf8'), app=fs.readFile
 const ctx=vm.createContext({});
 vm.runInContext(fs.readFileSync(p+'projects.js','utf8')+'\n'+fs.readFileSync(p+'release-data.js','utf8')+'\nthis.result={projects,projectReleases}',ctx);
 const {projects,projectReleases}=ctx.result;
-test('curated projects, each with an actual screenshot and primary GitHub source',()=>{
- assert.ok(projects.length>=6 && projects.length<=10);assert.equal(new Set(projects.map(x=>x.name[0])).size,projects.length);
- for(const project of projects){assert.ok(fs.existsSync(p+'assets/'+project.image));const r=projectReleases[project.name[0]];assert.ok(r);assert.match(r.github,/^https:\/\/github\.com\/Ahmed-Mohamed-610\/[^/]+$/); assert.equal(r.state.length,2);}
+test('eight curated projects with distinct public GitHub sources and authentic visual or test evidence',()=>{
+ assert.equal(projects.length,8);assert.equal(new Set(projects.map(x=>x.name[0])).size,8);
+ const links=new Set();
+ for(const project of projects){
+   const r=projectReleases[project.name[0]];assert.ok(r);assert.equal(r.state.length,2);
+   assert.match(r.github,/^https:\/\/github\.com\/Ahmed-Mohamed-610\/[^/]+$/);
+   links.add(r.github);
+   assert.equal(project.pendingPublication,undefined);
+   if(project.image)assert.ok(fs.existsSync(p+'assets/'+project.image),project.image);
+   else {assert.equal(project.name[0],'AWS face detection workflow');assert.equal(project.noImage,true);assert.ok(fs.existsSync(p+'assets/'+r.testLog));}
+ }
+ assert.equal(links.size,8);
+ const aws=projectReleases['AWS face detection workflow'],fifa=projectReleases['FIFA player model evaluation'];
+ assert.equal(aws.github,'https://github.com/Ahmed-Mohamed-610/aws-lambda-face-detection');
+ assert.equal(fifa.github,'https://github.com/Ahmed-Mohamed-610/fifa-player-modeling');
+ assert.equal(aws.demo,undefined);assert.equal(fifa.demo,undefined);
+ assert.match(fifa.changes[0],/excludes the original game dataset/);
+ assert.match(fifa.changes[0],/not real-player scouting/);
 });
 // All six current local screenshots preserve exact image pixels from browser capture.
 for(const name of ['Hybrid movie recommender','Student performance modeling','Book page enhancement & OCR','House price modeling','MediTrack','Mail Lab — Email Client']){
