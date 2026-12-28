@@ -29,12 +29,23 @@ test('eight genuine projects: seven distinct GitHub sources plus public DEPI tea
  assert.equal(fifa.demo,undefined);assert.match(fifa.changes[0],/excludes the original game dataset/);
  assert.match(fifa.changes[0],/not real-player scouting/);
 });
-// All six current local screenshots preserve exact image pixels from browser capture.
-for(const name of ['Hybrid movie recommender','Student performance modeling','Book page enhancement & OCR','House price modeling','MediTrack','Mail Lab — Email Client']){
+// The retained current local screenshots and authentic new browser captures must exist.
+for(const name of ['Hybrid movie recommender','Book page enhancement & OCR','House price modeling','MediTrack']){
  const project=projects.find(x=>x.name[0]===name), rel=projectReleases[name];
  assert.match(project.image,/-current\.webp$/);
  for(const file of [project.image,rel.historicalImage,rel.mobileImage,rel.resultImage].filter(Boolean))assert.ok(fs.existsSync(p+'assets/'+file),file);
 }
+test('new featured projects, independent links, and working portable puzzle demo',()=>{
+ const quiz=projectReleases.QuizArena,puzzle=projectReleases['AI Puzzle Studio'];
+ assert.equal(quiz.github,'https://github.com/Ahmed-Mohamed-610/quizarena');
+ assert.equal(quiz.demo,undefined);assert.match(quiz.checks[0],/15 backend tests/);
+ assert.equal(puzzle.github,'https://github.com/Ahmed-Mohamed-610/ai-puzzle-studio');
+ assert.equal(puzzle.demo,'demos/ai-puzzle-studio/');
+ for(const f of ['index.html','style.css','algorithms.mjs','app.mjs','worker.mjs']) assert.ok(fs.existsSync(p+'demos/ai-puzzle-studio/'+f),f);
+ for(const release of [quiz,puzzle])for(const f of [release.mobileImage,release.resultImage])assert.ok(fs.existsSync(p+'assets/'+f),f);
+ assert.ok(!projects.some(x=>['Student performance modeling','Mail Lab — Email Client'].includes(x.name[0])));
+ for(const slug of ['mlflow-model-selection','explainable-ai-shap','smart-habit-tracker'])assert.ok(html.includes('https://github.com/Ahmed-Mohamed-610/'+slug),slug);
+});
 test('original canonical house repo and no removed companion entries',()=>{
  assert.equal(projectReleases['House price modeling'].github,'https://github.com/Ahmed-Mohamed-610/house-price-prediction');
  assert.ok(!projects.some(x=>/vehicle|stroke|olist/i.test(x.name[0])));

@@ -3,12 +3,13 @@ const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const http=require('node:http'),path=require('node:path'),fs=require('node:fs');
 let server,browser,base;
-const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.pdf':'application/pdf','.woff2':'font/woff2','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml'};
+const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.pdf':'application/pdf','.woff2':'font/woff2','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml'};
 before(async()=>{
  const root=path.resolve(process.env.PORTFOLIO_ROOT||__dirname);
  server=http.createServer((req,res)=>{
   const u=new URL(req.url,'http://localhost'); const rel=decodeURIComponent(u.pathname.replace(/^\/+/,''))||'index.html';
-  const file=path.resolve(root,rel);
+  let file=path.resolve(root,rel);
+  if(file.startsWith(root+path.sep)&&fs.existsSync(file)&&fs.statSync(file).isDirectory())file=path.join(file,'index.html');
   if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);res.end();return;}
   res.setHeader('Content-Type',mime[path.extname(file)]||'application/octet-stream');fs.createReadStream(file).pipe(res);
  });
@@ -24,7 +25,7 @@ for(const viewport of [{width:1366,height:900},{width:390,height:844}]){
   const errors=[],bad=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)bad.push(r.url())});
   try{
    await page.goto(base+'/');await page.locator('.card').first().waitFor();
-   const count=await page.locator('.card').count();assert.equal(count,8);
+   const count=await page.locator('.card').count();assert.equal(count,8);assert.equal(await page.locator('.more-repositories a').count(),3);assert.equal(await page.locator('.live-project').count(),2);assert.equal(await page.locator('.card').filter({hasText:'QuizArena'}).count(),1);assert.equal(await page.locator('.card').filter({hasText:'AI Puzzle Studio'}).count(),1);assert.equal(await page.locator('.card').filter({hasText:'Mail Lab'}).count(),0);assert.equal(await page.locator('.card').filter({hasText:'Student performance modeling'}).count(),0);
    assert.equal(await page.title(),'Ahmed Khater | Intelligent Systems · AI & Machine Learning');
    assert.equal(await page.locator('.contact-card').count(),4);assert.equal(await page.locator('.project-repo-row a[href^="https://github.com/"]').count(),8);assert.equal(await page.locator('.case-study-project').count(),1);assert.equal(await page.locator('.publication-project').count(),1);assert.equal(await page.locator('.dashboard-project').count(),1);assert.equal(await page.locator('#history article').count(),7);assert.equal(await page.locator('#credentials > div').count(),7);
    const pdf=await page.request.get(base+'/Ahmed_Khater_CV.pdf');assert.equal(pdf.status(),200);assert.ok((await pdf.body()).subarray(0,4).equals(Buffer.from('%PDF')));assert.equal(require('node:crypto').createHash('sha256').update(await pdf.body()).digest('hex'),'c3de77d5f6f0beaf6c4f6165255ab0d4ccd967ba45af03b9b733672439df272b');
@@ -47,6 +48,7 @@ for(const viewport of [{width:1366,height:900},{width:390,height:844}]){
    }
    let loaded=0;for(const img of await page.locator('.card img').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());loaded++;}
    assert.equal(loaded,count);assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);
+   await page.goto(base+'/demos/ai-puzzle-studio/');await page.locator('#compare').click();await page.locator('#puzzle-status').getByText('A* Search solved in 3 moves',{exact:false}).waitFor({timeout:20000});assert.equal(await page.locator('#comparison tr').count(),3);await page.locator('#tab-sudoku').click();await page.locator('#run-sudoku').click();await page.locator('#sudoku-status').getByText('Valid solution found',{exact:false}).waitFor({timeout:20000});assert.equal(await page.locator('#sudoku-board .solved').count(),51);assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);
   }finally{await page.close();}
  });
 }

@@ -1,81 +1,183 @@
-/* Revised editions only appear after verification. Source report companions are labeled separately. */
-const projectReleases = {};
-projectReleases['Student performance modeling']={state:['Updated edition · 6 tests passed','نسخة محدثة · نجحت ٦ اختبارات'],changes:['Rebuilt the Streamlit interface around fictional study routines, added a held-out evaluation dashboard, and moved preprocessing inside the training pipeline to prevent pre-split leakage. Identical modeled feature vectors are grouped before splitting.','طُوّرت واجهة Streamlit لتجربة عادات دراسية افتراضية، وأضيف تقييم على بيانات اختبار مستقلة، ونُقلت المعالجة داخل خط التدريب لتجنب تسرب البيانات قبل التقسيم. جُمعت المدخلات المتطابقة قبل التقسيم.'],checks:['6,606 valid rows; 5,285 train and 1,321 hold-out. Six unit and AppTest cases passed, including the actual app entry and interactive controls. The live browser UI and evaluation tab were also verified on the original dataset. The public GitHub edition includes an independently generated fictional dataset; original-data results are historical, not demo scores. Not validated for real student decisions.','٦٬٦٠٦ مشاهدة صالحة، ٥٬٢٨٥ للتدريب و١٬٣٢١ للاختبار. نجحت ستة اختبارات منها تشغيل واجهة Streamlit والتحكم التفاعلي. تم التحقق من الواجهة وصفحة التقييم على البيانات الأصلية. نسخة GitHub العامة بها بيانات وهمية مستقلة؛ الأرقام السابقة ليست نتائج تلك النسخة التجريبية. لا يصلح النموذج للقرارات عن طلاب حقيقيين.'],evaluation:'student-performance-eval.png'};
-projectReleases['Hybrid movie recommender']={state:['CinemaScope · 10 tests passed','CinemaScope · نجحت ١٠ اختبارات'],changes:['Modern Streamlit edition with sparse content similarity, sparse SVD-style collaborative ranking, movie IDs, hybrid weighting, user/genre filters, unseen-item filtering, new-viewer fallback and result export. Original 9,742 films and 100,836 ratings retained.','نسخة Streamlit حديثة مع تشابه محتوى مقتصد في الذاكرة وترتيب تعاوني بنمط SVD ومعرّفات الأفلام ووزن هجين وفلاتر المستخدم والنوع واستبعاد الأفلام المشاهدة ومعالجة المستخدم الجديد وتصدير النتائج. حُفظت بيانات ٩٬٧٤٢ فيلمًا و١٠٠٬٨٣٦ تقييمًا الأصلية.'],checks:['10 tests passed including actual Streamlit AppTest and hold-out evaluation. Per-viewer chronological split of 20,417 ratings: revised model RMSE 0.9013, MAE 0.6971, vs global-mean 1.0684 / 0.8367. The updated browser interface was also verified with actual recommendations on the original dataset. The public GitHub edition starts with a fictional demo; original dataset acquisition is documented separately. The figure reflects the historical real-data evaluation.','نجحت ١٠ اختبارات تشمل واجهة Streamlit الفعلية والتقييم على عينة اختبار. تقسيم زمني لكل مستخدم من ٢٠٬٤١٧ تقييمًا: RMSE ٠٫٩٠١٣ وMAE ٠٫٦٩٧١ مقابل ١٫٠٦٨٤ و٠٫٨٣٦٧ للمتوسط العام. تم التحقق من الواجهة ببيانات المشروع الأصلية. نسخة GitHub العامة تبدأ ببيانات وهمية، وطريقة الحصول على البيانات الأصلية موثقة. رسم التقييم يعرض الاختبار السابق على البيانات الأصلية.'],original:'movie.jpg',evaluation:'movie-validation.png'};
-projectReleases['House price modeling']={state:['Ghar · 13 API tests passed','Ghar · نجح ١٣ اختبار API'],changes:['Retained original synthetic generator; split train/validation/test before preprocessing, selected among median, regression and random forest using validation MAE, and rebuilt a validated FastAPI endpoint and responsive React/TypeScript estimator with model limitations.','تم الاحتفاظ بمولد البيانات الاصطناعية الأصلي وتقسيم التدريب والتحقق والاختبار قبل المعالجة واختيار النموذج بـMAE على بيانات التحقق، وتطوير FastAPI وواجهة React/TypeScript متجاوبة توضح حدود النموذج.'],checks:['13 backend tests, TypeScript and Vite production build, actual HTTP health/metadata/predict/invalid-input checks passed. Evaluation uses 5,054 usable generated records and 1,011 held out. The live browser example produced an actual backend estimate and returned to the form. Evaluation and result screenshots are available separately; no market valuation claim.','نجح ١٣ اختبارًا للخلفية وTypeScript وبناء Vite واختبارات HTTP الفعلية للصحة والبيانات الوصفية والتوقع والمدخل الخاطئ. التقييم من ٥٬٠٥٤ سجل مصنوع و١٬٠١١ للاختبار. تم اختبار مثال على المتصفح وحصل على تقدير فعلي من الخادم ثم عاد للنموذج. رسم التقييم ولقطة النتيجة متاحان؛ لا يوجد ادعاء بتقييم السوق.'],evaluation:'house-price-eval.png',resultImage:'ghar-result.jpg'};
-projectReleases['Mail Lab — Email Client']={state:['Secure Protocol Studio · 28 tests passed','Secure Protocol Studio · نجح ٢٨ اختبارًا'],changes:['Reworked the team coursework into a local browser mail studio, with two TLS-protected SMTP/IMAP loopback servers, selectable multi-message inbox, composer and timed TCP status. The original Tk entry is retained.','تم تطوير المشروع الجماعي إلى واجهة بريد على المتصفح محليًا، بسيرفرين محليين لـSMTP وIMAP المشفرين مع صندوق وارد متعدد الرسائل، وإرسال الرسائل وعرض إشعارات TCP ووقتها. تم الاحتفاظ بواجهة Tk الأصلية.'],checks:['12 original regressions and 16 HTTP/TLS integration checks passed; browser send/retrieve and selection of older message verified with only fictional lab accounts. Linux/Python 3.12 alternate ports tested; Windows launcher not executed in this environment. Local demo, not production.','نجح ١٢ اختبارًا أصليًا و١٦ اختبار تكامل HTTP/TLS. تم التحقق على المتصفح من إرسال واستقبال رسالة وفتح رسالة أقدم باستخدام حسابات وهمية فقط. تم الاختبار على Linux/Python 3.12 بمنافذ بديلة؛ لم يتم تشغيل ملف Windows هنا. عرض محلي وليس إنتاجيًا.'],original:'mail-lab.png'};
-projectReleases['Book page enhancement & OCR']={state:['DocumentLens · 10 tests passed','DocumentLens · نجحت ١٠ اختبارات'],changes:['Polished local responsive workbench running the original OpenCV/Tesseract pipeline. Added drag/drop, orientation and thresholding modes, side-by-side visual and OCR comparison, reference-based error reporting, export and validation; retained the original Tkinter launcher and team credit.','واجهة محلية متجاوبة جديدة تستخدم مسار OpenCV/Tesseract الأصلي، مع السحب والإفلات، ووضع الاتجاه والعتبة، ومقارنة الصورة والنص، وحساب الخطأ بالمرجع والتصدير والتحقق، مع حفظ تشغيل Tkinter ونسبة العمل للفريق.'],checks:['Six original regression tests passed using the full original dataset, plus four new actual HTTP integration checks. Manually ran the bundled page through the browser and verified the displayed before/after OCR values and filter trace. Screenshot is the real run of one private test fixture. The public GitHub sample uses a different neutral seed; its own four HTTP checks passed and the full coursework dataset is excluded.','نجحت ٦ اختبارات أصلية باستخدام مجموعة البيانات الأصلية الكاملة، و٤ اختبارات تكامل HTTP جديدة. تم تشغيل العينة من المتصفح والتحقق من القيم المعروضة وتتبع الفلاتر. الصورة لقطة تشغيل عينة اختبار خاصة. عينة GitHub العامة تستخدم قيمة تهيئة مختلفة، ونجحت اختبارات HTTP الأربعة الخاصة بها. بيانات المقرر الكاملة غير منشورة.'],original:'ocr.webp'};
-projectReleases['MediTrack']={state:['Portfolio edition · 20 Flutter tests','نسخة البورتفوليو · نجح ٢٠ اختبار Flutter'],changes:['Redesigned responsive dashboard, clarified personal medicines vs US FDA labels, improved search handling and error states, fixed inherited form-controller and responsive stream lifecycle issues, and added an isolated fictional demo mode with no real Firebase initialization or patient data.','تم تصميم لوحة متجاوبة، وفصل الأدوية الشخصية عن البحث في معلومات FDA الأمريكية، وتحسين معالجة البحث والأخطاء، وإصلاح أعطال دورة حياة النموذج وتدفقات البيانات عند تغيّر حجم الشاشة، وإضافة وضع تجريبي معزول ببيانات وهمية دون Firebase فعلي أو بيانات صحية شخصية.'],checks:['20 Flutter tests passed including concurrent/repeated stream listeners, resized mobile dashboard, form save, CRUD and API behavior. Analyzer completed with zero errors/warnings (informational compatibility notices remain). Actual live Dart OpenFDA public-reference smoke returned 16 labels; demo itself uses fictional fixtures only. Web release compiled; actual browser at 500px opened medicines, returned to the dashboard and scrolled without the prior stream error. Real cloud storage and device reminders remain unverified.','نجح ٢٠ اختبار Flutter منها الاستماع المتزامن والمتكرر لتدفقات البيانات وتغيير مقاس الشاشة وحفظ نموذج الهاتف والتعديل والإضافة والحذف وسلوك API. انتهى التحليل بلا أخطاء أو تحذيرات مع ملاحظات توافق فقط. أعاد اختبار عميل Dart الخارجي الفعلي ١٦ نتيجة لبحث مرجعي عام؛ العرض يستخدم بيانات وهمية فقط. نجح بناء الويب وتم اختبار فتح الأدوية والعودة والتمرير على المتصفح بعرض ٥٠٠ بكسل دون تكرار الخطأ. لم يُختبر التخزين السحابي الفعلي وإشعارات الجهاز.'],demo:'https://ahmed-mohamed-610.github.io/portfolio/demos/meditrack/',resultImage:'meditrack-mobile-v2.jpg'};
-// Verified public repositories on Ahmed's confirmed primary GitHub account.
-const mainGitHub = 'https://github.com/Ahmed-Mohamed-610/';
-for (const [name, slug] of Object.entries({
- 'Hybrid movie recommender':'cinemascope',
- 'Book page enhancement & OCR':'documentlens-ocr',
- 'Mail Lab — Email Client':'mail-lab',
- 'MediTrack':'meditrack-flutter',
- 'Student performance modeling':'student-performance-studio',
- 'House price modeling':'house-price-prediction'
-})) projectReleases[name].github=mainGitHub+slug;
-
-// The following results relate to the current local verification pass. Historical
-// dataset/model figures and original screenshots above are unchanged.
-const localChecks = {
-  'Hybrid movie recommender': {
-    state:['Local audit · 12 tests passed','مراجعة محلية · نجح ١٢ اختبارًا'],
-    checks:['Current local verification passed 12/12 tests including Streamlit AppTest. The earlier chronological 20,417-rating evaluation and the original interface screenshot document a separate historical real-data run; the current tests do not constitute a new real-data evaluation.','نجح ١٢ من ١٢ اختبارًا في المراجعة المحلية الحالية بما فيها Streamlit AppTest. يظل التقييم الزمني السابق على ٢٠٬٤١٧ تقييمًا ولقطة الواجهة الأصلية توثيقًا لتجربة بيانات حقيقية سابقة منفصلة؛ الاختبارات الحالية ليست تقييمًا جديدًا على البيانات الحقيقية.']
+// Verification and source links for the eight showcased case studies.
+const projectReleases = {
+  "Hybrid movie recommender": {
+    "state": [
+      "Local audit · 12 tests passed",
+      "مراجعة محلية · نجح ١٢ اختبارًا"
+    ],
+    "changes": [
+      "Modern Streamlit edition with sparse content similarity, sparse SVD-style collaborative ranking, movie IDs, hybrid weighting, user/genre filters, unseen-item filtering, new-viewer fallback and result export. Original 9,742 films and 100,836 ratings retained.",
+      "نسخة Streamlit حديثة مع تشابه محتوى مقتصد في الذاكرة وترتيب تعاوني بنمط SVD ومعرّفات الأفلام ووزن هجين وفلاتر المستخدم والنوع واستبعاد الأفلام المشاهدة ومعالجة المستخدم الجديد وتصدير النتائج. حُفظت بيانات ٩٬٧٤٢ فيلمًا و١٠٠٬٨٣٦ تقييمًا الأصلية."
+    ],
+    "checks": [
+      "Current local verification passed 12/12 tests including Streamlit AppTest. The earlier chronological 20,417-rating evaluation and the original interface screenshot document a separate historical real-data run; the current tests do not constitute a new real-data evaluation.",
+      "نجح ١٢ من ١٢ اختبارًا في المراجعة المحلية الحالية بما فيها Streamlit AppTest. يظل التقييم الزمني السابق على ٢٠٬٤١٧ تقييمًا ولقطة الواجهة الأصلية توثيقًا لتجربة بيانات حقيقية سابقة منفصلة؛ الاختبارات الحالية ليست تقييمًا جديدًا على البيانات الحقيقية."
+    ],
+    "original": "movie.jpg",
+    "evaluation": "movie-validation.png",
+    "github": "https://github.com/Ahmed-Mohamed-610/cinemascope",
+    "historicalImage": "cinemascope-running.jpg",
+    "mobileImage": "cinemascope-current-mobile.webp"
   },
-  'Student performance modeling': {
-    state:['Local audit · 7 tests passed','مراجعة محلية · نجح ٧ اختبارات'],
-    checks:['Current local verification passed 7/7 tests including Streamlit AppTest. The original educational hold-out statistics are historical; current testing of the public demo is separate and does not reproduce the original dataset evaluation.','نجح ٧ من ٧ اختبارات محلية تشمل Streamlit AppTest. إحصاءات عينة الاختبار التعليمية الأصلية نتائج سابقة؛ اختبار العرض العام الحالي منفصل ولا يعيد تقييم مجموعة البيانات الأصلية.']
+  "Book page enhancement & OCR": {
+    "state": [
+      "Local audit · 5 integration tests",
+      "مراجعة محلية · ٥ اختبارات تكامل"
+    ],
+    "changes": [
+      "Polished local responsive workbench running the original OpenCV/Tesseract pipeline. Added drag/drop, orientation and thresholding modes, side-by-side visual and OCR comparison, reference-based error reporting, export and validation; retained the original Tkinter launcher and team credit.",
+      "واجهة محلية متجاوبة جديدة تستخدم مسار OpenCV/Tesseract الأصلي، مع السحب والإفلات، ووضع الاتجاه والعتبة، ومقارنة الصورة والنص، وحساب الخطأ بالمرجع والتصدير والتحقق، مع حفظ تشغيل Tkinter ونسبة العمل للفريق."
+    ],
+    "checks": [
+      "Current verification passed five integration tests after input-handling hardening. A separate current local one-sample Upright Grayscale run yielded CER 2.16% before enhancement and 0.24% afterward. The historical screenshot and its 37.26% to 0.24% figure represent an earlier configuration. Neither is a general OCR accuracy claim.",
+      "نجحت خمسة اختبارات تكامل محلية بعد تحسين التحقق من المدخلات. وفي تشغيل محلي منفصل لعينة واحدة باستخدام Upright Grayscale بلغ CER قبل التحسين ٢٫١٦٪ وبعده ٠٫٢٤٪. أما لقطة التشغيل السابقة ورقم ٣٧٫٢٦٪ إلى ٠٫٢٤٪ فيخصان إعدادًا سابقًا. لا يمثل أي منهما دقة OCR عامة."
+    ],
+    "original": "ocr.webp",
+    "github": "https://github.com/Ahmed-Mohamed-610/documentlens-ocr",
+    "historicalImage": "documentlens-running.jpg",
+    "mobileImage": "documentlens-current-mobile.webp"
   },
-  'Mail Lab — Email Client': {
-    state:['Local audit · 31 checks passed','مراجعة محلية · نجح ٣١ اختبارًا'],
-    checks:['Current verification passed 12 original regression checks plus 19 HTTP/TLS integration checks with local lab accounts only. The original browser screenshot remains evidence of the earlier run; this is not a public mail service.','نجح ١٢ اختبارًا أصليًا و١٩ اختبار تكامل HTTP/TLS في المراجعة الحالية باستخدام حسابات مختبرية محلية فقط. تبقى لقطة الواجهة الأصلية توثيقًا للتشغيل السابق؛ ليست خدمة بريد عامة.']
+  "MediTrack": {
+    "state": [
+      "Historical · 20 Flutter tests",
+      "سابقًا · ٢٠ اختبار Flutter"
+    ],
+    "changes": [
+      "Redesigned responsive dashboard, clarified personal medicines vs US FDA labels, improved search handling and error states, fixed inherited form-controller and responsive stream lifecycle issues, and added an isolated fictional demo mode with no real Firebase initialization or patient data.",
+      "تم تصميم لوحة متجاوبة، وفصل الأدوية الشخصية عن البحث في معلومات FDA الأمريكية، وتحسين معالجة البحث والأخطاء، وإصلاح أعطال دورة حياة النموذج وتدفقات البيانات عند تغيّر حجم الشاشة، وإضافة وضع تجريبي معزول ببيانات وهمية دون Firebase فعلي أو بيانات صحية شخصية."
+    ],
+    "checks": [
+      "The earlier edition recorded 20 passing Flutter tests and a compiled fictional-data web demo. A new Flutter suite run was not possible because the required SDK was unavailable. Live Firebase storage and physical device reminders remain unverified.",
+      "سجلت النسخة السابقة نجاح ٢٠ اختبار Flutter ونسخة ويب مبنية ببيانات وهمية. تعذرت إعادة اختبارات Flutter لعدم توفر SDK اللازم؛ لم يُتحقق من تخزين Firebase الفعلي وتنبيهات الأجهزة الحقيقية."
+    ],
+    "demo": "https://ahmed-mohamed-610.github.io/portfolio/demos/meditrack/",
+    "resultImage": "meditrack-current-result.webp",
+    "github": "https://github.com/Ahmed-Mohamed-610/meditrack-flutter",
+    "historicalImage": "meditrack-dashboard.png",
+    "mobileImage": "meditrack-current-mobile.webp"
   },
-  'Book page enhancement & OCR': {
-    state:['Local audit · 5 integration tests','مراجعة محلية · ٥ اختبارات تكامل'],
-    checks:['Current verification passed five integration tests after input-handling hardening. A separate current local one-sample Upright Grayscale run yielded CER 2.16% before enhancement and 0.24% afterward. The historical screenshot and its 37.26% to 0.24% figure represent an earlier configuration. Neither is a general OCR accuracy claim.','نجحت خمسة اختبارات تكامل محلية بعد تحسين التحقق من المدخلات. وفي تشغيل محلي منفصل لعينة واحدة باستخدام Upright Grayscale بلغ CER قبل التحسين ٢٫١٦٪ وبعده ٠٫٢٤٪. أما لقطة التشغيل السابقة ورقم ٣٧٫٢٦٪ إلى ٠٫٢٤٪ فيخصان إعدادًا سابقًا. لا يمثل أي منهما دقة OCR عامة.']
+  "House price modeling": {
+    "state": [
+      "Local audit · 13 API tests",
+      "مراجعة محلية · ١٣ اختبار API"
+    ],
+    "changes": [
+      "Retained original synthetic generator; split train/validation/test before preprocessing, selected among median, regression and random forest using validation MAE, and rebuilt a validated FastAPI endpoint and responsive React/TypeScript estimator with model limitations.",
+      "تم الاحتفاظ بمولد البيانات الاصطناعية الأصلي وتقسيم التدريب والتحقق والاختبار قبل المعالجة واختيار النموذج بـMAE على بيانات التحقق، وتطوير FastAPI وواجهة React/TypeScript متجاوبة توضح حدود النموذج."
+    ],
+    "checks": [
+      "Current local verification reran and passed 13 API tests, the production frontend build and actual HTTP checks. The published 1,011-row historical synthetic hold-out statistics remain unchanged; these results are not market validation.",
+      "أُعيد تشغيل ١٣ اختبار API وبناء الواجهة للإنتاج واختبارات HTTP الفعلية بنجاح. إحصاءات عينة الـ١٬٠١١ صفًا اصطناعيًا السابقة بقيت كما هي؛ لا يمثل ذلك تحققًا من سوق حقيقي."
+    ],
+    "evaluation": "house-price-eval.png",
+    "resultImage": "ghar-current-result.webp",
+    "github": "https://github.com/Ahmed-Mohamed-610/house-price-prediction",
+    "historicalImage": "ghar-form.jpg",
+    "mobileImage": "ghar-current-mobile.webp"
   },
-  'House price modeling': {
-    state:['Local audit · 13 API tests','مراجعة محلية · ١٣ اختبار API'],
-    checks:['Current local verification reran and passed 13 API tests, the production frontend build and actual HTTP checks. The published 1,011-row historical synthetic hold-out statistics remain unchanged; these results are not market validation.','أُعيد تشغيل ١٣ اختبار API وبناء الواجهة للإنتاج واختبارات HTTP الفعلية بنجاح. إحصاءات عينة الـ١٬٠١١ صفًا اصطناعيًا السابقة بقيت كما هي؛ لا يمثل ذلك تحققًا من سوق حقيقي.']
+  "FIFA player model evaluation": {
+    "state": [
+      "Published source · 4 local tests passed",
+      "المصدر منشور · نجح ٤ اختبارات محلية"
+    ],
+    "changes": [
+      "The corrected split separates validation tuning from final hold-out evaluation. The public code excludes the original game dataset, row-level predictions and coursework report; an authorized dataset is required. This is game-metadata modeling, not real-player scouting or transfer valuation.",
+      "يفصل التقسيم المصحح ضبط النماذج على مجموعة التحقق عن التقييم النهائي. لا يتضمن المصدر العام بيانات اللعبة الأصلية أو التنبؤات الفردية أو تقرير المقرر؛ يلزم مصدر بيانات مصرح به. هذه نمذجة لبيانات اللعبة وليست تحليل كشافة أو تقييم انتقالات حقيقية."
+    ],
+    "checks": [
+      "19,667 total rows; 11,801/3,931/3,935 train/validation/test. The validation-selected k=63 KNN achieved hold-out accuracy 0.8254 and macro-F1 0.8266, versus majority baseline 0.2745/0.1077. Ridge RMSE 4.851M (baseline 7.348M), R² 0.535; MAE 2.560M (baseline 2.178M).",
+      "١٩٬٦٦٧ صفًا؛ ١١٬٨٠١ تدريب و٣٬٩٣١ تحقق و٣٬٩٣٥ اختبار. بلغ KNN ‏(k=63) دقة ٠٫٨٢٥٤ وmacro-F1 ‏٠٫٨٢٦٦ مقابل ٠٫٢٧٤٥ و٠٫١٠٧٧ للمرجع. RMSE لنموذج Ridge ‏٤٫٨٥١ مليون مقابل ٧٫٣٤٨ مليون، وR² ‏٠٫٥٣٥؛ MAE ‏٢٫٥٦٠ مليون مقابل ٢٫١٧٨ مليون للمرجع."
+    ],
+    "evaluation": "fifa-holdout-evaluation.svg",
+    "github": "https://github.com/Ahmed-Mohamed-610/fifa-player-modeling"
   },
-  'MediTrack': {
-    state:['Historical · 20 Flutter tests','سابقًا · ٢٠ اختبار Flutter'],
-    checks:['The earlier edition recorded 20 passing Flutter tests and a compiled fictional-data web demo. A new Flutter suite run was not possible because the required SDK was unavailable. Live Firebase storage and physical device reminders remain unverified.','سجلت النسخة السابقة نجاح ٢٠ اختبار Flutter ونسخة ويب مبنية ببيانات وهمية. تعذرت إعادة اختبارات Flutter لعدم توفر SDK اللازم؛ لم يُتحقق من تخزين Firebase الفعلي وتنبيهات الأجهزة الحقيقية.']
+  "Emergency Department Optimization in Egypt": {
+    "state": [
+      "DEPI team dashboard · public source post",
+      "لوحة DEPI جماعية · منشور المصدر العام"
+    ],
+    "changes": [
+      "The original team post documents field visits, a constructed workflow dataset and five Power BI report views: Overview, Non-Urgent, Crowding, Critical Cases and Transfers. Smart Triage was a historical prototype alongside the analytics work. This case study is descriptive operational analytics, not patient-facing medical guidance.",
+      "يوثق منشور الفريق الأصلي الزيارات الميدانية ومجموعة بيانات صُممت وفق سير العمل وخمس صفحات Power BI: Overview وNon-Urgent وCrowding وCritical Cases وTransfers. كان Smart Triage نموذجًا أوليًا سابقًا بجانب التحليل. تعرض دراسة الحالة تحليلًا تشغيليًا وصفيًا وليس إرشادًا طبيًا للمرضى."
+    ],
+    "checks": [
+      "Original team post reviewed for project title, five report pages and attribution. The team’s original Power BI share link showed content unavailable at verification, so the five published team screenshots are provided instead. No clinical validation or live diagnostic demo is offered.",
+      "تمت مراجعة منشور الفريق الأصلي للتحقق من عنوان المشروع وصفحات التقرير الخمس ونسبة العمل. أظهر رابط مشاركة Power BI الأصلي أن المحتوى غير متاح عند التحقق، لذا تعرض دراسة الحالة اللقطات الخمس التي نشرها الفريق. لا يوجد تحقق سريري أو عرض تشخيصي حي."
+    ],
+    "publication": "https://lnkd.in/p/e2RbPT2v",
+    "dashboardUnavailable": true,
+    "caseStudy": "https://github.com/Ahmed-Mohamed-610/Smart-Triage-Egypt/tree/main/docs/depi-dashboard",
+    "gallery": [
+      {
+        "image": "depi-overview.jpg",
+        "label": [
+          "Overview",
+          "نظرة عامة"
+        ]
+      },
+      {
+        "image": "depi-non-urgent.jpg",
+        "label": [
+          "Non-Urgent",
+          "الحالات غير الطارئة"
+        ]
+      },
+      {
+        "image": "depi-crowding.jpg",
+        "label": [
+          "Crowding",
+          "الازدحام"
+        ]
+      },
+      {
+        "image": "depi-critical.jpg",
+        "label": [
+          "Critical Cases",
+          "الحالات الحرجة"
+        ]
+      },
+      {
+        "image": "depi-transfers.jpg",
+        "label": [
+          "Transfers",
+          "التحويلات"
+        ]
+      }
+    ]
+  },
+  "QuizArena": {
+    "state": [
+      "Local verification · 15 backend tests",
+      "تحقق محلي · ١٥ اختبارًا للخادم"
+    ],
+    "changes": [
+      "The updated project strengthens room and player authorization, validation, multiplayer state synchronization and responsive interfaces. The public source excludes the original local database and uses fictional data.",
+      "تحسّن النسخة المحدثة صلاحيات الغرف واللاعبين والتحقق من المدخلات ومزامنة حالة اللعبة والواجهات المتجاوبة. لا يتضمن المصدر العام قاعدة البيانات المحلية الأصلية ويستخدم بيانات تجريبية."
+    ],
+    "checks": [
+      "15 backend tests passed. Actual browser smoke verified two players and two rounds, answer retention after refresh, a persisted Hall of Fame and mobile interaction. The backend must be started locally; no hosted multiplayer demo is linked.",
+      "نجح ١٥ اختبارًا للخادم. تحقق تشغيل فعلي في المتصفح من لاعبين وجولتين وبقاء الإجابة بعد تحديث الصفحة وحفظ النتائج والتفاعل على الهاتف. يجب تشغيل الخادم محليًا؛ لا يوجد رابط لخادم مسابقات مستضاف."
+    ],
+    "github": "https://github.com/Ahmed-Mohamed-610/quizarena",
+    "mobileImage": "quizarena-player.jpg",
+    "resultImage": "quizarena-lobby.jpg"
+  },
+  "AI Puzzle Studio": {
+    "state": [
+      "Verified · interactive browser demo",
+      "تم التحقق · عرض تفاعلي في المتصفح"
+    ],
+    "changes": [
+      "Original Python search and constraint-solving coursework is preserved in its source repository. The browser version adds a Web Worker, editable boards, path playback, comparison metrics and responsive controls, with no external data service.",
+      "حُفظت مشاريع البحث وحل القيود الأصلية بلغة Python في المستودع. تضيف نسخة المتصفح Web Worker ولوحات قابلة للتعديل وعرض خطوات الحل ومقاييس مقارنة وواجهة متجاوبة دون خدمة بيانات خارجية."
+    ],
+    "checks": [
+      "10 algorithm tests passed; desktop and mobile browser flows passed for comparison, solution playback, unsolvable state detection, Sudoku and conflict validation. No horizontal overflow or browser errors were observed.",
+      "نجح ١٠ اختبارات للخوارزميات؛ ونجح اختبار المتصفح على الكمبيوتر والهاتف للمقارنة وعرض الحل والكشف عن الحالات غير القابلة للحل وSudoku والتحقق من التعارضات. لم تظهر أخطاء بالمتصفح أو تجاوز أفقي."
+    ],
+    "github": "https://github.com/Ahmed-Mohamed-610/ai-puzzle-studio",
+    "demo": "demos/ai-puzzle-studio/",
+    "mobileImage": "puzzle-studio-mobile.png",
+    "resultImage": "puzzle-studio-sudoku.png"
   }
-};
-for (const [name,check] of Object.entries(localChecks)) Object.assign(projectReleases[name],check);
-
-projectReleases['FIFA player model evaluation']={
-  state:['Published source · 4 local tests passed','المصدر منشور · نجح ٤ اختبارات محلية'],
-  changes:['The corrected split separates validation tuning from final hold-out evaluation. The public code excludes the original game dataset, row-level predictions and coursework report; an authorized dataset is required. This is game-metadata modeling, not real-player scouting or transfer valuation.','يفصل التقسيم المصحح ضبط النماذج على مجموعة التحقق عن التقييم النهائي. لا يتضمن المصدر العام بيانات اللعبة الأصلية أو التنبؤات الفردية أو تقرير المقرر؛ يلزم مصدر بيانات مصرح به. هذه نمذجة لبيانات اللعبة وليست تحليل كشافة أو تقييم انتقالات حقيقية.'],
-  checks:['19,667 total rows; 11,801/3,931/3,935 train/validation/test. The validation-selected k=63 KNN achieved hold-out accuracy 0.8254 and macro-F1 0.8266, versus majority baseline 0.2745/0.1077. Ridge RMSE 4.851M (baseline 7.348M), R² 0.535; MAE 2.560M (baseline 2.178M).','١٩٬٦٦٧ صفًا؛ ١١٬٨٠١ تدريب و٣٬٩٣١ تحقق و٣٬٩٣٥ اختبار. بلغ KNN ‏(k=63) دقة ٠٫٨٢٥٤ وmacro-F1 ‏٠٫٨٢٦٦ مقابل ٠٫٢٧٤٥ و٠٫١٠٧٧ للمرجع. RMSE لنموذج Ridge ‏٤٫٨٥١ مليون مقابل ٧٫٣٤٨ مليون، وR² ‏٠٫٥٣٥؛ MAE ‏٢٫٥٦٠ مليون مقابل ٢٫١٧٨ مليون للمرجع.'],
-  evaluation:'fifa-holdout-evaluation.svg',
-  github:'https://github.com/Ahmed-Mohamed-610/fifa-player-modeling'
-};
-
-// Genuine current browser screenshots with historical evidence retained.
-Object.assign(projectReleases["Hybrid movie recommender"],{"historicalImage": "cinemascope-running.jpg", "mobileImage": "cinemascope-current-mobile.webp"});
-Object.assign(projectReleases["Student performance modeling"],{"historicalImage": "student-studio-running.jpg", "mobileImage": "student-studio-current-mobile.webp"});
-Object.assign(projectReleases["Book page enhancement & OCR"],{"historicalImage": "documentlens-running.jpg", "mobileImage": "documentlens-current-mobile.webp"});
-Object.assign(projectReleases["House price modeling"],{"historicalImage": "ghar-form.jpg", "mobileImage": "ghar-current-mobile.webp", "resultImage": "ghar-current-result.webp"});
-Object.assign(projectReleases["MediTrack"],{"historicalImage": "meditrack-dashboard.png", "mobileImage": "meditrack-current-mobile.webp", "resultImage": "meditrack-current-result.webp"});
-Object.assign(projectReleases["Mail Lab — Email Client"],{"historicalImage": "mail-lab-portfolio.jpg", "mobileImage": "mail-lab-current-mobile.webp"});
-
-
-projectReleases['Emergency Department Optimization in Egypt']={
- state:['DEPI team dashboard · public source post','لوحة DEPI جماعية · منشور المصدر العام'],
- changes:['The original team post documents field visits, a constructed workflow dataset and five Power BI report views: Overview, Non-Urgent, Crowding, Critical Cases and Transfers. Smart Triage was a historical prototype alongside the analytics work. This case study is descriptive operational analytics, not patient-facing medical guidance.','يوثق منشور الفريق الأصلي الزيارات الميدانية ومجموعة بيانات صُممت وفق سير العمل وخمس صفحات Power BI: Overview وNon-Urgent وCrowding وCritical Cases وTransfers. كان Smart Triage نموذجًا أوليًا سابقًا بجانب التحليل. تعرض دراسة الحالة تحليلًا تشغيليًا وصفيًا وليس إرشادًا طبيًا للمرضى.'],
- checks:['Original team post reviewed for project title, five report pages and attribution. The team’s original Power BI share link showed content unavailable at verification, so the five published team screenshots are provided instead. No clinical validation or live diagnostic demo is offered.','تمت مراجعة منشور الفريق الأصلي للتحقق من عنوان المشروع وصفحات التقرير الخمس ونسبة العمل. أظهر رابط مشاركة Power BI الأصلي أن المحتوى غير متاح عند التحقق، لذا تعرض دراسة الحالة اللقطات الخمس التي نشرها الفريق. لا يوجد تحقق سريري أو عرض تشخيصي حي.'],
- publication:'https://lnkd.in/p/e2RbPT2v',
- dashboardUnavailable:true,
- caseStudy:'https://github.com/Ahmed-Mohamed-610/Smart-Triage-Egypt/tree/main/docs/depi-dashboard',
- gallery:[
- {image:'depi-overview.jpg',label:['Overview','نظرة عامة']},
- {image:'depi-non-urgent.jpg',label:['Non-Urgent','الحالات غير الطارئة']},
- {image:'depi-crowding.jpg',label:['Crowding','الازدحام']},
- {image:'depi-critical.jpg',label:['Critical Cases','الحالات الحرجة']},
- {image:'depi-transfers.jpg',label:['Transfers','التحويلات']}
- ]
 };

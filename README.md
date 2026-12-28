@@ -14,7 +14,7 @@ cd portfolio
 python -m http.server 8000
 ```
 
-Open `http://localhost:8000/`. The linked MediTrack demo opens its public fictional-data deployment. The full portable ZIP also includes the compiled local demo.
+Open `http://localhost:8000/`. The two featured interactive demos are MediTrack (fictional-data Flutter edition) and AI Puzzle Studio (local graph search/CSP). The portable ZIP contains both. QuizArena runs locally with the Flask/Socket.IO source linked from its card.
 
 ## Structure
 
@@ -53,10 +53,14 @@ The original portfolio experience and credential entries were restored at the ow
 
 Local review verification: desktop (1366 × 900) and mobile (390 × 844) Chromium visitor-flow tests passed in English and Arabic against the extracted deployable archive. This verifies the staging build locally; it is not evidence of a completed remote deployment. The browser suite supports an optional PORTFOLIO_ROOT environment variable for testing an extracted archive and PORTFOLIO_SCREENSHOTS_DIR for genuine verification screenshots.
 
-All six existing case-study cards now use actual fresh local browser capture files. The previous screenshots and historical evaluation figures remain separately available; current synthetic demonstration labels are distinct from real-data results. UI images were losslessly optimized to WebP (pixel equality verified).
+The application case-study cards use genuine browser captures. The previous screenshots and historical evaluation figures remain separately available; current synthetic demonstration labels are distinct from real-data results. UI images were losslessly optimized to WebP (pixel equality verified).
 
 Fresh screenshots and verification counts document the local review build. Linked source repositories are independent from the local portfolio verification, and deployment state is checked separately. Historical evaluations and current synthetic demos are identified independently; no local test result is presented as proof of a new remote deployment.
 
+
+## Featured project selection
+
+Eight distinct featured projects: QuizArena, AI Puzzle Studio, CinemaScope, DocumentLens, MediTrack, Ghar, FIFA Player Modeling and the original DEPI emergency-department dashboard. QuizArena and Puzzle Studio replace the Mail Lab and Student Performance Studio *gallery cards*; those existing repositories remain intact. Additional source links lead to MLflow Model Selection, Explainable AI with SHAP, and Smart Habit Tracker. The portfolio is not a runtime host for the Socket.IO multiplayer backend.
 
 ## Additional case studies
 
