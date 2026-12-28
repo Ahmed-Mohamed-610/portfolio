@@ -183,6 +183,9 @@ function active() {
   for (const link of nav.children)
     link.classList.toggle("current", link.hash === current);
   $("header").classList.toggle("scrolled", scrollY > 12);
+  const range = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = range > 0 ? Math.min(1,Math.max(0,scrollY/range)) : 0;
+  $(".reading-progress span").style.transform = "scaleX(" + progress + ")";
 }
 addEventListener("scroll", active, { passive: true });
 const clock = new Intl.DateTimeFormat("en-GB", {
@@ -246,22 +249,6 @@ $("#lang").onclick = () => {
       behavior: "instant",
     });
 };
-$("#copy").onclick = async () => {
-  try {
-    await navigator.clipboard.writeText($(".mail").textContent);
-    $("#copy").textContent = L("Copied!", "تم النسخ");
-  } catch {
-    const r = document.createRange();
-    r.selectNodeContents($(".mail"));
-    getSelection().removeAllRanges();
-    getSelection().addRange(r);
-    $("#copy").textContent = L("Email selected", "تم تحديد العنوان");
-  }
-  setTimeout(
-    () => ($("#copy").textContent = L("Copy email", "نسخ البريد")),
-    2200,
-  );
-};
 let seed = 98;
 function random() {
   seed = (seed * 16807) % 2147483647;
@@ -302,8 +289,8 @@ if (!reduce && window.gsap) {
         if (entry.isIntersecting) {
           gsap.from(entry.target, {
             opacity: 0.15,
-            y: 26,
-            duration: 0.7,
+            y: 18,
+            duration: 0.58,
             ease: "power3.out",
             clearProps: "transform,opacity",
           });
@@ -313,7 +300,7 @@ if (!reduce && window.gsap) {
     },
     { rootMargin: "0px 0px -30px 0px" },
   );
-  all(".block h2,.dash,.stack article,#history article,.portrait").forEach(
+  all(".block h2,.project-shell,.stack article,#history article,.portrait,.contact-card").forEach(
     (el) => observer.observe(el),
   );
 }

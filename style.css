@@ -1422,3 +1422,27 @@ html[dir="rtl"] #history :is(h3, small) {
 .release-mark{align-self:flex-start;color:#a4cdff!important;border:1px solid #527aaf;border-radius:7px;padding:5px 10px;font-size:12px;background:#102341;line-height:1.35}.release-panel{margin:24px 0;padding:20px;border:1px solid #274c74;border-radius:16px;background:#0a1c31}.release-panel small{color:#a6d1ff}.release-panel h3{margin:9px 0 12px}.release-panel h4{font-size:15px;color:#9ed3ff;margin:16px 0 8px}.release-actions{display:flex;flex-direction:column;gap:9px;margin-top:12px}.release-actions a{overflow-wrap:anywhere}
 /* Public GitHub source links are outside the case-study button for keyboard accessibility. */
 .project-shell{min-width:0;display:flex;flex-direction:column;gap:0}.project-shell .card{width:100%;flex:1;border-radius:24px 24px 0 0}.project-shell .card:hover{border-color:#457bd4}.project-repo-row{display:flex;min-height:58px;align-items:center;justify-content:center;border:1px solid var(--line);border-top:0;border-radius:0 0 24px 24px;background:#0d1829;padding:10px 16px}.github-project{display:flex;width:100%;justify-content:center;align-items:center;gap:10px;color:#a6d2ff;font-size:14px;font-weight:750;border:1px solid #3a669e;border-radius:11px;padding:11px;text-align:center;background:#10243e;transition:background .2s,border-color .2s}.github-project:hover{background:#193962;border-color:#8ac0ff}.github-project svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.repo-pending{color:var(--muted);font-size:13px;text-align:center}.github-profile{font-weight:800!important}.github-project:focus-visible{outline:3px solid #6de5ff;outline-offset:3px}@media(min-width:1080px){.project-shell.featured-shell{grid-column:span 2}.project-shell .featured-card{grid-column:auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}.featured-shell .github-project{max-width:320px}}
+
+
+/* Contact: clear, accessible actions instead of a long email address. */
+.reading-progress { position:absolute; bottom:0; inset-inline:0; height:2px; background:transparent; pointer-events:none; overflow:hidden; }
+.reading-progress span { display:block; width:100%; height:100%; background:linear-gradient(90deg,#528cff,#70e0ce); transform:scaleX(0); transform-origin:left; }
+[dir="rtl"] .reading-progress span { transform-origin:right; }
+.contact-intro { color:#b6c6df; max-width:640px; margin:0 auto; line-height:1.65; font-size:17px; }
+.contact-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin:36px auto 50px; max-width:1100px; text-align:start; }
+.contact-card { --contact-color:#8bb4ff; display:flex; gap:12px; align-items:center; padding:21px 16px; min-height:97px; background:#0b1628; border:1px solid #243a59; border-radius:17px; transition:border-color .22s ease, background .22s ease, box-shadow .22s ease, transform .22s ease; }
+.contact-card.gmail { --contact-color:#f6b1ae; }
+.contact-card.whatsapp { --contact-color:#6ee3ac; }
+.contact-card.linkedin { --contact-color:#78bafe; }
+.contact-card.github { --contact-color:#c4c9f4; }
+.contact-card:hover,.contact-card:focus-visible { border-color:var(--contact-color); background:#102039; transform:translateY(-4px); box-shadow:0 8px 30px #05102490; outline-offset:4px; }
+.contact-icon { display:grid; place-items:center; width:42px; height:42px; flex:0 0 42px; border-radius:12px; color:var(--contact-color); background:#1b2b40; }
+.contact-icon svg { width:25px; height:25px; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; fill:none; }
+.contact-label { min-width:0; display:flex; flex-direction:column; gap:5px; }
+.contact-label strong { color:#f4f8ff; font-size:17px; font-weight:750; line-height:1.15; }
+.contact-label span { color:#aebfda; font-size:14px; line-height:1.45; }
+.footer-bottom { display:flex; justify-content:space-between; align-items:center; text-align:start; border-top:1px solid #24334b; padding-top:24px; color:#a3b4ce; font-size:14px; gap:14px; }
+.footer-bottom a { color:#9ec5ff; white-space:nowrap; }
+@media(max-width:960px){ .contact-grid{grid-template-columns:repeat(2,minmax(0,1fr)); max-width:620px;} }
+@media(max-width:480px){ .contact-grid{gap:10px;margin:26px auto 35px;} .contact-card{min-height:94px;padding:14px 11px;gap:8px;flex-direction:column;align-items:flex-start;} .contact-icon{width:35px;height:35px;flex-basis:35px;} .contact-icon svg{width:22px;height:22px;} .contact-label strong{font-size:16px;} .contact-label span{font-size:13px;} .footer-bottom{font-size:13px;} }
+@media(prefers-reduced-motion:reduce){.contact-card:hover,.contact-card:focus-visible{transform:none;}}

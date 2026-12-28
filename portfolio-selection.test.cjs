@@ -18,3 +18,13 @@ test('every internal static navigation target exists',()=>{
  for(const x of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(x[1]),x[1]);
  assert.match(html,/https:\/\/github\.com\/Ahmed-Mohamed-610/);
 });
+
+test('contact links are real, correctly scoped and no stale Nafezly button',()=>{
+ assert.match(html,/href="mailto:ahmedkhater610@gmail\.com"/);
+ assert.match(html,/href="https:\/\/wa\.me\/201069056813"/);
+ assert.match(html,/href="https:\/\/www\.linkedin\.com\/in\/ahmed-mohamed-ahmed-khater\//);
+ assert.match(html,/href="https:\/\/github\.com\/Ahmed-Mohamed-610"/);
+ assert.equal((html.match(/class="contact-card /g)||[]).length,4);
+ assert.doesNotMatch(html,/nafezly|نفذلي/i);
+ assert.doesNotMatch(app,/\$\("#copy"\)/);
+});
