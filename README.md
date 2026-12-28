@@ -1,90 +1,69 @@
-# Ahmed Khater — Portfolio
+# Ahmed Khater | Intelligent Systems
 
-A responsive bilingual intelligent systems, applied AI, data and software portfolio with eight selected projects, real interface screenshots, reproducible evaluation notes, source links and a downloadable public-facing CV.
+بورتفوليو أحمد خاطر بالإنجليزية والعربية. كل ملفات الموقع في المجلد الرئيسي. افتح رابط GitHub Pages أو فكّ ضغط `portfolio-source.zip` لتشغيل النسخة الكاملة محليًا. تتوفر الصورة الشخصية والسيرة الذاتية الأصلية، وثمانية مشاريع وثلاثة عروض تفاعلية ومختبر لتعلّم الآلة.
 
-[Portfolio website](https://ahmed-mohamed-610.github.io/portfolio/) · [GitHub profile](https://github.com/Ahmed-Mohamed-610) · [LinkedIn](https://www.linkedin.com/in/ahmed-mohamed-ahmed-khater/)
+## التشغيل على Windows
 
-## Run locally
+نزّل `portfolio-source.zip` وفكّ الضغط بالكامل وافتح المجلد في VS Code. افتح الطرفية من داخل المجلد الذي يحتوي على هذا الملف، ثم شغّل الأمر التالي باستخدام Python 3.
 
-The repository's HTML, CSS and JavaScript are directly browsable and runnable. No build step or private credentials are needed.
-
-```bash
-git clone https://github.com/Ahmed-Mohamed-610/portfolio.git
-cd portfolio
-python -m http.server 8000
+```powershell
+py -m http.server 8000 --bind 127.0.0.1 --directory .
 ```
 
-Open `http://localhost:8000/`. The featured interactive demos are the updated fictional-data MediTrack Flutter edition and AI Puzzle Studio (local graph search/CSP). The DEPI documentation-only report explorer provides five original screenshot views and bilingual accessible transcriptions, without simulating a live Power BI report. The portable ZIP contains all three. QuizArena runs locally with the Flask/Socket.IO source linked from its card.
+افتح [الصفحة المحلية](http://127.0.0.1:8000/) واضغط Ctrl+C لإيقاف الخادم. إذا كان Python مثبتًا بالأمر `python` يمكنك استخدامه مكان `py`. استخدم هذا الخادم المحلي لتشغيل العروض المضمّنة، خصوصًا تطبيق Flutter. لا يحتاج الموقع خطوة بناء.
 
-## Structure
+## تجربة سريعة
 
-- `index.html` and `style.css`: responsive site design.
-- `app.js`, `globe.js`, `land.js`: navigation, interactive globe and bilingual controls.
-- `projects.js`, `release-data.js`: curated case studies and GitHub links.
-- `assets/`: authentic screenshots, the original profile photo, fonts and library notices.
-- `portfolio-selection.test.cjs`: regression checks for project selection and navigation.
-- `portfolio-source.zip`: portable base snapshot containing the compiled MediTrack Flutter demo. GitHub Pages regenerates the current portfolio snapshot from checked-out source on every deployment. The fresh archive will be available at [portfolio-source.zip](https://ahmed-mohamed-610.github.io/portfolio/portfolio-source.zip) after deployment; extract it into its own folder and serve it with the same command. The maintained Dart source is available separately in [meditrack-flutter](https://github.com/Ahmed-Mohamed-610/meditrack-flutter).
+- اسحب المجسّم أو ركّز عليه واستخدم الأسهم. زر الطبقات يبدّل بين أربعة مشاهد. اضغط Home أثناء التركيز على المجسّم لإعادة ضبطه، وEsc للخروج من العرض المكبّر.
+- اختر التخصص ليتغيّر لون المجسّم ثم اضغط زر عرض المشاريع. يعرض المعرض النتائج المطابقة للبحث والتخصص، ويمكنك اختيار الشبكة أو القائمة. افتح أي دراسة حالة لنسخ رابطها. من يفتح الرابط الخاص يحتاج صلاحية الوصول للموقع.
+- افتح البحث السريع باستخدام Ctrl+K أو ⌘K، واكتب KNN للوصول إلى المختبر. بعد إعادة الضبط، غيّر عدد الجيران من 5 إلى 3 من دون تحريك النقطة. سيتغير التصنيف من الدوائر الفيروزية إلى المثلثات الزرقاء.
+- يحفظ المتصفح اللغة والمظهر وطريقة عرض المشاريع محليًا. لا يحتوي ملف ZIP على إعدادات حماية استضافة الويب. احفظه في مكان خاص لاحتوائه على صورة وبيانات تواصل وملف السيرة الذاتية.
 
-## Contact
+## خريطة التعديل
 
-[Gmail](mailto:ahmedkhater610@gmail.com) · [WhatsApp](https://wa.me/201069056813) · [LinkedIn](https://www.linkedin.com/in/ahmed-mohamed-ahmed-khater/)
+| الملف في المجلد الرئيسي | الاستخدام |
+| --- | --- |
+| index.html | المقدمة والتعليم وروابط التواصل وبنية الصفحة |
+| content.js | المهارات والخبرات والشهادات باللغتين |
+| projects.js وrelease-data.js | دراسات الحالة والأدلة والروابط ولقطات الشاشة |
+| app.js وsignature.js | الترجمة والبحث والتصفية وروابط المشاريع والمعرض والعروض |
+| final.css | قياسات النسخة النهائية والألوان والحركة فوق التنسيق الأصلي |
+| sculpture.js وkinetic.js | هندسة المجسّم وإضاءته والسحب والعرض المكبّر |
+| field.js وglobe.js وland.js | موجة الجسيمات والكرة الأرضية وإحداثياتها |
+| neighbors.js | حساب تصويت أقرب الجيران وعرض حدود القرار |
+| Ahmed_Khater_CV.pdf وassets/profile.jpg | السيرة الذاتية والصورة الشخصية |
 
-## Verify
+عند تغيير ترتيب المشاريع حدّث ترتيب `caseSlugs` في `app.js` ومؤشرات `labProjects` في `signature.js`. يجب أن يطابق اسم كل مشروع بالإنجليزية المفتاح المقابل في `release-data.js`.
 
-```bash
-node --check app.js
+## العروض والتراخيص
+
+- يعمل AI Puzzle Studio داخل المتصفح ويتيح مقارنة خوارزميات حل الألغاز.
+- عرض MediTrack نسخة ويب مبنية باستخدام Flutter ببيانات تجريبية. لا يتصل بقاعدة بيانات حقيقية ولا يرسل تذكيرات. ستجد رابط مصدر التطبيق ضمن دراسة الحالة.
+- يعرض مستكشف DEPI خمس صفحات مصوّرة من تقرير الفريق ببيانات تعليمية. تظهر أسماء المساهمين والتفاصيل في دراسة الحالة.
+- تتضمن بقية الدراسات صورًا وروابط للمصادر. يحتاج QuizArena إلى خادم Flask مستقل عند تشغيل مشروعه الأصلي.
+- احتفظ بملفات تراخيص الخطوط وبيانات الخريطة وThree.js وإشعارات Flutter مع الملفات التابعة لها.
+
+## الاختبارات
+
+من المجلد الرئيسي استخدم Node.js 22 أو أحدث. في مستودع GitHub شغّل الأمر الأول، وفي نسخة ZIP بعد فك الضغط شغّل الأمر الثاني.
+
+```powershell
 node --test portfolio-selection.test.cjs
+# نسخة ZIP:
+node --test tests/portfolio-selection.test.cjs
 ```
 
-The browser regression suite checks the actual English/Arabic visitor flows on desktop and mobile. To run it, install Playwright and Chromium locally (no runtime build is required for the website):
+تتحقق الاختبارات من الملفات والروابط المحلية ومطابقة السيرة والصورة للنسختين الأصليتين، ومن نتائج KNN وشبكة المجسّم وألوانه والرسم البرمجي. حدّث الاختبارات عند استبدال السيرة أو الصورة أو تغيير عدد المشاريع.
 
-```bash
-npm install --no-save playwright
-npx playwright install chromium
-node --test portfolio-browser.test.cjs
-```
+## إضافة Signature Portfolio
 
-GitHub Pages regenerates the archive automatically before deployment. For a fresh local snapshot after modifying site files or project data, run `python scripts/sync_portfolio_zip.py`. The archive retains the compiled fictional-data MediTrack demo and copies the approved canonical CV byte-for-byte.
-
-The included demos are educational. No private datasets, account tokens, Firebase credentials or unpublished coursework are included. Individual case studies identify original project work, team attribution, portfolio revisions and test limitations. Third-party assets retain their included notices.
+- تعرض خانة Engineering, verified سجل نجاح GitHub Actions للمشاريع الثمانية في 28 ديسمبر 2026، وإجمالي 138 اختبارًا موثقًا بما فيه ثلاثة اختبارات بنية مستكشف DEPI. لا تُعد الأرقام تقديرًا عامًا للدقة.
+- مختبر ML Lab: اختر KNN أو K-Means. غيّر K إلى 2 أو 3 أو 4 في K-Means وشغّل تكرارًا واحدًا أو جميع التكرارات؛ يُحسب تخصيص النقاط وإعادة حساب المراكز وخطأ SSE داخل المتصفح دون أي خدمات خارجية. يمكن إظهار خطوط تخصيص النقاط للمراكز.
+- اختبارات `portfolio-selection.test.cjs` تشمل الآن مجموع الاختبارات، الروابط الثمانية، ثبات وواقعية الحسابات في K-Means، والحفاظ على عناصر KNN الأصلية.
 
 
-The original portfolio experience and credential entries were restored at the owner’s request. Unsupported numeric achievement claims are not repeated. The approved current CV replaces the preceding PDF at the same canonical path; previous repository history remains intact.
+## الرابط المنشور
 
-Local review verification: desktop (1366 × 900) and mobile (390 × 844) Chromium visitor-flow tests passed in English and Arabic against the extracted deployable archive. This verifies the staging build locally; it is not evidence of a completed remote deployment. The browser suite supports an optional PORTFOLIO_ROOT environment variable for testing an extracted archive and PORTFOLIO_SCREENSHOTS_DIR for genuine verification screenshots.
-
-The application case-study cards use genuine browser captures. The previous screenshots and historical evaluation figures remain separately available; current synthetic demonstration labels are distinct from real-data results. UI images were losslessly optimized to WebP (pixel equality verified).
-
-Fresh screenshots and verification counts document the local review build. Linked source repositories are independent from the local portfolio verification, and deployment state is checked separately. Historical evaluations and current synthetic demos are identified independently; no local test result is presented as proof of a new remote deployment.
-
-
-## Featured project selection
-
-Eight distinct featured projects: QuizArena, AI Puzzle Studio, CinemaScope, DocumentLens, MediTrack, Ghar, FIFA Player Modeling and the original DEPI emergency-department dashboard. QuizArena and Puzzle Studio replace the Mail Lab and Student Performance Studio *gallery cards*; those existing repositories remain intact. Additional source links lead to MLflow Model Selection, Explainable AI with SHAP, and Smart Habit Tracker. The portfolio is not a runtime host for the Socket.IO multiplayer backend.
-
-## Additional case studies
-
-FIFA player modeling has its own public source repository and the aggregate
-game-metadata evaluation chart. Raw data with unverified redistribution rights
-is excluded; this is not scouting or actual player valuation.
-
-Emergency Department Optimization in Egypt is the original DEPI team Power BI
-dashboard project. The [team post](https://lnkd.in/p/e2RbPT2v) verifies attribution
-and report workflow. The gallery links to the team's source post and dashboard
-report, not a clinical diagnostic application. No personal patient data is
-included and no patient-outcome or clinical accuracy claim is made.
-
-Project portfolio links represent distinct work. AWS face detection is removed
-from the featured gallery as requested; the original project repository and
-history are not deleted. The original experience and credential entries have
-been restored as supplied, without adding unsupported numeric achievements.
-
-The five DEPI dashboard screenshots are the published team report images, preserved byte-for-byte from the original public images. They depict a constructed dataset, not real patient records or verified operational outcomes. All seven experience and seven credential entries match the owner’s LinkedIn profile, including the Huawei course completion (not professional HCIA certification). Additional coursework is listed separately.
-
-The original Power BI share link was unavailable at verification; the live dashboard button is replaced with a local, working gallery of all five published team screenshots.
-
-The public DEPI dashboard case study (documentation only) is also available at https://github.com/Ahmed-Mohamed-610/Smart-Triage-Egypt/tree/main/docs/depi-dashboard.
-
-## Second engineering verification pass
-
-The eight featured projects were reviewed again; their case-study panels link the corresponding GitHub Actions records. The Flutter demo is rebuilt and the Puzzle Studio demo updated. The DEPI report explorer is a static, accessible reproduction guide based on published screenshots, not a clinical workflow or a newly calculated dashboard. The five original screenshots are preserved. The current CV keeps its two-page layout, five experience entries, five projects, three courses and five skill groups, with QuizArena and MLflow replacing two older CV highlights. Other projects remain available.
+- [Portfolio](https://ahmed-mohamed-610.github.io/portfolio/)
+- [Source ZIP](https://ahmed-mohamed-610.github.io/portfolio/portfolio-source.zip)
+- [CV PDF](https://ahmed-mohamed-610.github.io/portfolio/Ahmed_Khater_CV.pdf)

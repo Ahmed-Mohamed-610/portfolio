@@ -1,6 +1,6 @@
 // Orthographic projection of Three.js geometry. Cache the sphere while only flight lights move.
 (() => {
-  const el = document.querySelector("canvas"),
+  const el = document.querySelector("#atlas"),
     ctx = el.getContext("2d"),
     V = THREE.Vector3,
     rot = new THREE.Matrix4(),
@@ -166,14 +166,14 @@
     }
   }
   function update(now) {
-    if (visible && !document.hidden && now - last > (grab ? 16 : 42)) {
+    if (sceneMode===2 && !document.querySelector("dialog[open]") && visible && !document.hidden && now - last > (grab ? 16 : 42)) {
       if (Math.abs(x - lon) + Math.abs(y - lat) > 0.01) {
         dirty = true;
         x += (lon - x) * 0.4;
         y += (lat - y) * 0.4;
       }
-      if (!reduce.matches || dirty) {
-        if (!reduce.matches) t += Math.min(70, now - last) / 1000;
+      if (!paused || dirty) {
+        if (!paused) t += Math.min(70, now - last) / 1000;
         render();
       }
       last = now;
@@ -201,7 +201,7 @@
     x = (((x % 360) + 540) % 360) - 180;
     dirty = true;
   }
-  document.querySelector("#reset").onclick = reset;
+  el.addEventListener("resetart",reset);
   el.onkeydown = (e) => {
     if (e.key === "Home") {
       reset();
@@ -213,6 +213,5 @@
     }
   };
   new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(el);
-  render();
   requestAnimationFrame(update);
 })();

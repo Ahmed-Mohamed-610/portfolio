@@ -1,325 +1,111 @@
-const $ = (s) => document.querySelector(s),
-  all = (s) => [...document.querySelectorAll(s)];
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let ar = false,
-  category = 0, query = "";
-const L = (en, arabic) => (ar ? arabic : en);
-const dialog = $("dialog");
-const txt = (pair) => pair[Number(ar)];
-const report = (p) => "assets/" + p.image;
-const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const normalize = value => String(value ?? "").normalize("NFKC").toLocaleLowerCase().replace(/[\u064B-\u065F\u0670]/g,"").replace(/[أإآ]/g,"ا");
-const groups = [
-  [0,"All","الكل"],
-  [2,"AI & machine learning","الذكاء الاصطناعي وتعلم الآلة"],
-  [3,"Coursework & software","مشاريع جامعية وبرمجة"],
-  [4,"Data & BI","البيانات وذكاء الأعمال"],
-  [5,"Cloud & infrastructure","الحوسبة السحابية والبنية التحتية"],
-];
-const projectSearch = $("#project-search"), projectClear = $("#project-clear");
-let openedFrom = null;
-const releaseFor = p => typeof projectReleases === "undefined" ? undefined : projectReleases[p.name[0]];
-function cards() {
-  const list = projects.filter(p => (!category || p.group === category || p.groups?.includes(category)) &&
-    (!query || normalize([p.name,p.tool,p.question,p.approach,p.caption,p.metric,p.evidence].flat().join(" ")).includes(normalize(query))));
-  $("#project-count").textContent = L(`${list.length} of ${projects.length} projects`, `${list.length} من ${projects.length} مشاريع`);
-  projectClear.hidden = !query;
-  if (!list.length) {
-    $(".grid").innerHTML = `<div class="project-empty"><h3>${L("No matching projects","لا توجد مشاريع مطابقة")}</h3><p>${L("Try another search or select All.","جرّب عبارة بحث أخرى أو اختر الكل.")}</p></div>`;
-    return;
-  }
-  $(".grid").innerHTML = list.map(p => {
-    const release=releaseFor(p), featured=p.featured && category===0 && !query;
-    return `<article class="project-shell ${featured?'featured-shell':''}">
-      <button class="card ${featured?'featured-card':''}" data-key="${projects.indexOf(p)}" aria-haspopup="dialog">
-        ${p.image ? `<span class="visual authentic"><img loading="lazy" decoding="async" alt="${esc(txt(p.name))}" src="${report(p)}"></span>` : `<span class="visual text-evidence"><strong dir="ltr">${p.metric}</strong><span>${L('Verified test / evaluation summary','ملخص اختبارات أو تقييم فعلي')}</span></span>`}
-        <span class="desc"><small dir="ltr">${p.tool}</small><span class="evidence-mark">${txt(p.evidence)}</span>${release? `<span class="release-mark">${txt(release.state)}</span>`:""}<strong>${txt(p.name)}</strong><span>${txt(p.question)}</span><span class="card-metric"><bdi>${p.metric}</bdi> · ${txt(p.caption)}</span><span class="more">${L('Read case study','اقرأ دراسة الحالة')}</span></span>
-      </button>
-      <div class="project-repo-row">${release?.github ? `<a class="github-project" href="${release.github}" target="_blank" rel="noopener" aria-label="${L('View GitHub repository for','عرض مستودع GitHub لمشروع')} ${txt(p.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-14-4 16"/></svg><span>${L('View source on GitHub','عرض الكود على GitHub')}</span></a>` : release?.publication ? `<a class="github-project publication-project" href="${esc(release.publication)}" target="_blank" rel="noopener noreferrer">${L('View team post on LinkedIn','عرض منشور الفريق على LinkedIn')} ↗</a>` : `<span class="repo-pending">${L('Source not available','المصدر غير متاح')}</span>`}${release?.caseStudy ? `<a class="github-project case-study-project" href="${esc(release.caseStudy)}" target="_blank" rel="noopener noreferrer">${L('GitHub case study','دراسة الحالة على GitHub')} ↗</a>` : ''}${release?.gallery?.length ? `<button type="button" class="github-project dashboard-project" data-gallery-key="${projects.indexOf(p)}">${L('View dashboard pages','عرض صفحات لوحة البيانات')} ↗</button>` : ''}${release?.reportViewer ? `<a class="github-project report-explorer" href="${esc(release.reportViewer)}" target="_blank" rel="noopener noreferrer">${L('Explore report','استكشف التقرير')} ↗</a>` : ''}${release?.demo ? `<a class="github-project live-project" href="${esc(release.demo)}" target="_blank" rel="noopener noreferrer">${L('Live demo','عرض مباشر')} ↗</a>` : ''}</div>
-    </article>`;
-  }).join('');
-  all('.card').forEach(b => b.onclick = () => { openedFrom = b; openCase(projects[b.dataset.key]); });
-  all('[data-gallery-key]').forEach(b => b.onclick = () => { openedFrom = b; openCase(projects[b.dataset.galleryKey]); $('.dashboard-gallery')?.scrollIntoView({block:'start'}); });
-}
-function filters() {
-  const visibleGroups = groups.filter(([id]) => !id || projects.some(p => p.group===id || p.groups?.includes(id)));
-  $(".filters").setAttribute("aria-label",L("Filter projects","تصفية المشاريع"));
-  $(".filters").innerHTML = visibleGroups.map(([id,en,arabic]) =>
-    `<button type="button" data-group="${id}" aria-pressed="${id===category}">${L(en,arabic)}</button>`).join("");
-  all(".filters button").forEach(b => b.onclick = () => {
-    category = Number(b.dataset.group);
-    filters();
-    $(".filters").querySelector(`[data-group="${category}"]`)?.focus({preventScroll:true});
-    if (!reduce && window.gsap) gsap.from(".card",{opacity:0,y:12,stagger:.04,duration:.3});
-  });
-  cards();
-}
-projectSearch.addEventListener("input",()=>{query=projectSearch.value.trim();cards();});
-projectClear.addEventListener("click",()=>{projectSearch.value="";query="";cards();projectSearch.focus();});
-dialog.addEventListener("close",()=>{ if(openedFrom?.isConnected) openedFrom.focus(); });
-function openCase(p) {
-  $("#detail").innerHTML = `<small dir="ltr">${p.tool}</small><h2 id="title">${txt(p.name)}</h2><p class="evidence-detail">${txt(p.evidence)}</p><p>${txt(p.question)}</p><h3>${L('Approach','المنهجية')}</h3><p>${txt(p.approach)}</p><h3>${L('Result','النتيجة')}</h3><p>${txt(p.result)}</p>`;
-  const release=releaseFor(p);
-  if (release) {
-    $("#detail").insertAdjacentHTML('beforeend',`<section class="release-panel"><small>${txt(release.state)}</small><h3>${L('Updated edition & verification','النسخة المحدثة والتحقق')}</h3><p>${txt(release.changes)}</p><h4>${L('What was checked','ما تم اختباره')}</h4><p>${txt(release.checks)}</p><div class="release-actions">${release.demo? `<a href="${release.demo}" class="release-demo">${L('Try interactive companion','جرّب التطبيق التفاعلي')}</a>`:''}${release.reportViewer? `<a href="${esc(release.reportViewer)}" target="_blank" rel="noopener noreferrer">${L('Explore accessible report views','استكشف صفحات التقرير الميسّرة')}</a>`:''}${release.verification? `<a href="${esc(release.verification)}" target="_blank" rel="noopener noreferrer">${L('GitHub Actions verification','نتائج التحقق عبر GitHub Actions')}</a>`:''}${release.github? `<a href="${release.github}" target="_blank" rel="noopener">${L('View public GitHub edition, README & run commands','عرض نسخة GitHub العامة وREADME وأوامر التشغيل')}</a>`:''}${release.publication? `<a href="${esc(release.publication)}" target="_blank" rel="noopener noreferrer">${L('Public team post and attribution','منشور الفريق العام ونسبة العمل')}</a>`:''}${release.caseStudy? `<a href="${esc(release.caseStudy)}" target="_blank" rel="noopener noreferrer">${L('GitHub dashboard case study','دراسة حالة لوحة البيانات على GitHub')}</a>`:''}${release.source? `<a href="${release.source}" target="_blank" rel="noopener">${L('Original archived source','أرشيف الكود الأصلي')}</a>`:''}${release.original? `<a href="assets/${release.original}" target="_blank" rel="noopener">${L('Original interface screenshot','لقطة الواجهة الأصلية')}</a>`:''}${release.evaluation? `<a href="assets/${release.evaluation}" target="_blank" rel="noopener">${L('Actual model evaluation chart','رسم تقييم النموذج الفعلي')}</a>`:''} ${release.testLog? `<a href="assets/${esc(release.testLog)}" target="_blank" rel="noopener">${L('Actual local test log','سجل الاختبارات المحلية الفعلي')}</a>`:''}${release.historicalImage? `<a href="assets/${esc(release.historicalImage)}" target="_blank" rel="noopener">${L('Earlier interface screenshot','لقطة سابقة للواجهة')}</a>`:''}${release.mobileImage? `<a href="assets/${esc(release.mobileImage)}" target="_blank" rel="noopener">${L('Current mobile screenshot','لقطة الهاتف الحالية')}</a>`:''}${release.resultImage? `<a href="assets/${release.resultImage}" target="_blank" rel="noopener">${L('Actual result screen','لقطة شاشة النتيجة الفعلية')}</a>`:''}</div></section>`);
-    if ($('.release-demo')) $('.release-demo').onclick=()=>dialog.close();
-  }
-  if (release?.gallery?.length) {
-    $("#detail").insertAdjacentHTML('beforeend',`<section class="dashboard-gallery"><h3>${L('Published team dashboard screenshots','لقطات منشورة للوحة الفريق')}</h3><p>${L('Constructed dataset; not real patient records or verified operational outcomes. Click any view for the original report image.','مجموعة بيانات مصممة؛ لا تمثل سجلات مرضى حقيقية أو نتائج تشغيلية مثبتة. اضغط على أي صفحة لعرض اللقطة الأصلية.')}</p><div class="dashboard-gallery-grid">${release.gallery.map(view=>`<a href="assets/${esc(view.image)}" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="assets/${esc(view.image)}" alt="${esc(txt(view.label))}"><span>${esc(txt(view.label))} ↗</span></a>`).join('')}</div></section>`);
-  } else if (p.image) $("#detail").insertAdjacentHTML('beforeend',`<figure><a rel="noopener" target="_blank" href="${report(p)}"><img src="${report(p)}" alt="${esc(txt(p.name))}">${L('Open screenshot / output / evaluation','افتح لقطة التشغيل أو الناتج أو التقييم')}</a><figcaption>${txt(p.evidence)}</figcaption></figure>`);
-  dialog.showModal(); dialog.scrollTop = 0;
-}
-$("#close").onclick = () => dialog.close();
-dialog.onclick = (e) => {
-  if (
-    e.target === dialog &&
-    (e.clientX < dialog.getBoundingClientRect().left ||
-      e.clientX > dialog.getBoundingClientRect().right ||
-      e.clientY < dialog.getBoundingClientRect().top ||
-      e.clientY > dialog.getBoundingClientRect().bottom)
-  )
-    dialog.close();
+'use strict';
+const $=(id)=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+let ar=false,category=0,query='',focusIndex=0,activeCase=null,lastCaseTrigger=null,commandIndex=0,commandMatches=[],paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T=(en,arabic)=>ar?arabic:en, P=pair=>pair?.[ar?1:0]??'', normalized=s=>String(s??'').normalize('NFKC').toLocaleLowerCase().replace(/[\u064b-\u065f\u0670]/g,'').replace(/[أإآ]/g,'ا');
+const originals=new Map(all('[data-ar]').map(el=>[el,el.textContent.trim()]));
+const titles={
+ 'QuizArena':['QuizArena','QuizArena — مسابقات جماعية'],
+ 'AI Puzzle Studio':['AI Puzzle Studio','AI Puzzle Studio — خوارزميات الذكاء الاصطناعي'],
+ 'Hybrid movie recommender':['CinemaScope','CinemaScope — ترشيح الأفلام'],
+ 'Book page enhancement & OCR':['DocumentLens OCR','DocumentLens — استخراج النص'],
+ 'MediTrack':['MediTrack','MediTrack'],
+ 'House price modeling':['Ghar — House Price Prediction','Ghar — نمذجة أسعار المنازل'],
+ 'FIFA player model evaluation':['FIFA Player Modeling','نمذجة بيانات لاعبي FIFA'],
+ 'Emergency Department Optimization in Egypt':['Emergency Department Optimization in Egypt','تحسين أداء أقسام الطوارئ في مصر']
 };
-function journey() {
-  const training = [
-    [
-      L("Aug – Dec 2026", "أغسطس – ديسمبر ٢٠٢٦"),
-      L("HCIA-AI V4.0 Course (Self-Paced Training)", "برنامج HCIA-AI V4.0 (تعلم ذاتي)"),
-      L("Huawei ICT Academy-Egypt", "أكاديمية هواوي لتكنولوجيا المعلومات والاتصالات – مصر"),
-      L("Alexandria · Remote", "الإسكندرية · عن بُعد"),
-      L("Completed coursework covering AI fundamentals, machine learning, development frameworks and Huawei AI tools; this was course completion, not a professional HCIA exam certification.", "أكملت دورة في أساسيات الذكاء الاصطناعي وتعلّم الآلة وأطر التطوير وأدوات هواوي؛ شهادة إتمام دورة وليست شهادة اجتياز امتحان HCIA المهني."),
-    ],
-    [
-      L("Nov 2025 – Jul 2026", "نوفمبر ٢٠٢٥ – يوليو ٢٠٢٦"),
-      L("Data Analysis Intern", "متدرب تحليل بيانات"),
-      L(
-        "Digital Egypt Pioneers Initiative (DEPI)",
-        "مبادرة رواد مصر الرقمية (DEPI)",
-      ),
-      L("Alexandria · Hybrid", "الإسكندرية · تدريب هجين"),
-      L(
-        "I worked on data cleaning, data modeling and dashboard reporting using Python, SQL, Power Query, Power BI and Excel.",
-        "عملت على تنظيف البيانات ونمذجتها وتصميم لوحات التقارير باستخدام Python وSQL وPower Query وPower BI وExcel.",
-      ),
-    ],
-    [
-      L("Jul 2026", "يوليو ٢٠٢٦"),
-      L("AI & Machine Learning Trainee", "متدرب ذكاء اصطناعي وتعلّم آلة"),
-      L(
-        "Information Technology Institute (ITI)",
-        "معهد تكنولوجيا المعلومات (ITI)",
-      ),
-      L("El Arish · Remote", "فرع العريش · عن بُعد"),
-      L(
-        "I prepared datasets with Pandas and NumPy, trained classification and regression models in Python and compared their performance in practical labs.",
-        "جهزت البيانات باستخدام Pandas وNumPy، ودربت نماذج للتصنيف والانحدار بلغة Python وقارنت أداءها في تطبيقات عملية.",
-      ),
-    ],
-    [
-      L("Jul 2026", "يوليو ٢٠٢٦"),
-      L("Generative AI Intern", "متدرب ذكاء اصطناعي توليدي"),
-      L("CIB Egypt", "البنك التجاري الدولي (CIB)"),
-      L("Alexandria · Remote", "الإسكندرية · عن بُعد"),
-      L(
-        "I explored how banks use generative AI and analytics in customer service and risk management. The program also covered cybersecurity and financial inclusion.",
-        "درست استخدامات الذكاء الاصطناعي التوليدي وتحليل البيانات في خدمة العملاء وإدارة المخاطر المصرفية. تناول التدريب أيضًا الأمن السيبراني والشمول المالي.",
-      ),
-    ],
-    [
-      L("Aug – Sep 2026", "أغسطس – سبتمبر ٢٠٢٦"),
-      L("CS50 Summer Trainee", "متدرب صيفي في برنامج CS50"),
-      L(
-        "Information Technology Institute (ITI)",
-        "معهد تكنولوجيا المعلومات (ITI)",
-      ),
-      L("New Valley · Remote", "فرع الوادي الجديد · عن بُعد"),
-      L(
-        "I studied programming, algorithms and computer science fundamentals through Harvard’s CS50 curriculum in the ITI summer program.",
-        "درست أساسيات البرمجة والخوارزميات وعلوم الحاسب ضمن التدريب الصيفي للمعهد باستخدام منهج CS50 من جامعة هارفارد.",
-      ),
-    ],
-    [
-      L("Aug 2026", "أغسطس ٢٠٢٦"),
-      L("Intelligent Systems Trainee", "متدرب نظم ذكية"),
-      L("Alexandria Petroleum Company", "شركة الإسكندرية للبترول"),
-      L("El Dekheila, Alexandria · On-site", "الدخيلة، الإسكندرية · حضوري"),
-      L(
-        "I learned how production departments work together in petroleum operations and studied health, safety and environmental practices and introductory cybersecurity on site.",
-        "تعرّفت على دور أقسام الإنتاج في العمليات البترولية ودرست ممارسات الصحة والسلامة والبيئة ومقدمة الأمن السيبراني في موقع العمل.",
-      ),
-    ],
-    [
-      L("Jul – Aug 2026", "يوليو – أغسطس ٢٠٢٦"),
-      L(
-        "Industrial Automation & Control Systems Trainee",
-        "متدرب أتمتة صناعية ونظم تحكم",
-      ),
-      L(
-        "Amreya Petroleum Refining Company (APRC)",
-        "شركة العامرية لتكرير البترول (APRC)",
-      ),
-      L("Amreya, Alexandria · On-site", "العامرية، الإسكندرية · حضوري"),
-      L(
-        "I was introduced to DCS, PLCs, reliability, operational technology and troubleshooting during industrial automation training.",
-        "تعرّفت على أنظمة التحكم الموزّع وPLC والاعتمادية والتقنيات التشغيلية واستكشاف الأعطال خلال التدريب على الأتمتة الصناعية.",
-      ),
-    ],
-  ];
-  $("#history").innerHTML = training
-    .map(
-      ([date, title, org, place, body]) => `
-  <article><div class="when"><small>${date}</small><span>${place}</span></div>
-  <h3>${title}</h3><div class="org">${org}</div><p>${body}</p></article>`,
-    )
-    .join("");
+const key=p=>p.name[0],title=p=>P(titles[key(p)]||p.name),release=p=>projectReleases[key(p)],groups=[[0,['All projects','كل المشاريع']],[2,['AI & machine learning','الذكاء الاصطناعي وتعلّم الآلة']],[3,['Software & systems','تطوير البرمجيات والنظم']],[4,['Data & BI','البيانات وذكاء الأعمال']]];
+const focuses=[{id:2,title:['Applied AI & machine learning','الذكاء الاصطناعي وتعلّم الآلة'],description:['Algorithms, recommendation, evaluation and interpretation.','الخوارزميات والترشيح وتقييم النماذج وتفسيرها.']},{id:3,title:['Software development & systems','تطوير البرمجيات والنظم'],description:['Responsive apps, APIs, real-time systems and tested interfaces.','تطبيقات متجاوبة وواجهات برمجية ونظم آنية وواجهات مختبرة.']},{id:4,title:['Data analytics & business intelligence','تحليل البيانات وذكاء الأعمال'],description:['Data preparation, descriptive analysis and dashboard reporting.','إعداد البيانات والتحليل الوصفي وتصميم لوحات التقارير.']}];
+const localDemo=url=>String(url??'').replace(/^https:\/\/ahmed-mohamed-610\.github\.io\/portfolio\//,'');
+const external=(href,label,cls='')=>`<a class="${esc(cls)}" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
+function renderFilters(){ $('filters').innerHTML=groups.map(([n,label])=>`<button type="button" data-group="${n}" aria-pressed="${category===n}">${esc(P(label))}</button>`).join('');$('filters').setAttribute('aria-label',T('Filter projects','تصفية المشاريع'));all('#filters button').forEach(b=>b.onclick=()=>{category=Number(b.dataset.group);renderFilters();renderProjects();$('filters').querySelector(`[data-group="${category}"]`)?.focus({preventScroll:true});}); }
+function renderProjects(){
+ const list=projects.filter(p=>(category===0||p.group===category||p.groups?.includes(category))&&(!query||normalized([p.name,titles[key(p)],p.tool,p.question,p.evidence,p.approach,p.metric].flat().join(' ')).includes(normalized(query))));
+ window.dispatchEvent(new CustomEvent('selection',{detail:list}));
+ $('project-count').textContent=T(`${list.length} of ${projects.length} selected projects`,`${list.length} من ${projects.length} مشاريع مختارة`);$('project-clear').hidden=!query;
+ if(!list.length){$('grid').innerHTML=`<div class="project-empty"><h3>${T('No matching projects','لا توجد مشاريع مطابقة')}</h3><p>${T('Try another search or select All projects.','جرّب عبارة بحث أخرى أو اختر كل المشاريع.')}</p></div>`;return;}
+ $('grid').innerHTML=list.map(p=>{const r=release(p),i=projects.indexOf(p),feature=category===0&&!query&&i<2,shotLabel=r?.demo?T('Working web demo','عرض ويب يعمل'):r?.reportViewer?T('Report explorer','مستكشف التقرير'):T('Verified project','مشروع متحقق');
+ let links=`<button class="case" type="button" data-case="${i}">${T('Case study','دراسة الحالة')}</button>`+ (r?.github?external(r.github,T('GitHub','GitHub')):r?.caseStudy?external(r.caseStudy,T('GitHub case study','دراسة GitHub')):'')+ (r?.demo?external(localDemo(r.demo),T('Live demo','عرض مباشر'),'live'):r?.reportViewer?external(localDemo(r.reportViewer),T('Explore report','استكشف التقرير'),'live'):'');
+ return `<article class="project-card ${feature?'feature':''}" data-project="${i}"><button class="project-shot" type="button" data-case="${i}" aria-label="${esc(T('Open case study: ','افتح دراسة الحالة: ')+title(p))}">${p.image?`<img src="assets/${esc(p.image)}" alt="${esc(title(p)+' — '+P(p.evidence))}" loading="lazy" decoding="async">`:''}<span class="shot-label">${esc(shotLabel)}</span></button><div class="project-card-body"><div class="project-card-head"><span class="stack-text" dir="ltr">${esc(p.tool)}</span></div><h3>${esc(title(p))}</h3><p>${esc(P(p.question))}</p><span class="verification-tag">${esc(P(r.state))}</span><div class="project-metric"><strong dir="ltr">${esc(p.metric)}</strong><span>${esc(P(p.caption))}</span></div><div class="project-links">${links}</div></div></article>`;}).join('');
+ all('[data-case]').forEach(b=>b.addEventListener('click',()=>openCase(projects[Number(b.dataset.case)],b)));
+ if(!paused&&!matchMedia('(prefers-reduced-motion: reduce)').matches)all('.project-card').forEach((el,i)=>{if(typeof el.animate==='function')el.animate([{opacity:.45,transform:'translateY(10px)'},{opacity:1,transform:'translateY(0)'}],{duration:260+i%3*70,easing:'ease-out'});});
 }
-const nav = $("nav"),
-  menu = $("#menu");
-function toggle(open) {
-  nav.classList.toggle("open", open);
-  menu.setAttribute("aria-expanded", open);
+function setFilter(n){category=n;query='';$('project-search').value='';renderFilters();renderProjects();$('projects').scrollIntoView({behavior:paused?'instant':'smooth'});}
+$('project-search').addEventListener('input',e=>{query=e.target.value.trim();renderProjects()}); $('project-clear').onclick=()=>{query='';$('project-search').value='';renderProjects();$('project-search').focus()};
+function caseImage(file,label){return `<a href="assets/${esc(file)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`}
+function openCase(p,trigger){if(!p)return;activeCase=p;if(trigger)lastCaseTrigger=trigger;const r=release(p);let actions='';if(r.github)actions+=external(r.github,T('Source on GitHub','الكود على GitHub'));if(r.caseStudy)actions+=external(r.caseStudy,T('GitHub case study','دراسة الحالة على GitHub'));if(r.verification)actions+=external(r.verification,T('GitHub Actions evidence','نتائج GitHub Actions'));if(r.demo)actions+=external(localDemo(r.demo),T('Open live demo','افتح العرض المباشر'),'live');if(r.reportViewer)actions+=external(localDemo(r.reportViewer),T('Open report explorer','افتح مستكشف التقرير'),'live');if(r.publication)actions+=external(r.publication,T('Original team post','منشور الفريق الأصلي'));if(r.source)actions+=external(r.source,T('Original archived source','المصدر الأصلي المؤرشف'));
+ let evidence='';for(const [f,l] of [[r.original,T('Original interface','الواجهة الأصلية')],[r.evaluation,T('Evaluation chart','رسم التقييم')],[r.testLog,T('Actual test log','سجل الاختبارات')],[r.historicalImage,T('Earlier screenshot','لقطة سابقة')],[r.mobileImage,T('Mobile view','واجهة الموبايل')],[r.resultImage,T('Actual result screen','لقطة النتيجة')]])if(f)evidence+=caseImage(f,l);
+ const gallery=r.gallery?.length?`<section class="case-gallery"><h3>${T('Original published dashboard views','صفحات الداشبورد الأصلية المنشورة')}</h3><p>${T('Constructed educational dataset, not real patient records or validated clinical outcomes. Open each unmodified screenshot in full resolution.','بيانات تعليمية مصممة وليست سجلات مرضى حقيقية أو نتائج طبية موثقة. افتح كل لقطة أصلية بدقتها الكاملة.')}</p><div class="gallery-grid">${r.gallery.map(g=>`<a href="assets/${esc(g.image)}" target="_blank" rel="noopener noreferrer"><img src="assets/${esc(g.image)}" alt="${esc(P(g.label))}" loading="lazy"><span>${esc(P(g.label))}</span></a>`).join('')}</div></section>`:'';
+ $('case-content').innerHTML=`<div class="case-inner"><div class="case-header"><div><span class="stack-text" dir="ltr">${esc(p.tool)}</span><h2 id="case-title">${esc(title(p))}</h2><p>${esc(P(p.evidence))}</p></div><span class="verification-tag">${esc(P(r.state))}</span></div><div class="case-layout"><figure class="case-shot"><a href="assets/${esc(p.image)}" target="_blank" rel="noopener noreferrer"><img src="assets/${esc(p.image)}" alt="${esc(title(p)+' — '+P(p.evidence))}"></a><figcaption>${esc(P(p.evidence))}</figcaption><div class="evidence-list">${evidence}</div></figure><div class="case-narrative"><section class="case-sub"><h3>${T('The challenge','المشكلة')}</h3><p>${esc(P(p.question))}</p></section><section class="case-sub"><h3>${T('Implementation','المنهجية')}</h3><p>${esc(P(p.approach))}</p></section><section class="case-sub"><h3>${T('Observed result','النتيجة الملاحظة')}</h3><p>${esc(P(p.result))}</p></section><div class="project-metric case-metrics"><strong dir="ltr">${esc(p.metric)}</strong><span>${esc(P(p.caption))}</span></div></div></div><section class="case-verify"><span class="verification-tag">${esc(P(r.state))}</span><h3>${T('Engineering & verification','الهندسة والتحقق')}</h3><p>${esc(P(r.changes))}</p><h4>${T('What was verified','ما تم التحقق منه')}</h4><p>${esc(P(r.checks))}</p><div class="case-links">${actions}</div></section>${gallery}</div>`;
+ const d=$('case-dialog');$('copy-project').textContent=T('Copy project link','نسخ رابط المشروع');if(location.hash.startsWith('#project/'))history.replaceState(null,'',projectHash(p));if(!d.open)d.showModal();d.scrollTop=0;$('case-close').focus();}
+$('case-close').onclick=()=>$('case-dialog').close();$('case-dialog').addEventListener('close',()=>{if(location.hash.startsWith('#project/'))history.replaceState(null,'',location.pathname+location.search);activeCase=null;lastCaseTrigger?.focus?.({preventScroll:true});lastCaseTrigger=null});$('case-dialog').addEventListener('click',e=>{if(e.target===e.currentTarget&&e.clientX!==0){const b=e.currentTarget.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)e.currentTarget.close()}});
+function renderProfile(){const icons=['{ }','AI','⌘','BI','Σ','CV'];$('skill-grid').innerHTML=profileData.skills.map((x,i)=>`<article class="skill-card reveal"><span class="skill-icon" aria-hidden="true">${icons[i]}</span><h3>${esc(P(x.title))}</h3><p>${esc(P(x.description))}</p><div class="skill-tags">${x.tags.map(t=>`<span>${esc(P(t))}</span>`).join('')}</div></article>`).join('');
+ $('history').innerHTML=profileData.training.map(([date,title,org,place,body])=>`<article class="timeline-card reveal"><div class="timeline-meta"><strong>${esc(P(date))}</strong><span>${esc(P(place))}</span></div><h3>${esc(P(title))}</h3><div class="org">${esc(P(org))}</div><p>${esc(P(body))}</p></article>`).join('');
+ const labels=['AWS','HCIA','DEPI','ENG','CIB','APC','APRC'];$('credentials').innerHTML=profileData.credentials.map((x,i)=>`<article class="credential-card"><div class="credential-badge" aria-hidden="true">${labels[i]}</div><div><h4>${esc(P(x.title))}</h4><p>${esc(P(x.issuer))}</p>${P(x.date)?`<p>${esc(P(x.date))}</p>`:''}${x.link?external(x.link,P(x.linkText)):''}</div></article>`).join('')+external('https://www.linkedin.com/in/ahmed-mohamed-ahmed-khater/',T('See credentials on LinkedIn','عرض الشهادات على LinkedIn'),'credentials-tail');$('coursework').innerHTML=profileData.coursework.map(x=>`<p>${esc(P(x))}</p>`).join('');observeReveals();}
+function changeFocus(i,focus=false){focusIndex=(i+focuses.length)%focuses.length;const b=all('.focus-tabs [role=tab]'),f=focuses[focusIndex];b.forEach((t,j)=>{t.setAttribute('aria-selected',String(j===focusIndex));t.tabIndex=j===focusIndex?0:-1});$('focus-content').setAttribute('aria-labelledby',b[focusIndex].id);$('focus-title').textContent=P(f.title);$('focus-description').textContent=P(f.description);const count=projects.filter(p=>p.group===f.id||p.groups?.includes(f.id)).length;
+ $('focus-explore').textContent=T('View '+count+' projects ↗',count===2?'عرض المشروعين ↖':'عرض '+count+' مشاريع ↖');
+ document.dispatchEvent(new Event('discipline'));
+ if(focus)b[focusIndex].focus();renderNetwork();}
+all('.focus-tabs [role=tab]').forEach((b,i)=>{b.onclick=()=>changeFocus(i);b.onkeydown=e=>{let j=i;if(e.key==='ArrowRight')j+=ar?-1:1;else if(e.key==='ArrowLeft')j+=ar?1:-1;else if(e.key==='Home')j=0;else if(e.key==='End')j=2;else return;e.preventDefault();changeFocus(j,true)}});$('focus-explore').onclick=()=>setFilter(focuses[focusIndex].id);
+function language(toArabic){ar=toArabic;toggleMenu(false);
+ for(const [sel,en,arabic] of [
+   ['#nav','Main navigation','القائمة الرئيسية'],['.site-header .brand','Ahmed Khater, home','أحمد خاطر، الرئيسية'],
+   ['.hero','Introduction','نبذة سريعة'],['.focus-tabs','Explore disciplines','استكشف التخصصات'],
+   ['.proof','Portfolio overview','نظرة عامة'],['.org-marks','Institutions','جهات التعليم والتدريب'],
+   ['.view-toggle','Project layout','طريقة عرض المشاريع'],['#showcase','Project preview','معرض المشاريع'],
+   ['#toolkit-buttons','Find projects using a technology','تصفية المشاريع حسب التقنية'],
+   ['#command-dialog','Search and navigate','البحث والتنقل'],['#command-input','Search navigation and projects','ابحث في الأقسام والمشاريع']
+ ])document.querySelector(sel).setAttribute('aria-label',T(en,arabic));
+ root.lang=ar?'ar':'en';root.dir=ar?'rtl':'ltr';originals.forEach((en,el)=>el.textContent=ar?el.dataset.ar:en);$('lang').textContent=ar?'EN':'عربي';$('lang').setAttribute('aria-label',T('Switch to Arabic','التبديل إلى الإنجليزية'));$('theme').setAttribute('aria-label',T('Switch color theme','تغيير وضع الألوان'));$('motion').setAttribute('aria-label',paused?T('Resume animation','استئناف الحركة'):T('Pause animation','إيقاف الحركة'));$('project-search').placeholder=T('Search projects or tools','ابحث في المشاريع أو الأدوات');$('project-search').setAttribute('aria-label',T('Search projects','ابحث في المشاريع'));$('menu').setAttribute('aria-label',T('Open navigation','فتح قائمة التنقل'));$('case-close').setAttribute('aria-label',T('Close case study','إغلاق دراسة الحالة'));$('palette-open').setAttribute('aria-label',T('Search and navigate','البحث والتنقل'));$('command-input').placeholder=T('Go to a section or project…','انتقل إلى قسم أو مشروع…');renderFilters();renderProjects();renderProfile();changeFocus(focusIndex);document.dispatchEvent(new Event('portfolio-language'));if(activeCase)openCase(activeCase);if($('command-dialog').open)renderCommands();try{localStorage.setItem('ak-language',ar?'ar':'en')}catch{}}
+$('lang').onclick=()=>language(!ar);
+function theme(name){root.dataset.theme=name;$('theme').querySelector('span').textContent=name==='dark'?'☼':'☾';try{localStorage.setItem('ak-theme',name)}catch{}renderNetwork();} $('theme').onclick=()=>theme(root.dataset.theme==='dark'?'light':'dark');
+function toggleMenu(open){
+ $('menu').setAttribute('aria-label',open?T('Close navigation','إغلاق القائمة'):T('Open navigation','فتح قائمة التنقل'));
+ $('nav').classList.toggle('open',open);$('menu').setAttribute('aria-expanded',String(open));} $('menu').onclick=()=>toggleMenu(!$('nav').classList.contains('open'));all('#nav a').forEach(a=>a.onclick=()=>toggleMenu(false));document.addEventListener('click',e=>{if(!e.target.closest('#nav')&&!e.target.closest('#menu'))toggleMenu(false)});
+let scrollTick=false;function onScroll(){if(scrollTick)return;scrollTick=true;requestAnimationFrame(()=>{scrollTick=false;const y=window.scrollY,range=document.documentElement.scrollHeight-innerHeight;document.querySelector('.scroll-progress>div').style.transform=`scaleX(${range>0?Math.min(1,y/range):0})`;let section='home';for(const id of ['projects','playground','about','skills','experience','contact'])if($(id).getBoundingClientRect().top<170)section=id;all('#nav a').forEach(a=>{const is=a.hash==='#'+section;a.classList.toggle('active',is);if(is)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})})}window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+let revealObserver;function observeReveals(){if(paused||matchMedia('(prefers-reduced-motion: reduce)').matches){all('.reveal').forEach(n=>n.classList.add('in'));return;}if(!revealObserver)revealObserver=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.add('in');revealObserver.unobserve(e.target)}},{threshold:.07,rootMargin:'0px 0px 50px 0px'});all('.reveal:not(.in)').forEach(n=>revealObserver.observe(n));}function motion(toggle){paused=toggle;root.dataset.motion=paused?'paused':'running';root.classList.toggle('motion-ok',!paused);$('motion').setAttribute('aria-label',paused?T('Resume animation','استئناف الحركة'):T('Pause animation','إيقاف الحركة'));$('motion').title=$('motion').getAttribute('aria-label');$('motion').innerHTML=paused?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>';if(paused){if(revealObserver)revealObserver.disconnect();all('.reveal').forEach(n=>n.classList.add('in'));}else{observeReveals();schedule();}renderNetwork();} $('motion').onclick=()=>motion(!paused);
+// Keyboard command palette provides genuinely useful navigation instead of an ornamental control.
+const sections=[['home',['Home','الرئيسية']],['projects',['Projects','المشاريع']],['live-lab',['Live demos','العروض التفاعلية']],['playground',['ML Lab','مختبر تعلّم الآلة']],['verification',['Engineering verification','التحقق الهندسي']],['about',['About me','عني']],['skills',['Technical toolkit','المهارات']],['experience',['Experience & credentials','الخبرات والشهادات']],['contact',['Contact','تواصل معي']]];
+function commandList(){return [...sections.map(([id,label])=>({label:P(label),sub:T('Section','قسم'),terms:label.join(' ')+(id==='playground'?' KNN K-Means clustering machine learning تعلم الآلة تصنيف تجميع':''),act:()=>$(id).scrollIntoView({behavior:paused?'instant':'smooth'})})),...projects.map(p=>({label:title(p),sub:T('Project','مشروع'),terms:[p.name,titles[key(p)],p.tool].flat().join(' '),act:()=>openCase(p,$('palette-open'))})),{label:T('Download CV','تحميل السيرة الذاتية'),sub:'PDF',terms:'CV resume PDF تحميل السيرة الذاتية',act:()=>location.href='Ahmed_Khater_CV.pdf'}]}
+function renderCommands(){const q=normalized($('command-input').value);commandMatches=commandList().filter(x=>normalized(x.label+' '+x.terms).includes(q));commandIndex=Math.min(Math.max(commandIndex,0),Math.max(0,commandMatches.length-1));$('command-results').innerHTML=commandMatches.map((x,i)=>`<button type="button" class="command-option ${i===commandIndex?'selected':''}" data-command="${i}"><span>${esc(x.label)}</span><small>${esc(x.sub)}</small></button>`).join('')||`<p class="project-empty">${T('No matching results.','لا توجد نتائج.')}</p>`;all('[data-command]').forEach(b=>b.onclick=()=>activateCommand(Number(b.dataset.command)));$('command-results').querySelector('.selected')?.scrollIntoView({block:'nearest'});}
+function activateCommand(i){const x=commandMatches[i];if(!x)return;$('command-dialog').close();x.act();}function openCommands(){toggleMenu(false);if($('case-dialog').open)$('case-dialog').close();const d=$('command-dialog');if(d.open)return;commandIndex=0;$('command-input').value='';renderCommands();d.showModal();$('command-input').focus();}$('palette-open').onclick=openCommands;$('command-close').onclick=()=>$('command-dialog').close();$('command-input').oninput=()=>{commandIndex=0;renderCommands()};$('command-input').onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();commandIndex=Math.max(0,Math.min(commandMatches.length-1,commandIndex+(e.key==='ArrowDown'?1:-1)));renderCommands()}else if(e.key==='Enter'){e.preventDefault();activateCommand(commandIndex)}};$('command-dialog').addEventListener('close',()=>$('palette-open').focus());document.addEventListener('keydown',e=>{if(root.classList.contains('view-art'))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openCommands()}else if(e.key==='Escape')toggleMenu(false)});
+// Conceptual animated 3D topology. It never represents measured performance; the three focus tabs change the accent and related project filter.
+const cv=$('network'),cx=cv.getContext('2d');let W=0,H=0,DPR=1,angle=0,tick=0,raf=0,px=0,py=0,fieldVisible=true;const N=142,gold=Math.PI*(3-Math.sqrt(5));const pts=Array.from({length:N},(_,i)=>{const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),th=i*gold;return [Math.cos(th)*r,y,Math.sin(th)*r]});const edges=[];for(let i=0;i<N;i++){const a=pts[i];for(let j=i+1;j<N;j++){const b=pts[j],d=(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2;if(d<.115)edges.push([i,j])}};
+function resizeNetwork(){const r=cv.getBoundingClientRect();W=Math.round(r.width);H=Math.round(r.height);DPR=Math.min(window.devicePixelRatio||1,2);cv.width=Math.max(1,Math.round(W*DPR));cv.height=Math.max(1,Math.round(H*DPR));renderNetwork();schedule();}
+function renderNetwork(){if(!cx||!W||!H)return;cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);const dark=root.dataset.theme!=='light',colors=focusIndex===0?[92,187,255]:focusIndex===1?[75,249,216]:[183,158,255],radius=Math.min(W*.43,H*.46),mx=W*.5,my=H*.5;
+ const [rr,gg,bb]=colors,rgba=a=>`rgba(${rr},${gg},${bb},${a})`;const glow=cx.createRadialGradient(mx,my,2,mx,my,radius*1.45);glow.addColorStop(0,rgba(dark?.19:.075));glow.addColorStop(.55,rgba(dark?.085:.037));glow.addColorStop(1,rgba(0));cx.fillStyle=glow;cx.fillRect(0,0,W,H);
+ const a=angle+px*.18,b=-.32+py*.12,sa=Math.sin(a),ca=Math.cos(a),sb=Math.sin(b),cb=Math.cos(b);
+ const pr=pts.map(([x,y,z])=>{const xx=x*ca+z*sa,zz=z*ca-x*sa,yy=y*cb-zz*sb,z2=y*sb+zz*cb,k=2.8/(3.35-z2);return {x:mx+xx*radius*k,y:my+yy*radius*k,z:z2,k}});
+ cx.lineWidth=.7;cx.setLineDash([2,5]);for(let k=0;k<3;k++){cx.beginPath();cx.ellipse(mx,my,radius*(1.14+k*.11),radius*(.49+k*.12),(.4+k*.87)+angle*.10,0,Math.PI*2);cx.strokeStyle=rgba(dark?.18:.24);cx.stroke();}cx.setLineDash([]);
+ for(const [i,j]of edges){let q=pr[i],w=pr[j],z=(q.z+w.z+2)/4;cx.beginPath();cx.moveTo(q.x,q.y);cx.lineTo(w.x,w.y);cx.strokeStyle=rgba((dark?.045:.08)+z*(dark?.46:.42));cx.lineWidth=.42+z*.72;cx.stroke()}
+ const depth=[...pr].sort((a,b)=>a.z-b.z);for(const n of depth){const z=(n.z+1)/2;cx.beginPath();cx.arc(n.x,n.y,1.0+z*1.95,0,Math.PI*2);cx.fillStyle=rgba(.28+z*.7);if(z>.8&&dark){cx.shadowBlur=8;cx.shadowColor=rgba(.6);}cx.fill();cx.shadowBlur=0;}
+ // Animated signals traverse a small set of graph connections, a conceptual illustration only.
+ for(let k=0;k<8;k++){const [i,j]=edges[(k*31+17)%edges.length],a=pr[i],b=pr[j],t=(angle*(1.7+k*.09)+k*.147)%1;const x=a.x+(b.x-a.x)*t,y=a.y+(b.y-a.y)*t;cx.beginPath();cx.arc(x,y,1.4+(a.z+b.z+2)*.3,0,Math.PI*2);cx.fillStyle=rgba(.92);cx.shadowBlur=dark?11:0;cx.shadowColor=rgba(.95);cx.fill();cx.shadowBlur=0}
+ // Slowly moving marker along each conceptual orbit.
+ for(let i=0;i<3;i++){const t=angle*(1.0+i*.16)+i*2.2,rot=.4+i*.87+angle*.10,ex=radius*(1.14+i*.11)*Math.cos(t),ey=radius*(.49+i*.12)*Math.sin(t),x=mx+ex*Math.cos(rot)-ey*Math.sin(rot),y=my+ex*Math.sin(rot)+ey*Math.cos(rot);cx.beginPath();cx.arc(x,y,3.3,0,Math.PI*2);cx.fillStyle=rgba(.9);if(dark){cx.shadowBlur=15;cx.shadowColor=rgba(.95);}cx.fill();cx.shadowBlur=0;}}
+function step(now){raf=0;if(paused||document.hidden||!fieldVisible){tick=0;return;}if(!tick)tick=now;angle+=Math.min(50,now-tick)*.00022;tick=now;if(!document.querySelector('dialog[open]'))renderNetwork();schedule()}
+function schedule(){if(!raf&&!paused&&!document.hidden&&fieldVisible)raf=requestAnimationFrame(step)}
+if(cv){new ResizeObserver(resizeNetwork).observe(cv);new IntersectionObserver(([e])=>{fieldVisible=e.isIntersecting;if(fieldVisible)schedule()},{threshold:0}).observe(cv);$('canvas-zone').addEventListener('pointermove',e=>{if(e.pointerType==='touch'||paused)return;const r=cv.getBoundingClientRect();px=(e.clientX-r.left-r.width/2)/(r.width/2);py=(e.clientY-r.top-r.height/2)/(r.height/2)});$('canvas-zone').addEventListener('pointerleave',()=>{px=py=0});document.addEventListener('visibilitychange',()=>{tick=0;schedule()});}
+let savedTheme='dark',savedLang='en';try{savedTheme=localStorage.getItem('ak-theme')||'dark';savedLang=localStorage.getItem('ak-language')||'en'}catch{}theme(savedTheme==='light'?'light':'dark');language(savedLang==='ar');motion(paused);resizeNetwork();window.addEventListener('load',observeReveals,{once:true});
+
+// Links point back to this copy, retaining its existing access permissions.
+const caseSlugs=['ai-puzzle-studio','quizarena','cinemascope','documentlens','meditrack','ghar','fifa','emergency-department'];
+function projectHash(p){return '#project/'+caseSlugs[projects.indexOf(p)]}
+function caseFromHash(){
+ const i=caseSlugs.findIndex(s=>location.hash==='#project/'+s);
+ if(i>=0)openCase(projects[i]);
+ else if($('case-dialog').open)$('case-dialog').close();
 }
-menu.onclick = () => toggle(!nav.classList.contains("open"));
-document.addEventListener("click", (e) => {
-  if (!menu.contains(e.target)) toggle(false);
-});
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && nav.classList.contains("open")) {
-    toggle(false);
-    menu.focus();
-  }
-});
-function active() {
-  let current = "#home";
-  for (const link of nav.children)
-    if ($(link.hash).getBoundingClientRect().top < 154) current = link.hash;
-  if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 8)
-    current = "";
-  for (const link of nav.children) {
-    link.classList.toggle("current", link.hash === current);
-    if(link.hash===current) link.setAttribute("aria-current","location");
-    else link.removeAttribute("aria-current");
-  }
-  $("header").classList.toggle("scrolled", scrollY > 12);
-  const range = document.documentElement.scrollHeight - window.innerHeight;
-  const progress = range > 0 ? Math.min(1,Math.max(0,scrollY/range)) : 0;
-  $(".reading-progress span").style.transform = "scaleX(" + progress + ")";
-}
-addEventListener("scroll", active, { passive: true });
-const clock = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "Africa/Cairo",
-  hour: "2-digit",
-  minute: "2-digit",
-  second: "2-digit",
-});
-function tick() {
-  $("time").textContent =
-    clock.format(new Date()) + " " + L("local time", "بالتوقيت المحلي");
-}
-setInterval(tick, 1000);
-all("[data-ar]").forEach((n) => (n.dataset.en = n.textContent));
-function translate() {
-  const root = document.documentElement;
-  root.lang = ar ? "ar" : "en";
-  root.dir = ar ? "rtl" : "ltr";
-  all("[data-ar]").forEach(
-    (n) => (n.textContent = ar ? n.dataset.ar : n.dataset.en),
-  );
-  document.title = L(
-    "Ahmed Khater | Intelligent Systems · AI & Machine Learning",
-    "أحمد خاطر | النظم الذكية · الذكاء الاصطناعي وتعلّم الآلة",
-  );
-  for (const [name, en, arabic] of [
-    ["#reset", "Reset globe", "إعادة الكرة الأرضية لوضعها الأول"],
-    [
-      "canvas",
-      "Use left and right keys to rotate. Home to reset.",
-      "استخدم السهمين للتدوير وزر Home للعودة.",
-    ],
-    ["#menu", "Menu", "القائمة"],
-    ["#close", "Close", "إغلاق"],
-    [".portrait", "Ahmed Khater", "أحمد خاطر"],
-  ])
-    $(name).setAttribute("aria-label", L(en, arabic));
-  $("#reset").title = $("#reset").getAttribute("aria-label");
-  projectSearch.placeholder = L("Search projects or tools","ابحث باسم المشروع أو التقنية");
-  filters();
-  journey();
-  tick();
-  active();
-}
-try {
-  ar = localStorage.getItem("ak-lang") === "ar";
-} catch {}
-translate();
-$("#lang").onclick = () => {
-  const section = all("main > .block, footer")
-    .filter((n) => n.getBoundingClientRect().top <= 150)
-    .pop();
-  const old = section?.getBoundingClientRect().top;
-  ar = !ar;
-  translate();
-  try {
-    localStorage.setItem("ak-lang", ar ? "ar" : "en");
-  } catch {}
-  if (section)
-    window.scrollBy({
-      top: section.getBoundingClientRect().top - old,
-      behavior: "instant",
-    });
+window.addEventListener('hashchange',caseFromHash);
+window.addEventListener('DOMContentLoaded',caseFromHash);
+let receiptTimer;
+$('copy-project').onclick=async()=>{
+ if(!activeCase)return;
+ const url=location.href.split('#')[0]+projectHash(activeCase);
+ try{
+  await navigator.clipboard.writeText(url);
+  $('copy-project').textContent=T('Copied ✓','تم النسخ ✓');
+  clearTimeout(receiptTimer);
+  receiptTimer=setTimeout(()=>$('copy-project').textContent=T('Copy project link','نسخ رابط المشروع'),1800);
+ }catch{window.prompt(T('Copy this link','انسخ هذا الرابط'),url)}
 };
-let seed = 98;
-function random() {
-  seed = (seed * 16807) % 2147483647;
-  return seed / 2147483647;
-}
-for (let i = 0; i < 225; i++) {
-  const star = document.createElement("span"),
-    s = 0.4 + random() * 1.8;
-  star.style.cssText =
-    "width:" +
-    s +
-    "px;height:" +
-    s +
-    "px;top:" +
-    random() * 100 +
-    "%;left:" +
-    random() * 100 +
-    "%;opacity:" +
-    (random() * 0.6 + 0.08);
-  $("#stars").append(star);
-}
-if (!reduce && window.gsap) {
-  const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-  tl.from(".orb", { scale: 0.84, opacity: 0, duration: 1.35 })
-    .from(".intro > *", { opacity: 0, y: 22, stagger: 0.085, duration: 0.8 }, 0)
-    .from(".controls", { opacity: 0, y: 8, duration: 0.55 }, 0.55);
-  gsap.to("#stars", {
-    opacity: 0.62,
-    y: -10,
-    yoyo: true,
-    repeat: -1,
-    ease: "sine.inOut",
-    duration: 6,
-  });
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          gsap.from(entry.target, {
-            opacity: 0.15,
-            y: 18,
-            duration: 0.58,
-            ease: "power3.out",
-            clearProps: "transform,opacity",
-          });
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { rootMargin: "0px 0px -30px 0px" },
-  );
-  all(".block h2,.project-shell,.stack article,#history article,.portrait,.contact-card").forEach(
-    (el) => observer.observe(el),
-  );
-}
