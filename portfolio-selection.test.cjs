@@ -76,3 +76,12 @@ test('original experience, credentials and additional coursework restored in bot
  for(const claim of ['متدرب تحليل بيانات','متدرب ذكاء اصطناعي وتعلّم آلة','شركة الإسكندرية للبترول','شركة العامرية لتكرير البترول'])assert.ok(app.includes(claim),claim);
  assert.match(html,/الإنجليزية للأعمال – الدفعة الرابعة/);
 });
+
+test('specialization-first skills and authentic academic topics are visible in both languages',()=>{
+ assert.match(html,/Computer science & programming/);
+ for(const text of ['Artificial intelligence & machine learning','Software development','Data analytics & business intelligence','Mathematics & optimization','Applied technologies & coursework','data structures','algorithms','neural networks','linear algebra','probability','statistics','discrete structures','Current coursework and practical exposure','OpenCV','Tesseract OCR','AWS Cloud Foundations','Flutter','Dart','FastAPI','React','scikit-learn','Power BI','Tableau','Generative AI','Deep learning','Cybersecurity fundamentals'])assert.ok(html.toLowerCase().includes(text.toLowerCase()),text);
+ assert.match(html,/المهارات التقنية والمسار الأكاديمي/);
+ assert.match(html,/دراسة وتطبيقات في الرؤية الحاسوبية/);
+ assert.doesNotMatch(html,/GPA|transcript|student ID/i);
+ assert.match(html,/Computer Science<\/span/);assert.match(html,/Intelligent Systems<\/span/);
+});
