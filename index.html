@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Ahmed Khater | Data Analyst · Alexandria, Egypt</title>
+    <title>Ahmed Khater | Intelligent Systems · AI & Machine Learning</title>
     <meta
       name="description"
-      content="Explore Ahmed Khater’s selected machine learning, computer vision and software projects."
+      content="Explore Ahmed Khater’s selected intelligent systems, applied AI, data and software projects."
     />
     <meta name="theme-color" content="#040813" />
     <link rel="icon" href="mark.svg" />
@@ -67,6 +67,7 @@
       </div>
       <div class="reading-progress" aria-hidden="true"><span></span></div>
     </header>
+    <a class="skip-link" href="#projects" data-ar="انتقل إلى المشاريع">Skip to projects</a>
     <main>
       <div class="sky">
         <div id="stars"></div>
@@ -75,8 +76,8 @@
             <div class="status">
               <div class="avatar"></div>
               <i></i
-              ><span data-ar="تحليل البيانات وتعلّم الآلة"
-                >Data analytics & machine learning</span
+              ><span data-ar="الذكاء الاصطناعي وتعلّم الآلة"
+                >AI & machine learning</span
               >
             </div>
             <h1>
@@ -85,9 +86,9 @@
               ><span class="period">.</span>
             </h1>
             <div class="role">
-              <span data-ar="محلل بيانات">Data Analyst</span
+              <span data-ar="علوم الحاسب">Computer Science</span
               ><span class="slash">/</span
-              ><span data-ar="طالب علوم بيانات">Data Science Student</span>
+              ><span data-ar="النظم الذكية">Intelligent Systems</span>
             </div>
             <p
               data-ar="أحوّل البيانات إلى نماذج تعلم آلة وتطبيقات عملية، مع التركيز على جودة البيانات والتقييم."
@@ -201,8 +202,16 @@
       <section class="wrap block" id="projects">
         <small data-ar="دراسات حالة">Case studies</small>
         <h2 data-ar="مشاريع مختارة من شغلي">Selected projects</h2>
-        <p class="gallery-intro" data-ar="مجموعة مختارة من مشاريعي، مع لقطات تشغيل فعلية، وتفاصيل المنهجية، والكود وأوامر التشغيل. المشاريع الجماعية موضحة.">A curated collection of projects, with real interface screenshots, methods, evaluation results and runnable source code. Team coursework is clearly labeled.</p>
-        <div class="filters"></div>
+        <p class="gallery-intro" data-ar="مجموعة مختارة من مشاريعي، مع لقطات تشغيل فعلية، وتفاصيل المنهجية، والكود وأوامر التشغيل. المشاريع الجماعية موضحة، والتحقق المحلي مستقل عن تاريخ المصدر العام.">A curated collection of projects, with real interface screenshots, methods, evaluation results and runnable source code. Team coursework is clearly labeled. Local verification is separate from linked public source history.</p>
+        <div class="project-controls">
+          <div class="filters" role="group" aria-label="Filter projects"></div>
+          <div class="project-search">
+            <label for="project-search" data-ar="ابحث في المشاريع">Find a project</label>
+            <input id="project-search" type="search" autocomplete="off" placeholder="Search projects or tools" />
+            <button id="project-clear" type="button" hidden data-ar="مسح البحث">Clear</button>
+          </div>
+        </div>
+        <p id="project-count" class="project-count" role="status" aria-live="polite"></p>
         <div class="grid"></div>
       </section>
       <section class="wrap block bio" id="about">
@@ -211,11 +220,9 @@
           <small data-ar="نبذة عني">About me</small>
           <h2 data-ar="من الإسكندرية">Based in Alexandria</h2>
           <p
-            data-ar="أنا أحمد خاطر، طالب علوم بيانات في جامعة الإسكندرية. أكتر جزء بحبه في التحليل هو تحويل سؤال عملي لتجربة يقدر صاحب القرار يستكشفها بنفسه."
+            data-ar="أنا أحمد خاطر، أدرس علوم الحاسب في تخصص النظم الذكية. أستمتع بتحويل الأسئلة العملية إلى تجارب وتطبيقات قابلة للاستكشاف."
           >
-            I’m Ahmed Khater, a Data Science student at Alexandria University.
-            My favorite part of analysis is turning a practical question into
-            something people can explore for themselves.
+            I’m Ahmed Khater, studying computer science with a focus on Intelligent Systems. I enjoy turning practical questions into experiments and applications that people can explore for themselves.
           </p>
           <p
             data-ar="أستمتع ببناء حلول تتراوح من أنظمة اقتراح الأفلام إلى معالجة الصور وتطبيقات البيانات، مع اختبار النتائج وتوضيح حدودها."
@@ -266,15 +273,12 @@
           <aside>
             <section class="qualification">
               <small data-ar="التعليم">Education</small>
-              <h3 data-ar="بكالوريوس علوم البيانات">BSc in Data Science</h3>
-              <div class="org" data-ar="جامعة الإسكندرية">
-                Alexandria University
-              </div>
+              <h3 data-ar="دراسة علوم الحاسب">Computer Science studies</h3>
+              <div class="org" data-ar="النظم الذكية">Intelligent Systems</div>
               <p
-                data-ar="كلية الحاسبات وعلوم البيانات. تخصص رئيسي في علوم الحاسب وفرعي في النظم الذكية."
+                data-ar="تخصص النظم الذكية والذكاء الاصطناعي وتعلّم الآلة."
               >
-                Faculty of Computers and Data Science. Major in Computer
-                Science, minor in Intelligent Systems.
+                Focus on intelligent systems, artificial intelligence and machine learning.
               </p>
               <p class="year" data-ar="التخرج المتوقع في ٢٠٢٨">
                 Expected graduation in 2028
@@ -283,64 +287,19 @@
             <section class="qualification certs" id="credentials">
               <small data-ar="الشهادات">Credentials</small>
               <div>
-                <h3 data-ar="أساسيات الحوسبة السحابية">
-                  AWS Academy Graduate – Cloud Foundations
-                </h3>
-                <span class="org" data-ar="أكاديمية أمازون لخدمات الويب (AWS)"
-                  >Amazon Web Services</span
-                >
-                <p data-ar="ديسمبر ٢٠٢٦ · ٢٠ ساعة تدريب">
-                  December 2026 · 20 hours
-                </p>
+                <h3 data-ar="التدريب على تحليل البيانات">Data Analysis Training</h3>
+                <span class="org" data-ar="مبادرة رواد مصر الرقمية (DEPI)">Digital Egypt Pioneers Initiative (DEPI)</span>
               </div>
               <div>
-                <h3 data-ar="تحليل البيانات – مسار أخصائي تحليل البيانات">
-                  Data Analytics – Data Analyst Specialist
-                </h3>
-                <span class="org" data-ar="مبادرة رواد مصر الرقمية (DEPI)"
-                  >Digital Egypt Pioneers Initiative</span
-                >
-              </div>
-              <div>
-                <h3 data-ar="الإنجليزية للأعمال – الدفعة الرابعة">
-                  Business English – Round 4
-                </h3>
-                <span class="org" data-ar="مبادرة رواد مصر الرقمية (DEPI)"
-                  >Digital Egypt Pioneers Initiative</span
-                >
-              </div>
-              <div>
-                <h3 data-ar="برنامج الذكاء الاصطناعي التوليدي">
-                  Generative AI Program
-                </h3>
-                <span
-                  class="org"
-                  data-ar="التدريب الصيفي للبنك التجاري الدولي · ٢٠٢٦"
-                  >CIB Summer Internship · 2026</span
-                >
-              </div>
-              <div>
-                <h3 data-ar="شهادتا التدريب الصيفي">
-                  Summer training certificates
-                </h3>
-                <span
-                  class="org"
-                  data-ar="شركة الإسكندرية للبترول وشركة العامرية لتكرير البترول · ٢٠٢٦"
-                  >Alexandria Petroleum Company and APRC · 2026</span
-                >
+                <h3 data-ar="الإنجليزية للأعمال – الدفعة الرابعة">Business English – Round 4</h3>
+                <span class="org" data-ar="مبادرة رواد مصر الرقمية (DEPI)">Digital Egypt Pioneers Initiative (DEPI)</span>
+                <p data-ar="٢٠٢٦">2026</p>
               </div>
             </section>
             <details>
-              <summary data-ar="دورات إضافية">Additional coursework</summary>
-              <p data-ar="أساسيات تطوير الويب · كورسيرا · يناير ٢٠٢٦">
-                Web Development Foundations · Coursera · January 2026
-              </p>
-              <p data-ar="مقدمة في الذكاء الاصطناعي · يوديمي · نوفمبر ٢٠٢٤">
-                Introduction to Artificial Intelligence · Udemy · November 2024
-              </p>
-              <p data-ar="إدارة قواعد البيانات ولغة SQL · قيد الدراسة">
-                Database Management & SQL · In progress
-              </p>
+              <summary data-ar="تطبيقات دراسية">Coursework and practical labs</summary>
+              <p data-ar="تطبيق CS50 باستخدام Scratch">CS50 coursework – Scratch project</p>
+              <p data-ar="مختبر معالجة الصور باستخدام Amazon S3 وAWS Lambda">AWS S3 &amp; Lambda – image-processing lab</p>
             </details>
             <a
               href="Ahmed_Khater_CV.pdf"

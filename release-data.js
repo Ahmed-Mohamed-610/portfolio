@@ -16,3 +16,42 @@ for (const [name, slug] of Object.entries({
  'Student performance modeling':'student-performance-studio',
  'House price modeling':'house-price-prediction'
 })) projectReleases[name].github=mainGitHub+slug;
+
+// The following results relate to the current local verification pass. Historical
+// dataset/model figures and original screenshots above are unchanged.
+const localChecks = {
+  'Hybrid movie recommender': {
+    state:['Local audit · 12 tests passed','مراجعة محلية · نجح ١٢ اختبارًا'],
+    checks:['Current local verification passed 12/12 tests including Streamlit AppTest. The earlier chronological 20,417-rating evaluation and the original interface screenshot document a separate historical real-data run; the current tests do not constitute a new real-data evaluation.','نجح ١٢ من ١٢ اختبارًا في المراجعة المحلية الحالية بما فيها Streamlit AppTest. يظل التقييم الزمني السابق على ٢٠٬٤١٧ تقييمًا ولقطة الواجهة الأصلية توثيقًا لتجربة بيانات حقيقية سابقة منفصلة؛ الاختبارات الحالية ليست تقييمًا جديدًا على البيانات الحقيقية.']
+  },
+  'Student performance modeling': {
+    state:['Local audit · 7 tests passed','مراجعة محلية · نجح ٧ اختبارات'],
+    checks:['Current local verification passed 7/7 tests including Streamlit AppTest. The original educational hold-out statistics are historical; current testing of the public demo is separate and does not reproduce the original dataset evaluation.','نجح ٧ من ٧ اختبارات محلية تشمل Streamlit AppTest. إحصاءات عينة الاختبار التعليمية الأصلية نتائج سابقة؛ اختبار العرض العام الحالي منفصل ولا يعيد تقييم مجموعة البيانات الأصلية.']
+  },
+  'Mail Lab — Email Client': {
+    state:['Local audit · 31 checks passed','مراجعة محلية · نجح ٣١ اختبارًا'],
+    checks:['Current verification passed 12 original regression checks plus 19 HTTP/TLS integration checks with local lab accounts only. The original browser screenshot remains evidence of the earlier run; this is not a public mail service.','نجح ١٢ اختبارًا أصليًا و١٩ اختبار تكامل HTTP/TLS في المراجعة الحالية باستخدام حسابات مختبرية محلية فقط. تبقى لقطة الواجهة الأصلية توثيقًا للتشغيل السابق؛ ليست خدمة بريد عامة.']
+  },
+  'Book page enhancement & OCR': {
+    state:['Local audit · 5 integration tests','مراجعة محلية · ٥ اختبارات تكامل'],
+    checks:['Current verification passed five integration tests after input-handling hardening. A separate current local one-sample Upright Grayscale run yielded CER 2.16% before enhancement and 0.24% afterward. The historical screenshot and its 37.26% to 0.24% figure represent an earlier configuration. Neither is a general OCR accuracy claim.','نجحت خمسة اختبارات تكامل محلية بعد تحسين التحقق من المدخلات. وفي تشغيل محلي منفصل لعينة واحدة باستخدام Upright Grayscale بلغ CER قبل التحسين ٢٫١٦٪ وبعده ٠٫٢٤٪. أما لقطة التشغيل السابقة ورقم ٣٧٫٢٦٪ إلى ٠٫٢٤٪ فيخصان إعدادًا سابقًا. لا يمثل أي منهما دقة OCR عامة.']
+  },
+  'House price modeling': {
+    state:['Local audit · 13 API tests','مراجعة محلية · ١٣ اختبار API'],
+    checks:['Current local verification reran and passed 13 API tests, the production frontend build and actual HTTP checks. The published 1,011-row historical synthetic hold-out statistics remain unchanged; these results are not market validation.','أُعيد تشغيل ١٣ اختبار API وبناء الواجهة للإنتاج واختبارات HTTP الفعلية بنجاح. إحصاءات عينة الـ١٬٠١١ صفًا اصطناعيًا السابقة بقيت كما هي؛ لا يمثل ذلك تحققًا من سوق حقيقي.']
+  },
+  'MediTrack': {
+    state:['Historical · 20 Flutter tests','سابقًا · ٢٠ اختبار Flutter'],
+    checks:['The earlier edition recorded 20 passing Flutter tests and a compiled fictional-data web demo. A new Flutter suite run was not possible because the required SDK was unavailable. Live Firebase storage and physical device reminders remain unverified.','سجلت النسخة السابقة نجاح ٢٠ اختبار Flutter ونسخة ويب مبنية ببيانات وهمية. تعذرت إعادة اختبارات Flutter لعدم توفر SDK اللازم؛ لم يُتحقق من تخزين Firebase الفعلي وتنبيهات الأجهزة الحقيقية.']
+  }
+};
+for (const [name,check] of Object.entries(localChecks)) Object.assign(projectReleases[name],check);
+
+
+// Genuine current browser screenshots with historical evidence retained.
+Object.assign(projectReleases["Hybrid movie recommender"],{"historicalImage": "cinemascope-running.jpg", "mobileImage": "cinemascope-current-mobile.webp"});
+Object.assign(projectReleases["Student performance modeling"],{"historicalImage": "student-studio-running.jpg", "mobileImage": "student-studio-current-mobile.webp"});
+Object.assign(projectReleases["Book page enhancement & OCR"],{"historicalImage": "documentlens-running.jpg", "mobileImage": "documentlens-current-mobile.webp"});
+Object.assign(projectReleases["House price modeling"],{"historicalImage": "ghar-form.jpg", "mobileImage": "ghar-current-mobile.webp", "resultImage": "ghar-current-result.webp"});
+Object.assign(projectReleases["MediTrack"],{"historicalImage": "meditrack-dashboard.png", "mobileImage": "meditrack-current-mobile.webp", "resultImage": "meditrack-current-result.webp"});
+Object.assign(projectReleases["Mail Lab — Email Client"],{"historicalImage": "mail-lab-portfolio.jpg", "mobileImage": "mail-lab-current-mobile.webp"});
