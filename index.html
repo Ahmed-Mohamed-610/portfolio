@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ahmed Khater | Data Analyst · Alexandria, Egypt</title>
+    <meta
+      name="description"
+      content="Explore Ahmed Khater’s selected machine learning, computer vision and software projects."
+    />
+    <meta name="theme-color" content="#040813" />
+    <link rel="icon" href="mark.svg" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/manrope-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="assets/gsap.min.js"></script>
+    <script defer src="assets/three.min.js"></script>
+    <script defer src="land.js"></script>
+    <script defer src="projects.js"></script>
+    <script defer src="release-data.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="globe.js"></script>
+  </head>
+  <body id="home">
+    <header>
+      <div class="wrap row">
+        <a href="#home" class="logo" aria-label="Ahmed Khater" dir="ltr"
+          ><img src="mark.svg" width="48" alt="" /><span
+            >Khater<span>.</span></span
+          ></a
+        >
+        <nav id="nav">
+          <a href="#home" data-ar="الرئيسية">Home</a
+          ><a href="#projects" data-ar="المشاريع">Projects</a
+          ><a href="#about" data-ar="نبذة عني">About</a
+          ><a href="#skills" data-ar="المهارات">Skills</a
+          ><a href="#experience" data-ar="الخبرات">Experience</a>
+        </nav>
+        <div class="actions">
+          <button id="lang">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <ellipse cx="12" cy="12" rx="4" ry="10" />
+              <path d="M2 12h20" /></svg
+            ><span data-ar="EN">عربي</span>
+          </button>
+          <a class="btn talk" href="#contact"
+            ><span data-ar="تواصل معي">Let’s talk</span
+            ><svg viewBox="0 0 24 24">
+              <path d="M21 11a9 9 0 0 1-12 9L3 22l1-6A9 9 0 1 1 21 11Z" />
+              <path d="M8 10h8m-8 4h5" /></svg
+          ></a>
+          <button
+            id="menu"
+            aria-controls="nav"
+            aria-expanded="false"
+            aria-label="Menu"
+          >
+            <svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="sky">
+        <div id="stars"></div>
+        <section class="wrap hero">
+          <div class="intro">
+            <div class="status">
+              <div class="avatar"></div>
+              <i></i
+              ><span data-ar="تحليل البيانات وتعلّم الآلة"
+                >Data analytics & machine learning</span
+              >
+            </div>
+            <h1>
+              <span data-ar="أحمد">Ahmed</span><br />
+              <strong data-ar="خاطر">Khater</strong
+              ><span class="period">.</span>
+            </h1>
+            <div class="role">
+              <span data-ar="محلل بيانات">Data Analyst</span
+              ><span class="slash">/</span
+              ><span data-ar="طالب علوم بيانات">Data Science Student</span>
+            </div>
+            <p
+              data-ar="أحوّل البيانات إلى نماذج تعلم آلة وتطبيقات عملية، مع التركيز على جودة البيانات والتقييم."
+            >
+              I turn data into machine learning models and practical applications, with a focus on data quality and meaningful evaluation.
+            </p>
+            <div class="buttons">
+              <a href="#projects" class="btn main"
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"
+                  /></svg
+                ><span data-ar="استكشف مشاريعي">View projects</span></a
+              >
+              <a href="Ahmed_Khater_CV.pdf" download class="btn"
+                ><svg viewBox="0 0 24 24">
+                  <path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5" /></svg
+                ><span data-ar="تحميل السيرة الذاتية">Download CV</span></a
+              >
+            </div>
+          </div>
+          <div class="space">
+            <div class="orb">
+              <canvas
+                width="1368"
+                height="1368"
+                tabindex="0"
+                aria-label="Rotate globe with left and right keys. Home to reset."
+              ></canvas>
+              <div class="pin" hidden>
+                <span data-ar="الإسكندرية، مصر">Alexandria, EG</span>
+              </div>
+            </div>
+            <div class="controls">
+              <button id="reset" aria-label="Reset globe" title="Reset globe">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 10a8 8 0 1 1 1 7M4 3v7h7" />
+                </svg></button
+              ><span data-ar="اسحب لتدوير الكرة">Drag to rotate</span
+              ><time dir="ltr"></time>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section class="tools" dir="ltr">
+        <div class="wrap">
+          <b
+            ><svg viewBox="0 0 32 32" fill="currentColor">
+              <rect x="1" y="15" width="8" height="16" rx="2" />
+              <rect x="11" y="8" width="8" height="23" rx="2" />
+              <rect x="21" y="1" width="8" height="30" rx="2" /></svg
+            >Power BI</b
+          >
+          <b
+            ><svg viewBox="0 0 32 32" fill="currentColor">
+              <path
+                id="half"
+                d="M8 10V5Q8 0 16 0t8 5v6q0 4-4 4h-8q-6 0-6 7H4q-4 0-4-6t5-6h12V9H8M12 3a1.4 1.4 0 1 0 .1 0Z"
+                fill-rule="evenodd"
+              />
+              <use
+                href="#half"
+                transform="rotate(180 16 16)"
+                opacity=".65"
+              /></svg
+            >Python</b
+          >
+          <b
+            ><svg
+              viewBox="0 0 32 32"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+            >
+              <ellipse cx="16" cy="6" rx="12" ry="4" />
+              <path d="M4 6v19a12 4 0 0 0 24 0V6M4 15a12 4 0 0 0 24 0" /></svg
+            >SQL</b
+          >
+          <b
+            ><svg viewBox="0 0 32 32">
+              <path fill="#666" d="M10 2h21v28H10z" />
+              <path fill="#222" d="M0 7h19v18H0z" />
+              <path
+                stroke="white"
+                stroke-width="2.3"
+                d="m6 11 7 10m0-10L6 21"
+              /></svg
+            >Excel</b
+          >
+          <b
+            ><svg viewBox="0 0 32 32" stroke="currentColor" stroke-width="2">
+              <path
+                d="M16 10v12m-6-6h12M16 0v8m-4-4h8m-4 20v8m-4-4h8M0 16h8m-4-4v8m20-4h8m-4-4v8M4 7h7M7 4v7m14-4h7m-3-3v7M4 25h7m-4-4v7m14-3h7m-3-4v7"
+              /></svg
+            >Tableau</b
+          >
+          <b
+            ><svg
+              viewBox="0 0 32 32"
+              stroke="currentColor"
+              fill="none"
+              stroke-width="2"
+            >
+              <path
+                d="M19 0C22 6 6 6 15 15M24 5Q12 10 20 15M5 17q9 3 19 0-1 12-9 11T5 17m19 2q11-4 1 5M3 29q11 4 25 0"
+              /></svg
+            >Java</b
+          >
+        </div>
+      </section>
+      <section class="wrap block" id="projects">
+        <small data-ar="دراسات حالة">Case studies</small>
+        <h2 data-ar="مشاريع مختارة من شغلي">Selected projects</h2>
+        <p class="gallery-intro" data-ar="مجموعة مختارة من مشاريعي، مع لقطات تشغيل فعلية، وتفاصيل المنهجية، والكود وأوامر التشغيل. المشاريع الجماعية موضحة.">A curated collection of projects, with real interface screenshots, methods, evaluation results and runnable source code. Team coursework is clearly labeled.</p>
+        <div class="filters"></div>
+        <div class="grid"></div>
+      </section>
+      <section class="wrap block bio" id="about">
+        <div class="portrait" role="img" aria-label="Ahmed Khater"></div>
+        <div>
+          <small data-ar="نبذة عني">About me</small>
+          <h2 data-ar="من الإسكندرية">Based in Alexandria</h2>
+          <p
+            data-ar="أنا أحمد خاطر، طالب علوم بيانات في جامعة الإسكندرية. أكتر جزء بحبه في التحليل هو تحويل سؤال عملي لتجربة يقدر صاحب القرار يستكشفها بنفسه."
+          >
+            I’m Ahmed Khater, a Data Science student at Alexandria University.
+            My favorite part of analysis is turning a practical question into
+            something people can explore for themselves.
+          </p>
+          <p
+            data-ar="أستمتع ببناء حلول تتراوح من أنظمة اقتراح الأفلام إلى معالجة الصور وتطبيقات البيانات، مع اختبار النتائج وتوضيح حدودها."
+          >
+            I enjoy building solutions ranging from movie recommenders and computer vision to data-driven apps, with tested results and clear limitations.
+          </p>
+          <div class="metrics">
+            <div><strong dir="ltr">ML</strong><span data-ar="تعلّم الآلة">Machine learning</span></div>
+            <div><strong dir="ltr">CV</strong><span data-ar="الرؤية الحاسوبية">Computer vision</span></div>
+            <div><strong dir="ltr">Apps</strong><span data-ar="تطبيقات عملية">Software projects</span></div>
+          </div>
+        </div>
+      </section>
+      <section class="wrap block" id="skills">
+        <small data-ar="المهارات التقنية">Technical skills</small>
+        <h2 data-ar="أدواتي">My toolkit</h2>
+        <div class="stack">
+          <article>
+            <h3 data-ar="ذكاء الأعمال">Business intelligence</h3>
+            <p
+              data-ar="تصميم التقارير التفاعلية ومتابعة مؤشرات الأداء وبناء نماذج البيانات."
+            >
+              Interactive reports, KPI tracking and data modeling.
+            </p>
+            <em>Power BI</em><em>Excel</em><em>Tableau</em><em>DAX</em>
+          </article>
+          <article>
+            <h3 data-ar="تجهيز البيانات">Data preparation</h3>
+            <p data-ar="استخراج البيانات وتنظيفها ودمجها للتحليل.">
+              Querying, cleaning and combining datasets for analysis.
+            </p>
+            <em>SQL</em><em>Pandas</em><em>Power Query</em><em>NumPy</em>
+          </article>
+          <article>
+            <h3 data-ar="تعلم الآلة">Machine learning</h3>
+            <p data-ar="توقع المبيعات وتصنيف البيانات وبناء أنظمة الترشيح.">
+              Forecasting, classification and recommendation models.
+            </p>
+            <em>Python</em><em>scikit-learn</em><em>Streamlit</em>
+          </article>
+        </div>
+      </section>
+      <section class="wrap block" id="experience">
+        <small data-ar="مسيرتي">My journey</small>
+        <h2 data-ar="الخبرات والتعليم">Experience & education</h2>
+        <div class="journey">
+          <div id="history"></div>
+          <aside>
+            <section class="qualification">
+              <small data-ar="التعليم">Education</small>
+              <h3 data-ar="بكالوريوس علوم البيانات">BSc in Data Science</h3>
+              <div class="org" data-ar="جامعة الإسكندرية">
+                Alexandria University
+              </div>
+              <p
+                data-ar="كلية الحاسبات وعلوم البيانات. تخصص رئيسي في علوم الحاسب وفرعي في النظم الذكية."
+              >
+                Faculty of Computers and Data Science. Major in Computer
+                Science, minor in Intelligent Systems.
+              </p>
+              <p class="year" data-ar="التخرج المتوقع في ٢٠٢٨">
+                Expected graduation in 2028
+              </p>
+            </section>
+            <section class="qualification certs" id="credentials">
+              <small data-ar="الشهادات">Credentials</small>
+              <div>
+                <h3 data-ar="أساسيات الحوسبة السحابية">
+                  AWS Academy Graduate – Cloud Foundations
+                </h3>
+                <span class="org" data-ar="أكاديمية أمازون لخدمات الويب (AWS)"
+                  >Amazon Web Services</span
+                >
+                <p data-ar="ديسمبر ٢٠٢٦ · ٢٠ ساعة تدريب">
+                  December 2026 · 20 hours
+                </p>
+              </div>
+              <div>
+                <h3 data-ar="تحليل البيانات – مسار أخصائي تحليل البيانات">
+                  Data Analytics – Data Analyst Specialist
+                </h3>
+                <span class="org" data-ar="مبادرة رواد مصر الرقمية (DEPI)"
+                  >Digital Egypt Pioneers Initiative</span
+                >
+              </div>
+              <div>
+                <h3 data-ar="الإنجليزية للأعمال – الدفعة الرابعة">
+                  Business English – Round 4
+                </h3>
+                <span class="org" data-ar="مبادرة رواد مصر الرقمية (DEPI)"
+                  >Digital Egypt Pioneers Initiative</span
+                >
+              </div>
+              <div>
+                <h3 data-ar="برنامج الذكاء الاصطناعي التوليدي">
+                  Generative AI Program
+                </h3>
+                <span
+                  class="org"
+                  data-ar="التدريب الصيفي للبنك التجاري الدولي · ٢٠٢٦"
+                  >CIB Summer Internship · 2026</span
+                >
+              </div>
+              <div>
+                <h3 data-ar="شهادتا التدريب الصيفي">
+                  Summer training certificates
+                </h3>
+                <span
+                  class="org"
+                  data-ar="شركة الإسكندرية للبترول وشركة العامرية لتكرير البترول · ٢٠٢٦"
+                  >Alexandria Petroleum Company and APRC · 2026</span
+                >
+              </div>
+            </section>
+            <details>
+              <summary data-ar="دورات إضافية">Additional coursework</summary>
+              <p data-ar="أساسيات تطوير الويب · كورسيرا · يناير ٢٠٢٦">
+                Web Development Foundations · Coursera · January 2026
+              </p>
+              <p data-ar="مقدمة في الذكاء الاصطناعي · يوديمي · نوفمبر ٢٠٢٤">
+                Introduction to Artificial Intelligence · Udemy · November 2024
+              </p>
+              <p data-ar="إدارة قواعد البيانات ولغة SQL · قيد الدراسة">
+                Database Management & SQL · In progress
+              </p>
+            </details>
+            <a
+              href="Ahmed_Khater_CV.pdf"
+              download
+              class="btn"
+              data-ar="تحميل السيرة الذاتية (PDF)"
+              >Download CV (PDF)</a
+            >
+          </aside>
+        </div>
+      </section>
+    </main>
+    <footer id="contact">
+      <div class="wrap block">
+        <small data-ar="تواصل معي">Get in touch</small>
+        <h2 data-ar="خلّينا نشتغل سوا">Let’s work together</h2>
+        <a class="mail" href="mailto:ahmedkhater610@gmail.com" dir="ltr"
+          >ahmedkhater610@gmail.com</a
+        >
+        <button id="copy" data-ar="نسخ البريد">Copy email</button>
+        <div class="social">
+          <a href="https://www.linkedin.com/in/ahmed-mohamed-ahmed-khater/" target="_blank" rel="noopener"
+            >LinkedIn</a
+          ><a href="https://nafezly.com/u/AhmedKhater200" data-ar="نفذلي"
+            >Nafezly</a
+          ><a href="https://github.com/Ahmed-Mohamed-610" target="_blank" rel="noopener" class="github-profile">GitHub</a><a href="#home" data-ar="العودة للأعلى">Back to top</a>
+        </div>
+      </div>
+    </footer>
+    <dialog aria-labelledby="title">
+      <button id="close" aria-label="Close">×</button>
+      <div id="detail"></div>
+    </dialog>
+  </body>
+</html>
