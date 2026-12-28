@@ -36,7 +36,7 @@ for(const viewport of [{width:1366,height:900},{width:390,height:844}]){
    assert.equal(await page.locator('#verification-grid a').count(),8);
    assert.match(await page.locator('.proof').innerText(),/138/);
    const pdf=await page.request.get(base+'/Ahmed_Khater_CV.pdf');assert.equal(pdf.status(),200);
-   assert.equal(createHash('sha256').update(await pdf.body()).digest('hex'),'7b0f048d738e1d8a176bae780f16fc00eb3e94d97bafe38ace1703cfddf7482d');
+   assert.equal(createHash('sha256').update(await pdf.body()).digest('hex'),'f92de0e4e64a3d11472473adebde20eaa76e8457aa47cd8e8f6b052678e91e76');
    await shot('hero');
    await page.locator('#verification summary').click();
    assert.equal(await page.locator('#verification').evaluate(n=>n.open),true);

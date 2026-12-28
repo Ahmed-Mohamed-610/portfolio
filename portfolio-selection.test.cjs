@@ -35,7 +35,7 @@ test('every internal static navigation target exists',()=>{
 test('both download links serve the approved canonical CV and unchanged original portrait',()=>{
  assert.equal((html.match(/href="Ahmed_Khater_CV.pdf"/g)||[]).length,2);
  assert.ok(fs.readFileSync(p+'Ahmed_Khater_CV.pdf').subarray(0,4).equals(Buffer.from('%PDF')));
- assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(p+'Ahmed_Khater_CV.pdf')).digest('hex'),'7b0f048d738e1d8a176bae780f16fc00eb3e94d97bafe38ace1703cfddf7482d');
+ assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(p+'Ahmed_Khater_CV.pdf')).digest('hex'),'f92de0e4e64a3d11472473adebde20eaa76e8457aa47cd8e8f6b052678e91e76');
  assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(p+'assets/profile.jpg')).digest('hex'),'56f4f54189b368e214b2f47069981c45bde28c6c956a510b38559eceb7c65a9a');
 });
 
@@ -179,8 +179,11 @@ test('no removed projects were restored; exact real contact and companion repo l
  const viewer=fs.readFileSync(p+d.reportViewer+'index.html','utf8');assert.match(viewer,/not a live Power BI report/);assert.doesNotMatch(viewer,/<(?:input|form)\b/);
 });
 test('professional English copy and natural Egyptian Arabic preserve the approved identity',()=>{
- assert.match(html,/I study Computer Science at Alexandria University, with a focus on Intelligent Systems/);
- assert.match(html,/بدرس علوم الحاسب في جامعة الإسكندرية بتخصص النظم الذكية/);
+ assert.match(html,/I study Intelligent Systems at Alexandria National University/);
+ assert.match(html,/بدرس النظم الذكية في جامعة الإسكندرية الأهلية/);
+ assert.match(html,/Alexandria National University · Computer and Data Science Programs/);
+ assert.match(html,/جامعة الإسكندرية الأهلية · برامج الحاسبات وعلوم البيانات/);
+ assert.doesNotMatch(html,/Alexandria University|B\.Sc\. in Data Science/);
  assert.match(html,/شوف كل مشروع بيحل مشكلة إيه/);
  assert.match(html,/خلّينا نشتغل مع بعض/);
  assert.match(projectReleases.MediTrack.checks[1],/نجح 27 اختبار Flutter/);
