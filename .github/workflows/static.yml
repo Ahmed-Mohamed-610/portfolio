@@ -1,0 +1,44 @@
+name: Publish portfolio
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Verify source
+        run: node --test portfolio-selection.test.cjs
+      - name: Prepare complete static site
+        run: |
+          unzip -q portfolio-source.zip -d _site
+          cd _site
+          node --test tests/portfolio-selection.test.cjs
+          test -f index.html
+          test -f demos/meditrack/index.html
+          rm -rf tests README.md .gitignore
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4
