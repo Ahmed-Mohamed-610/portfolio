@@ -10,7 +10,7 @@ test('eight genuine projects: seven distinct GitHub sources plus public DEPI tea
    const r=projectReleases[project.name[0]];assert.ok(r);assert.equal(r.state.length,2);
    if (project.name[0]==='Emergency Department Optimization in Egypt'){
      assert.equal(r.publication,'https://lnkd.in/p/e2RbPT2v');
-     assert.equal(r.dashboard,undefined);assert.equal(r.dashboardUnavailable,true);assert.match(r.checks[0],/content unavailable/);
+     assert.equal(r.dashboard,undefined);assert.equal(r.caseStudy,"https://github.com/Ahmed-Mohamed-610/Smart-Triage-Egypt/tree/main/docs/depi-dashboard");assert.equal(r.dashboardUnavailable,true);assert.match(r.checks[0],/content unavailable/);
      assert.equal(r.github,undefined);assert.equal(r.demo,undefined);
      assert.equal(r.gallery.length,5);for(const view of r.gallery)assert.ok(fs.existsSync(p+"assets/"+view.image));assert.ok(project.team);assert.match(project.result[0],/Mohamed Attia, Ahmed Khater, Seif El-Sabaa and Ahmed Shebl/);
      assert.match(project.result[0],/Abdelrahman Elfarsy/);assert.match(project.result[0],/not presented here as a clinical decision tool/);

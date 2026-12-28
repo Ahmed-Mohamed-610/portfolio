@@ -70,6 +70,7 @@ projectReleases['Emergency Department Optimization in Egypt']={
  checks:['Original team post reviewed for project title, five report pages and attribution. The team’s original Power BI share link showed content unavailable at verification, so the five published team screenshots are provided instead. No clinical validation or live diagnostic demo is offered.','تمت مراجعة منشور الفريق الأصلي للتحقق من عنوان المشروع وصفحات التقرير الخمس ونسبة العمل. أظهر رابط مشاركة Power BI الأصلي أن المحتوى غير متاح عند التحقق، لذا تعرض دراسة الحالة اللقطات الخمس التي نشرها الفريق. لا يوجد تحقق سريري أو عرض تشخيصي حي.'],
  publication:'https://lnkd.in/p/e2RbPT2v',
  dashboardUnavailable:true,
+ caseStudy:'https://github.com/Ahmed-Mohamed-610/Smart-Triage-Egypt/tree/main/docs/depi-dashboard',
  gallery:[
  {image:'depi-overview.jpg',label:['Overview','نظرة عامة']},
  {image:'depi-non-urgent.jpg',label:['Non-Urgent','الحالات غير الطارئة']},

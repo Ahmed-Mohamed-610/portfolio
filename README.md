@@ -78,3 +78,5 @@ been restored as supplied, without adding unsupported numeric achievements.
 The five DEPI dashboard screenshots are the published team report images, preserved byte-for-byte from the original public images. They depict a constructed dataset, not real patient records or verified operational outcomes. All seven experience and seven credential entries match the owner’s LinkedIn profile, including the Huawei course completion (not professional HCIA certification). Additional coursework is listed separately.
 
 The original Power BI share link was unavailable at verification; the live dashboard button is replaced with a local, working gallery of all five published team screenshots.
+
+The public DEPI dashboard case study (documentation only) is also available at https://github.com/Ahmed-Mohamed-610/Smart-Triage-Egypt/tree/main/docs/depi-dashboard.
