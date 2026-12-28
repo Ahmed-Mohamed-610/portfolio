@@ -24,7 +24,7 @@
   const pts=data(),range=$("#k"),plot=$("#plot"),toggle=$("#boundary");
   let x=249,y=156,k=5,boundary=false;
   function render(){
-    plot.setAttribute('aria-label',L('Drag the white dot or move it using arrow keys','حرّك النقطة البيضاء بالسحب أو بمفاتيح الأسهم'));
+    plot.setAttribute('aria-label',L('Drag the white dot or move it using arrow keys','حرّك النقطة البيضا بالسحب أو بأسهم الكيبورد'));
     const {list,ones,winner}=vote(pts,x,y,k);
     const top=new Set(list.map(n=>n.i));
     $("#kn").textContent="K = "+k;

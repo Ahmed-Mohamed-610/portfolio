@@ -32,10 +32,10 @@ function next(points,state){
 if(typeof module!=='undefined'){module.exports={data,assign,initial,next};return;}
 const $=id=>document.getElementById(id),root=document.documentElement, L=(a,b)=>root.lang==='ar'?b:a,pts=data();
 let k=3,mode='knn',state=initial(pts,k),timer=0,show=false;
-function stop(){if(timer){clearInterval(timer);timer=0;} $('cluster-run').textContent=L('Run','تشغيل');}
+function stop(){if(timer){clearInterval(timer);timer=0;} $('cluster-run').textContent=L('Run','شغّل');}
 function render(){
  $('cluster-kn').textContent='K = '+k;
- $('cluster-status').textContent=state.converged?L('Converged','استقرت المجموعات'):L('Iteration '+state.iteration,'التكرار '+state.iteration);
+ $('cluster-status').textContent=state.converged?L('Converged','المجموعات استقرّت'):L('Iteration '+state.iteration,'الخطوة '+state.iteration);
  $('cluster-loss').textContent=L('SSE ','مجموع الخطأ ')+Math.round(state.loss).toLocaleString(root.lang==='ar'?'ar-EG':'en-US');
  $('cluster-status').style.color='#63e7d1';
  $('cluster-points').innerHTML=pts.map((p,i)=>'<circle cx="'+p.x.toFixed(2)+'" cy="'+p.y.toFixed(2)+'" r="5" fill="'+PALETTE[state.group[i]]+'" opacity=".87"/>').join('');
@@ -44,8 +44,8 @@ function render(){
  $('cluster-legend').innerHTML=state.centers.map((_,i)=>'<span><i style="--cluster-color:'+PALETTE[i]+'"></i>'+L('Cluster ','المجموعة ')+(i+1)+'</span>').join('')+'<span><i class="cluster-diamond"></i>'+L('Centroid','المركز')+'</span>';
  $('cluster-step').disabled=state.converged;$('cluster-run').disabled=state.converged;
  $('cluster-assignments').setAttribute('aria-pressed',String(show));
- $('cluster-run').textContent=timer?L('Pause','إيقاف'):L('Run','تشغيل');
- $('cluster-plot').setAttribute('aria-label',L('K-Means clustering: '+k+' centroids, iteration '+state.iteration,'مخطط تجميع K-Means، '+k+' مراكز، التكرار '+state.iteration));
+ $('cluster-run').textContent=timer?L('Pause','وقّف'):L('Run','شغّل');
+ $('cluster-plot').setAttribute('aria-label',L('K-Means clustering: '+k+' centroids, iteration '+state.iteration,'رسم تجميع K-Means، '+k+' مراكز، الخطوة '+state.iteration));
 }
 function reset(){stop();show=false;state=initial(pts,k);render();}
 function step(){state=next(pts,state);if(state.converged)stop();render();}
@@ -60,7 +60,7 @@ $('cluster-step').onclick=()=>{stop();step();};
 $('cluster-run').onclick=()=>{if(timer){stop();render();return;}if(state.converged)return;timer=setInterval(step,680);step();};
 $('cluster-reset').onclick=reset;
 $('cluster-assignments').onclick=()=>{show=!show;render();};
-document.addEventListener('portfolio-language',()=>{document.querySelector('.experiment-switch').setAttribute('aria-label',L('Choose machine learning experiment','اختر تجربة تعلّم الآلة'));render();});
+document.addEventListener('portfolio-language',()=>{document.querySelector('.experiment-switch').setAttribute('aria-label',L('Choose machine learning experiment','اختار تجربة Machine Learning'));render();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
-switchExperiment('knn');document.querySelector('.experiment-switch').setAttribute('aria-label',L('Choose machine learning experiment','اختر تجربة تعلّم الآلة'));render();
+switchExperiment('knn');document.querySelector('.experiment-switch').setAttribute('aria-label',L('Choose machine learning experiment','اختار تجربة Machine Learning'));render();
 })();

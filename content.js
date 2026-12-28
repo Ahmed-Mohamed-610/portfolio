@@ -7,8 +7,8 @@ const profileData = {
         "علوم الحاسب والبرمجة"
       ],
       "description": [
-        "Object-oriented programming, problem solving, data structures, algorithms and computer systems.",
-        "البرمجة الكائنية، حل المشكلات، هياكل البيانات والخوارزميات ومبادئ أنظمة الحاسب."
+        "Object-oriented programming (OOP), problem-solving, data structures, algorithms and computer systems.",
+        "البرمجة بـOOP وحل المشكلات وهياكل البيانات والخوارزميات وأساسيات أنظمة الحاسب."
       ],
       "tags": [
         [
@@ -43,8 +43,8 @@ const profileData = {
         "الذكاء الاصطناعي وتعلّم الآلة"
       ],
       "description": [
-        "Classification, regression, recommendation and model evaluation, with academic exposure to neural networks, deep learning and computational intelligence, plus generative AI training.",
-        "بناء نماذج التصنيف والانحدار وأنظمة الترشيح وتقييمها، ودراسة الشبكات العصبية والتعلم العميق والذكاء الحسابي والتدريب على الذكاء الاصطناعي التوليدي."
+        "Classification, regression, recommendation systems and model evaluation. My studies also cover neural networks, deep learning and computational intelligence, alongside generative AI training.",
+        "بشتغل على نماذج التصنيف والانحدار وأنظمة الترشيح وتقييم النماذج. ودرست الشبكات العصبية وDeep Learning والذكاء الحسابي، وأخدت تدريب في Generative AI."
       ],
       "tags": [
         [
@@ -87,8 +87,8 @@ const profileData = {
         "تطوير البرمجيات"
       ],
       "description": [
-        "Web and mobile applications, APIs, databases and version control through practical projects.",
-        "تطبيقات الويب والموبايل، واجهات برمجية، وقواعد البيانات والتحكم في الإصدارات."
+        "Web and mobile development, APIs, databases and version control through hands-on projects.",
+        "بطوّر تطبيقات ويب وموبايل وبستخدم APIs وقواعد البيانات وGit في المشاريع العملية."
       ],
       "tags": [
         [
@@ -135,8 +135,8 @@ const profileData = {
         "تحليل البيانات وذكاء الأعمال"
       ],
       "description": [
-        "Data mining, cleaning, querying, modeling, visualization and KPI dashboards through DEPI training and coursework.",
-        "تنقيب البيانات وتنظيفها والاستعلام عنها ونمذجتها وعرضها وتصميم لوحات التقارير ومؤشرات الأداء من خلال تدريب DEPI والدراسة."
+        "Data mining, cleaning, querying, modeling and visualization, including KPI dashboards through coursework and DEPI training.",
+        "اتعلمت إزاي أستخرج البيانات وأنضّفها وأعمل Querying وModeling وأعرضها بشكل واضح، وأعمل Dashboards لمؤشرات الأداء من خلال الدراسة وتدريب DEPI."
       ],
       "tags": [
         [
@@ -171,8 +171,8 @@ const profileData = {
         "الرياضيات والتحسين"
       ],
       "description": [
-        "Mathematical foundations for modeling and AI: linear algebra, probability, statistics, calculus and discrete structures.",
-        "الأساس الرياضي للنمذجة والذكاء الاصطناعي: الجبر الخطي والاحتمالات والإحصاء والتفاضل والتكامل والرياضيات المتقطعة."
+        "Mathematical foundations for modeling and AI, including linear algebra, probability, statistics, calculus and discrete structures.",
+        "أساسيات الرياضيات اللي بحتاجها في النمذجة والـAI: الجبر الخطي والاحتمالات والإحصاء والتفاضل والتكامل والرياضيات المتقطعة."
       ],
       "tags": [
         [
@@ -192,11 +192,11 @@ const profileData = {
     {
       "title": [
         "Applied technologies & coursework",
-        "التعرّف التطبيقي على التقنيات"
+        "تقنيات ومواد دراسية"
       ],
       "description": [
-        "Current coursework and practical exposure to computer vision, image processing, networks, cloud computing, AI platforms and modern control systems, with introductory cybersecurity training.",
-        "دراسة وتطبيقات في الرؤية الحاسوبية ومعالجة الصور، الشبكات، الحوسبة السحابية، منصات الذكاء الاصطناعي وأنظمة التحكم الحديثة، إلى جانب مقدمة الأمن السيبراني في التدريب."
+        "Coursework and practical exposure to computer vision, image processing, networks, cloud computing, AI platforms and control systems, plus introductory cybersecurity training.",
+        "درست وطبّقت أساسيات Computer Vision ومعالجة الصور والشبكات والـCloud ومنصات الذكاء الاصطناعي وأنظمة التحكم، وأخدت مقدمة في Cybersecurity."
       ],
       "tags": [
         [
@@ -239,7 +239,7 @@ const profileData = {
       "link": "https://www.credly.com/badges/9f247975-1826-44f9-bbed-d9e6428cf6d5/print",
       "linkText": [
         "View official badge",
-        "عرض الاعتماد الرسمي"
+        "شوف الاعتماد الرسمي"
       ]
     },
     {
@@ -252,8 +252,8 @@ const profileData = {
         "أكاديمية هواوي لتكنولوجيا المعلومات والاتصالات – مصر"
       ],
       "date": [
-        "Aug – Dec 2026 · Course completion, not professional exam certification",
-        "أغسطس – ديسمبر ٢٠٢٦ · إتمام دورة، وليس اعتماد امتحان مهني"
+        "Aug – Dec 2026 · Course completion, not a professional exam certification",
+        "أغسطس – ديسمبر 2026 · شهادة إتمام الكورس، مش شهادة اجتياز امتحان HCIA المهني"
       ]
     },
     {
@@ -343,11 +343,11 @@ const profileData = {
       ],
       [
         "Alexandria · Remote",
-        "الإسكندرية · عن بُعد"
+        "الإسكندرية · أونلاين"
       ],
       [
-        "Completed coursework covering AI fundamentals, machine learning, development frameworks and Huawei AI tools; this was course completion, not a professional HCIA exam certification.",
-        "أكملت دورة في أساسيات الذكاء الاصطناعي وتعلّم الآلة وأطر التطوير وأدوات هواوي؛ شهادة إتمام دورة وليست شهادة اجتياز امتحان HCIA المهني."
+        "Completed the self-paced HCIA-AI V4.0 course, covering AI fundamentals, machine learning, development frameworks and Huawei AI tools. This was course completion, not a professional HCIA exam certification.",
+        "خلصت كورس HCIA-AI V4.0، ودرست فيه أساسيات الـAI والـMachine Learning وأطر التطوير وأدوات Huawei. الشهادة لإتمام الكورس، مش اجتياز الامتحان المهني."
       ]
     ],
     [
@@ -365,11 +365,11 @@ const profileData = {
       ],
       [
         "Alexandria · Hybrid",
-        "الإسكندرية · تدريب هجين"
+        "الإسكندرية · تدريب هجين (Hybrid)"
       ],
       [
-        "I worked on data cleaning, data modeling and dashboard reporting using Python, SQL, Power Query, Power BI and Excel.",
-        "عملت على تنظيف البيانات ونمذجتها وتصميم لوحات التقارير باستخدام Python وSQL وPower Query وPower BI وExcel."
+        "Worked on cleaning, modeling and reporting data using Python, SQL, Power Query, Power BI and Excel.",
+        "اشتغلت على تنظيف البيانات وعمل Modeling وتقارير وDashboards باستخدام Python وSQL وPower Query وPower BI وExcel."
       ]
     ],
     [
@@ -387,11 +387,11 @@ const profileData = {
       ],
       [
         "El Arish · Remote",
-        "فرع العريش · عن بُعد"
+        "فرع العريش · أونلاين"
       ],
       [
-        "I prepared datasets with Pandas and NumPy, trained classification and regression models in Python and compared their performance in practical labs.",
-        "جهزت البيانات باستخدام Pandas وNumPy، ودربت نماذج للتصنيف والانحدار بلغة Python وقارنت أداءها في تطبيقات عملية."
+        "Prepared data with Pandas and NumPy, trained classification and regression models in Python, and compared their performance in hands-on labs.",
+        "جهزت البيانات باستخدام Pandas وNumPy، ودربت موديلات Classification وRegression بـPython، وقارنت أداءها في تطبيقات عملية."
       ]
     ],
     [
@@ -409,11 +409,11 @@ const profileData = {
       ],
       [
         "Alexandria · Remote",
-        "الإسكندرية · عن بُعد"
+        "الإسكندرية · أونلاين"
       ],
       [
-        "I explored how banks use generative AI and analytics in customer service and risk management. The program also covered cybersecurity and financial inclusion.",
-        "درست استخدامات الذكاء الاصطناعي التوليدي وتحليل البيانات في خدمة العملاء وإدارة المخاطر المصرفية. تناول التدريب أيضًا الأمن السيبراني والشمول المالي."
+        "Explored how banks use generative AI and analytics for customer service and risk management. The program also covered cybersecurity and financial inclusion.",
+        "اتعلمت إزاي البنوك بتستخدم Generative AI وتحليل البيانات في خدمة العملاء وإدارة المخاطر. التدريب كان فيه كمان Cybersecurity والشمول المالي."
       ]
     ],
     [
@@ -431,11 +431,11 @@ const profileData = {
       ],
       [
         "New Valley · Remote",
-        "فرع الوادي الجديد · عن بُعد"
+        "فرع الوادي الجديد · أونلاين"
       ],
       [
-        "I studied programming, algorithms and computer science fundamentals through Harvard’s CS50 curriculum in the ITI summer program.",
-        "درست أساسيات البرمجة والخوارزميات وعلوم الحاسب ضمن التدريب الصيفي للمعهد باستخدام منهج CS50 من جامعة هارفارد."
+        "Studied programming, algorithms and computer science fundamentals through Harvard’s CS50 curriculum as part of ITI’s summer training.",
+        "درست أساسيات البرمجة والخوارزميات وعلوم الحاسب من خلال منهج CS50 بتاع Harvard ضمن التدريب الصيفي في ITI."
       ]
     ],
     [
@@ -456,8 +456,8 @@ const profileData = {
         "الدخيلة، الإسكندرية · حضوري"
       ],
       [
-        "I learned how production departments work together in petroleum operations and studied health, safety and environmental practices and introductory cybersecurity on site.",
-        "تعرّفت على دور أقسام الإنتاج في العمليات البترولية ودرست ممارسات الصحة والسلامة والبيئة ومقدمة الأمن السيبراني في موقع العمل."
+        "Learned how production departments work together in petroleum operations, alongside on-site health, safety, environmental practices and introductory cybersecurity.",
+        "اتعرفت على شغل أقسام الإنتاج في البترول وإزاي بتتعاون مع بعض، واتعلمت أساسيات الصحة والسلامة والبيئة ومقدمة في Cybersecurity أثناء التدريب في الشركة."
       ]
     ],
     [
@@ -478,8 +478,8 @@ const profileData = {
         "العامرية، الإسكندرية · حضوري"
       ],
       [
-        "I was introduced to DCS, PLCs, reliability, operational technology and troubleshooting during industrial automation training.",
-        "تعرّفت على أنظمة التحكم الموزّع وPLC والاعتمادية والتقنيات التشغيلية واستكشاف الأعطال خلال التدريب على الأتمتة الصناعية."
+        "Explored DCS, PLCs, reliability, operational technology and troubleshooting during industrial automation training.",
+        "اتعرفت على أنظمة DCS وPLC والاعتمادية والتقنيات التشغيلية وإزاي بيتم تشخيص الأعطال في التدريب على الأتمتة الصناعية."
       ]
     ]
   ],
@@ -494,7 +494,7 @@ const profileData = {
     ],
     [
       "Database Management & SQL · In progress",
-      "إدارة قواعد البيانات ولغة SQL · قيد الدراسة"
+      "إدارة قواعد البيانات وSQL · لسه بكمله"
     ]
   ]
 };

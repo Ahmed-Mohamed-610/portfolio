@@ -14,7 +14,7 @@
     const p=collection[showcased],r=release(p),im=byId('showcase-image');
     im.src='assets/'+p.image;
     im.alt=title(p)+' — '+P(p.evidence);
-    byId('showcase-image-button').setAttribute('aria-label',T('Open case study: ','افتح دراسة الحالة: ')+title(p));
+    byId('showcase-image-button').setAttribute('aria-label',T('View project details: ','افتح تفاصيل المشروع: ')+title(p));
     byId('showcase-project').textContent=title(p);
     byId('showcase-file').textContent='project / '+p.image.replace(/\.[^.]+$/,'');
     byId('showcase-counter').textContent=String(showcased+1).padStart(2,'0')+' / '+String(collection.length).padStart(2,'0');
@@ -25,9 +25,9 @@
     const check=byId('showcase-verification');
     if(check)check.innerHTML='<span class="verification-tag">'+esc(P(r.state))+'</span>'+(r.verification?'<a href="'+esc(r.verification)+'" target="_blank" rel="noopener noreferrer">'+esc(T('CI evidence','نتائج الاختبارات'))+'</a>':'');
 
-    byId('showcase-actions').innerHTML='<button type="button" id="showcase-open-case" class="button primary">'+caseIcon+'<span>'+esc(T('View case study','عرض دراسة الحالة'))+'</span></button>'+
-      (r.demo?'<a class="button secondary" href="'+esc(localDemo(r.demo))+'" target="_blank" rel="noopener noreferrer">'+demoIcon+'<span>'+esc(T('Live demo','عرض مباشر'))+'</span></a>':
-      r.reportViewer?'<a class="button secondary" href="'+esc(localDemo(r.reportViewer))+'" target="_blank" rel="noopener noreferrer">'+demoIcon+'<span>'+esc(T('Report explorer','مستكشف التقرير'))+'</span></a>':
+    byId('showcase-actions').innerHTML='<button type="button" id="showcase-open-case" class="button primary">'+caseIcon+'<span>'+esc(T('View project details','شوف تفاصيل المشروع'))+'</span></button>'+
+      (r.demo?'<a class="button secondary" href="'+esc(localDemo(r.demo))+'" target="_blank" rel="noopener noreferrer">'+demoIcon+'<span>'+esc(T('Live demo','جرّب الـDemo'))+'</span></a>':
+      r.reportViewer?'<a class="button secondary" href="'+esc(localDemo(r.reportViewer))+'" target="_blank" rel="noopener noreferrer">'+demoIcon+'<span>'+esc(T('Report explorer','عرض التقرير'))+'</span></a>':
       r.github||r.caseStudy?'<a class="button secondary" href="'+esc(r.github||r.caseStudy)+'" target="_blank" rel="noopener noreferrer">'+esc(T('GitHub','GitHub'))+'</a>':'');
     byId('showcase-open-case').onclick=e=>openCase(p,e.currentTarget);
     byId('showcase-image-button').onclick=e=>openCase(p,e.currentTarget);
@@ -84,7 +84,7 @@
   byId('grid-view').onclick=()=>setLayout('grid');
   byId('list-view').onclick=()=>setLayout('list');
   function toolkit(){
-    byId('toolkit-buttons').innerHTML=toolsList.map(([name,initials,color])=>'<button type="button" data-tech="'+esc(name)+'" aria-label="'+esc(T('Find projects using ','اعرض المشاريع التي تستخدم ')+name)+'"><span class="tool-symbol" aria-hidden="true" style="--tool-color:'+color+'">'+initials+'</span>'+esc(name)+'</button>').join('');
+    byId('toolkit-buttons').innerHTML=toolsList.map(([name,initials,color])=>'<button type="button" data-tech="'+esc(name)+'" aria-label="'+esc(T('Find projects using ','شوف المشاريع اللي بتستخدم ')+name)+'"><span class="tool-symbol" aria-hidden="true" style="--tool-color:'+color+'">'+initials+'</span>'+esc(name)+'</button>').join('');
     byId('toolkit-buttons').querySelectorAll('button').forEach(b=>b.onclick=()=>{
       category=0;query=b.dataset.tech;byId('project-search').value=query;
       renderFilters();renderProjects();byId('project-search').scrollIntoView({block:'center',behavior:isReduced()?'instant':'smooth'});byId('project-search').focus({preventScroll:true});
@@ -109,10 +109,10 @@
     const shot=container.querySelector('.case-shot'), mainLink=shot?.querySelector('a'),img=mainLink?.querySelector('img'),caption=shot?.querySelector('figcaption');
     if(shot&&img&&caption&&mainLink){
       const variants=[[p.image,T('Main view','الواجهة الرئيسية'),P(p.evidence)]];
-      for(const [f,label] of [[r.mobileImage,T('Mobile','الموبايل')],[r.resultImage,T('Result','النتيجة')],[r.evaluation,T('Evaluation','التقييم')],[r.historicalImage,T('Earlier view','لقطة سابقة')],[r.original,T('Original','الأصلية')]])if(f&&!variants.some(x=>x[0]===f))variants.push([f,label,label]);
+      for(const [f,label] of [[r.mobileImage,T('Mobile','الموبايل')],[r.resultImage,T('Result','النتيجة')],[r.evaluation,T('Evaluation','التقييم')],[r.historicalImage,T('Earlier view','صورة من نسخة قديمة')],[r.original,T('Original','الأصلية')]])if(f&&!variants.some(x=>x[0]===f))variants.push([f,label,label]);
       if(r.gallery?.length) for(const g of r.gallery)if(!variants.some(x=>x[0]===g.image))variants.push([g.image,P(g.label),P(g.label)]);
       if(variants.length>1){
-        const bar=document.createElement('div');bar.className='case-story-tabs';bar.setAttribute('role','group');bar.setAttribute('aria-label',T('Select evidence image','اختر صورة من المشروع'));
+        const bar=document.createElement('div');bar.className='case-story-tabs';bar.setAttribute('role','group');bar.setAttribute('aria-label',T('Select evidence image','اختار صورة من المشروع'));
         bar.innerHTML=variants.map(([f,label],n)=>'<button type="button" data-variant="'+n+'" aria-pressed="'+String(n===0)+'">'+esc(label)+'</button>').join('');
         shot.insertBefore(bar,mainLink);
         bar.querySelectorAll('button').forEach(b=>b.onclick=()=>{
@@ -128,24 +128,24 @@
     const pos=related.indexOf(p);
     const prevProject=related[(pos+related.length-1)%related.length];
     const nextProject=related[(pos+1)%related.length];
-    const nav=document.createElement('div');nav.className='case-nav';nav.innerHTML='<button type="button" id="case-previous">'+esc(T('Previous: ','السابق: ')+title(prevProject))+'</button><button type="button" id="case-next">'+esc(T('Next: ','التالي: ')+title(nextProject))+'</button>';
+    const nav=document.createElement('div');nav.className='case-nav';nav.innerHTML='<button type="button" id="case-previous">'+esc(T('Previous: ','المشروع اللي قبل: ')+title(prevProject))+'</button><button type="button" id="case-next">'+esc(T('Next: ','المشروع اللي بعد: ')+title(nextProject))+'</button>';
     container.querySelector('.case-inner').append(nav);
     byId('case-previous').onclick=()=>openCase(prevProject);
     byId('case-next').onclick=()=>openCase(nextProject);
   }
   new MutationObserver(enhanceCase).observe(byId('case-content'),{childList:true,subtree:true});
   let lastLab=null;
-  const labProjects=[{index:0,title:['AI Puzzle Studio','AI Puzzle Studio'],detail:['Solve an 8-puzzle or Sudoku and compare actual algorithm performance.','حل لغز ٨ قطع أو سودوكو وقارن أداء الخوارزميات الفعلي.'],label:['Algorithms','الخوارزميات']},{index:4,title:['MediTrack','MediTrack'],detail:['Explore the compiled mobile-style medication organizer with fictional data.','استكشف نسخة الويب من منظم الأدوية ببيانات افتراضية.'],label:['Mobile app','تطبيق موبايل']},{index:7,title:['DEPI Report Explorer','مستكشف تقرير DEPI'],detail:['Navigate five published Power BI dashboard captures and read the results.','تصفح خمس لقطات داشبورد Power BI المنشورة واقرأ النتائج.'],label:['Data & BI','تحليل البيانات']}];
+  const labProjects=[{index:0,title:['AI Puzzle Studio','AI Puzzle Studio'],detail:['Solve an 8-puzzle or Sudoku and compare actual algorithm performance.','حل لغز الـ8-puzzle أو Sudoku وقارن نتايج الخوارزميات بنفسك.'],label:['Algorithms','الخوارزميات']},{index:4,title:['MediTrack','MediTrack'],detail:['Explore the compiled mobile-style medication organizer with fictional data.','جرّب نسخة الويب لتنظيم الأدوية والمواعيد ببيانات تجريبية.'],label:['Mobile app','تطبيق موبايل']},{index:7,title:['DEPI Report Explorer','عرض تقرير DEPI'],detail:['Navigate five published Power BI dashboard captures and read the results.','شوف 5 صور من داشبورد Power BI الأصلي واقرأ النتايج.'],label:['Data & BI','تحليل البيانات']}];
   function renderLab(){
-    byId('lab-grid').innerHTML=labProjects.map((item,n)=>{const p=projects[item.index],r=release(p),url=localDemo(r.demo||r.reportViewer);return '<article class="lab-card"><button type="button" class="lab-shot" data-lab="'+n+'" aria-label="'+esc(T('Try ','جرّب ')+P(item.title))+'"><img src="assets/'+esc(p.image)+'" alt="'+esc(P(p.evidence))+'" loading="lazy"><span class="lab-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 12 7-12 7z"/></svg></span></button><div class="lab-copy"><span class="stack-text">'+esc(P(item.label))+'</span><h4>'+esc(P(item.title))+'</h4><p>'+esc(P(item.detail))+'</p><div class="lab-actions"><button class="button primary" type="button" data-lab="'+n+'">'+esc(T('Launch demo','شغّل العرض'))+'</button><a class="button secondary" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(T('Open separately','افتح في تبويب'))+'</a></div></div></article>'}).join('');
+    byId('lab-grid').innerHTML=labProjects.map((item,n)=>{const p=projects[item.index],r=release(p),url=localDemo(r.demo||r.reportViewer);return '<article class="lab-card"><button type="button" class="lab-shot" data-lab="'+n+'" aria-label="'+esc(T('Try ','جرّب ')+P(item.title))+'"><img src="assets/'+esc(p.image)+'" alt="'+esc(P(p.evidence))+'" loading="lazy"><span class="lab-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 12 7-12 7z"/></svg></span></button><div class="lab-copy"><span class="stack-text">'+esc(P(item.label))+'</span><h4>'+esc(P(item.title))+'</h4><p>'+esc(P(item.detail))+'</p><div class="lab-actions"><button class="button primary" type="button" data-lab="'+n+'">'+esc(T('Launch demo','شغّل الـDemo'))+'</button><a class="button secondary" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(T('Open in a new tab','افتحه في تبويب جديد'))+'</a></div></div></article>'}).join('');
     byId('lab-grid').querySelectorAll('[data-lab]').forEach(b=>b.onclick=()=>openLab(Number(b.dataset.lab),b));
   }
-  function openLab(n,trigger){const item=labProjects[n];if(!item)return;const p=projects[item.index],r=release(p),url=localDemo(r.demo||r.reportViewer);lastLab=trigger;byId('lab-dialog-title').textContent=P(item.title);byId('lab-dialog-description').textContent=P(item.detail);byId('lab-newtab').href=url;const frame=byId('lab-frame');frame.title=P(item.title)+' — '+T('interactive demo','عرض تفاعلي');frame.src=url;byId('lab-dialog').showModal();byId('lab-close').focus();}
+  function openLab(n,trigger){const item=labProjects[n];if(!item)return;const p=projects[item.index],r=release(p),url=localDemo(r.demo||r.reportViewer);lastLab=trigger;byId('lab-dialog-title').textContent=P(item.title);byId('lab-dialog-description').textContent=P(item.detail);byId('lab-newtab').href=url;const frame=byId('lab-frame');frame.title=P(item.title)+' — '+T('interactive demo','Demo تفاعلي');frame.src=url;byId('lab-dialog').showModal();byId('lab-close').focus();}
   byId('lab-close').onclick=()=>byId('lab-dialog').close();
   byId('lab-dialog').addEventListener('close',()=>{byId('lab-frame').removeAttribute('src');lastLab?.focus({preventScroll:true});lastLab=null});
   function localized(){
-    updateShowcase(showcased,false);toolkit();renderLab();byId('lab-close').setAttribute('aria-label',T('Close live demo','إغلاق العرض المباشر'));
-    for(const [id,english,arabic] of [['showcase-prev','Previous project','المشروع السابق'],['showcase-next','Next project','المشروع التالي'],['showcase-tabs','Select showcased project','اختر مشروعاً للعرض'],['show-view','Showcase','معرض تفاعلي'],['grid-view','Grid layout','عرض شبكي'],['list-view','List layout','عرض قائمة']]){
+    updateShowcase(showcased,false);toolkit();renderLab();byId('lab-close').setAttribute('aria-label',T('Close live demo','اقفل الـDemo'));
+    for(const [id,english,arabic] of [['showcase-prev','Previous project','المشروع السابق'],['showcase-next','Next project','المشروع التالي'],['showcase-tabs','Select showcased project','اختار مشروع'],['show-view','Showcase','Demo تفاعلي'],['grid-view','Grid layout','عرض كروت'],['list-view','List layout','عرض قائمة']]){
       byId(id).setAttribute('aria-label',T(english,arabic));if(byId(id).tagName==='BUTTON')byId(id).title=T(english,arabic);
     }
   }

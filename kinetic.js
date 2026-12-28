@@ -9,17 +9,17 @@ let sceneMode=0;
   };
   const scenes=['#form','#field','#earth','#canvas-zone'];
   let loading=false,loaded=false,ice=0,violet=0;
-  const names=[["Kinetic knot","العقدة المتحركة"],["Particle wave","موجة الجسيمات"],["Globe","الكرة الأرضية"],["Discipline map","خريطة التخصصات"]];
+  const names=[["Kinetic knot","المجسّم المتحرك"],["Particle wave","موجة الـParticles"],["Globe","الكرة الأرضية"],["Discipline map","خريطة التخصصات"]];
   function labels(){
     $('#scene-count').textContent=(sceneMode+1)+'/'+scenes.length;
     for(const [i,id] of ['#form','#field','#atlas','#network'].entries()){
       label(id,P(names[i])+(i===3?'':L(' · Drag or use the arrow keys',' · اسحب أو استخدم الأسهم')));
     }
-    label('#scene',L('Next scene · ','المشهد التالي · ')+P(names[(sceneMode+1)%scenes.length]));
-    label('#reset',L('Reset view','إعادة ضبط المشهد'));
-    label('#expand',expanded?L('Exit full view','إنهاء التكبير'):L('Full view','عرض مكبّر'));
+    label('#scene',L('Next scene · ','الشكل اللي بعده · ')+P(names[(sceneMode+1)%scenes.length]));
+    label('#reset',L('Reset view','رجّع الشكل للوضع الأول'));
+    label('#expand',expanded?L('Exit full view','اقفل العرض المكبّر'):L('Full view','كبّر العرض'));
     $('#motion').title=$('#motion').getAttribute('aria-label');
-    $('#hint').textContent=sceneMode===3?P(names[3]):L('Drag to rotate','اسحب للتدوير');
+    $('#hint').textContent=sceneMode===3?P(names[3]):L('Drag to rotate','اسحب عشان تلف الشكل');
     $('.drag').title=P(names[sceneMode]);
   }
   function script(src){
@@ -123,7 +123,7 @@ let sceneMode=0;
     stage.classList.toggle("zoomed",value);
     for(const el of all("header,.hero-copy,main>:not(.hero),footer,.skip,.focus-panel"))el.inert=value;
     $("#expand").setAttribute("aria-pressed",value);
-    label('#expand',value?L("Exit full view","إنهاء التكبير"):L("Full view","عرض مكبّر"));
+    label('#expand',value?L("Exit full view","اقفل العرض المكبّر"):L("Full view","كبّر العرض"));
     $("#expand svg path").setAttribute("d",value?"M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3":"M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6");
     if(!value)$('#expand').focus({preventScroll:true});
     if(!paused)stage.querySelector(".orb").animate([{opacity:.4},{opacity:1}],{duration:350});

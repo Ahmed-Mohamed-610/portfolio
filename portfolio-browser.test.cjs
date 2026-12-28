@@ -73,7 +73,7 @@ for(const viewport of [{width:1366,height:900},{width:390,height:844}]){
    await page.locator('#cluster-k').focus();await page.keyboard.press('ArrowRight');assert.equal(await page.locator('#cluster-centers g').count(),4);
    await shot('kmeans');await page.locator('#lang').click();assert.equal(await page.locator('html').getAttribute('dir'),'rtl');assert.equal(squeeze(await page.locator('.hero-thesis').textContent()),'النظم الذكية');
    assert.match(await page.locator('#skills').innerText(),/علوم الحاسب والبرمجة/);
-   assert.match(await page.locator('#cluster-status').innerText(),/التكرار/);
+   assert.match(await page.locator('#cluster-status').innerText(),/الخطوة/);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));await shot('arabic');
    await page.locator('#lang').click();assert.equal(await page.locator('html').getAttribute('dir'),'ltr');
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));

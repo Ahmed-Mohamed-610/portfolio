@@ -178,3 +178,12 @@ test('no removed projects were restored; exact real contact and companion repo l
  for(const view of d.gallery)assert.deepEqual(fs.readFileSync(p+d.reportViewer+view.image),fs.readFileSync(p+'assets/'+view.image));
  const viewer=fs.readFileSync(p+d.reportViewer+'index.html','utf8');assert.match(viewer,/not a live Power BI report/);assert.doesNotMatch(viewer,/<(?:input|form)\b/);
 });
+test('professional English copy and natural Egyptian Arabic preserve the approved identity',()=>{
+ assert.match(html,/I study Computer Science at Alexandria University, with a focus on Intelligent Systems/);
+ assert.match(html,/بدرس علوم الحاسب في جامعة الإسكندرية بتخصص النظم الذكية/);
+ assert.match(html,/شوف كل مشروع بيحل مشكلة إيه/);
+ assert.match(html,/خلّينا نشتغل مع بعض/);
+ assert.match(projectReleases.MediTrack.checks[1],/نجح 27 اختبار Flutter/);
+ assert.match(projectReleases['Emergency Department Optimization in Egypt'].checks[1],/مش معتمد طبيًا/);
+ assert.match(projects.find(p=>p.name[0]==='AI Puzzle Studio').result[1],/4 حالات مقابل 11/);
+});
