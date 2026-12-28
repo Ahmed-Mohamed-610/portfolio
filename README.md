@@ -14,7 +14,7 @@ cd portfolio
 python -m http.server 8000
 ```
 
-Open `http://localhost:8000/`. The two featured interactive demos are MediTrack (fictional-data Flutter edition) and AI Puzzle Studio (local graph search/CSP). The portable ZIP contains both. QuizArena runs locally with the Flask/Socket.IO source linked from its card.
+Open `http://localhost:8000/`. The featured interactive demos are the updated fictional-data MediTrack Flutter edition and AI Puzzle Studio (local graph search/CSP). The DEPI documentation-only report explorer provides five original screenshot views and bilingual accessible transcriptions, without simulating a live Power BI report. The portable ZIP contains all three. QuizArena runs locally with the Flask/Socket.IO source linked from its card.
 
 ## Structure
 
@@ -84,3 +84,7 @@ The five DEPI dashboard screenshots are the published team report images, preser
 The original Power BI share link was unavailable at verification; the live dashboard button is replaced with a local, working gallery of all five published team screenshots.
 
 The public DEPI dashboard case study (documentation only) is also available at https://github.com/Ahmed-Mohamed-610/Smart-Triage-Egypt/tree/main/docs/depi-dashboard.
+
+## Second engineering verification pass
+
+The eight featured projects were reviewed again; their case-study panels link the corresponding GitHub Actions records. The Flutter demo is rebuilt and the Puzzle Studio demo updated. The DEPI report explorer is a static, accessible reproduction guide based on published screenshots, not a clinical workflow or a newly calculated dashboard. The five original screenshots are preserved. The current CV keeps its two-page layout, five experience entries, five projects, three courses and five skill groups, with QuizArena and MLflow replacing two older CV highlights. Other projects remain available.

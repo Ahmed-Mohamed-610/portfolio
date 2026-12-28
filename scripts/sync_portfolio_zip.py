@@ -1,7 +1,7 @@
 """Refresh the portable/deployable archive from tracked site source.
 
-The original compiled MediTrack demo and legacy asset paths are preserved; the
-canonical CV and portrait are copied byte-for-byte. No network or build needed.
+The current compiled MediTrack demo is retained from the committed archive,
+while the current puzzle demo, report explorer and CV are copied from source. No network or build needed.
 The compiled dart2js CanvasKit build needs regular and Chromium CanvasKit;
 unused alternate WASM renderers and debugging symbols are omitted.
 """
@@ -22,9 +22,10 @@ files.update({"tests/"+name: root / name for name in (
 for f in (root / "assets").rglob("*"):
     if f.is_file():
         files[f.relative_to(root).as_posix()] = f
-for f in (root / "demos" / "ai-puzzle-studio").rglob("*"):
-    if f.is_file():
-        files[f.relative_to(root).as_posix()] = f
+for subdir in ("ai-puzzle-studio", "depi-report"):
+    for f in (root / "demos" / subdir).rglob("*"):
+        if f.is_file():
+            files[f.relative_to(root).as_posix()] = f
 
 def obsolete(name):
     if name == "assets/aws-local-tests.txt" or name.startswith("assets/projects/"):
@@ -46,5 +47,6 @@ with ZipFile(temp) as result:
     assert result.read("assets/profile.jpg") == files["assets/profile.jpg"].read_bytes()
     assert "demos/meditrack/index.html" in result.namelist()
     assert "demos/ai-puzzle-studio/index.html" in result.namelist()
+    assert "demos/depi-report/index.html" in result.namelist()
 os.replace(temp,archive)
-print("Portable archive refreshed; existing MediTrack demo retained.")
+print("Portable archive refreshed; compiled MediTrack, Puzzle Studio and DEPI report retained.")

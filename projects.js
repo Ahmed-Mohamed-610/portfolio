@@ -22,8 +22,8 @@ const projects = [
       "منصة مسابقات جماعية متكاملة مبنية على مشروع CS50. ينشئ المضيف غرفة، وينضم اللاعبون من هواتفهم برمز الغرفة، ويزامن Flask-SocketIO الجولات والنقاط. يحفظ SQLite الأسئلة والنتائج."
     ],
     "result": [
-      "A local browser verification completed two rounds with two fictional players, retained an answer after refresh and checked the persisted Hall of Fame. The current screenshot shows the actual host interface; the multiplayer server runs locally, not as a hosted public service.",
-      "أكمل تحقق محلي في المتصفح جولتين بلاعبين تجريبيين، وحافظ على الإجابة بعد تحديث الصفحة وتحقق من النتائج المحفوظة. تعرض الصورة واجهة المضيف الفعلية؛ يعمل الخادم محليًا وليس كخدمة عامة مستضافة."
+      "A real local multi-client game verified rounds, reconnect and persistent scores; another run verified storage-failure recovery. The actual host screenshot shows a two-player test, not a hosted service.",
+      "تحقق تشغيل محلي متعدد العملاء من الجولات وإعادة الاتصال وحفظ النتائج؛ وتحقق تشغيل آخر من استعادة فشل التخزين. تعرض لقطة المضيف اختبارًا بلاعبين، لا خدمة مستضافة."
     ],
     "evidence": [
       "Actual local multiplayer game · host view",
@@ -127,10 +127,10 @@ const projects = [
   {
     "group": 3,
     "tool": "Flutter · Dart · Firebase",
-    "metric": "Demo mode",
+    "metric": "27 tests",
     "caption": [
-      "Current browser recheck · compiled edition",
-      "إعادة تحقق بالمتصفح · النسخة المبنية"
+      "Flutter verification · fictional web edition",
+      "تحقق Flutter · نسخة ويب وهمية"
     ],
     "name": [
       "MediTrack",
@@ -145,8 +145,8 @@ const projects = [
       "تطبيق ضمن المقرر يستخدم Firebase لتسجيل الدخول ومتابعة الأدوية والمواعيد، ويحتوي الكود أيضًا على خدمة البحث عن معلومات الأدوية وشاشات السجلات الطبية."
     ],
     "result": [
-      "The previously compiled fictional-data demo was opened in the current local browser; the dashboard and fictional drug-label finder were rechecked. The earlier Flutter suite recorded 20 passing tests and the historical Dart public-reference smoke returned 16 labels. Flutter compilation/tests were not rerun due to an unavailable SDK; live Firebase, actual reminders and clinical use are not verified.",
-      "فُتحت نسخة العرض المبنية سابقًا ببيانات وهمية على المتصفح المحلي الحالي؛ أُعيد التحقق من لوحة التحكم والبحث عن الملصقات الوهمية. سجلت اختبارات Flutter السابقة نجاح ٢٠ اختبارًا وأعاد اختبار Dart المرجعي العام السابق ١٦ نتيجة. لم تُعد عملية البناء أو الاختبارات لعدم توفر SDK، ولم يُتحقق من Firebase والتنبيهات الفعلية أو الاستخدام الطبي."
+      "A rebuilt fictional-data Flutter edition was tested in a real browser on desktop and mobile. The demo organizes sample medicines and appointments, supports date filters and confirmed resets, and does not connect to Firebase, send actual reminders or upload medical records.",
+      "أعيد بناء نسخة Flutter ببيانات وهمية واختبرت فعليًا على الكمبيوتر والهاتف. ينظم العرض أمثلة للأدوية والمواعيد مع فلاتر التاريخ وتأكيد إعادة الضبط دون اتصال Firebase أو إرسال تنبيهات فعلية أو رفع سجلات طبية."
     ],
     "evidence": [
       "Actual current browser · compiled fictional-data demo",
@@ -176,8 +176,8 @@ const projects = [
       "التطبيق الأصلي يحتوي على API وواجهة ويب. مولّد البيانات المتاح اصطناعي وليس بيانات معاملات عقارية حقيقية."
     ],
     "result": [
-      "The current local browser received an actual backend scenario estimate; the model card shows the historical synthetic evaluation with 1,011 held-out rows, MAE ₹4.37M versus ₹5.41M median baseline and R² 0.133. These synthetic results remain substantial errors and establish no real-market validation.",
-      "استقبل المتصفح المحلي الحالي تقديرًا حقيقيًا من الخادم؛ تعرض بطاقة النموذج التقييم الاصطناعي السابق على ١٬٠١١ صف اختبار، MAE ‏٤٫٣٧ مليون روبية مقابل ٥٫٤١ مليون للمرجع، وR² ‏٠٫١٣٣. تظل الأخطاء كبيرة ولا يوجد تحقق من سوق حقيقي."
+      "Current browser evidence shows a verified API scenario using the fitted categories and numeric ranges. The 1,011-row synthetic holdout was independently reproduced in this pass (MAE ₹4.37M vs ₹5.41M baseline; R² 0.133). Errors remain substantial; no validation on real transactions is claimed.",
+      "تعرض لقطة المتصفح سيناريو API محققًا باستخدام الفئات والنطاقات الرقمية الملائمة. أُعيد إنتاج تقييم عينة اصطناعية من ١٬٠١١ صفًا في هذه الجولة (MAE ‏٤٫٣٧ مليون روبية مقابل ٥٫٤١ مليون للمرجع؛ R² ‏٠٫١٣٣). الخطأ ما زال كبيرًا ولا ندعي تحققًا من معاملات عقارية حقيقية."
     ],
     "evidence": [
       "Actual current local browser · synthetic property model",
@@ -214,8 +214,8 @@ const projects = [
       "حقق KNN ‏(k=63) المختار على التحقق دقة ٠٫٨٢٥٤ وmacro-F1 قدره ٠٫٨٢٦٦ مقابل ٠٫٢٧٤٥ و٠٫١٠٧٧ للنموذج المرجعي. بلغ RMSE لنموذج Ridge ‏٤٫٨٥١ مليون مقابل ٧٫٣٤٨ مليون للمرجع، وR² ‏٠٫٥٣٥؛ كان MAE ‏٢٫٥٦٠ مليون أسوأ من المرجع ٢٫١٧٨ مليون. الأخطاء بوحدة الدولار في البيانات."
     ],
     "evidence": [
-      "Actual aggregate evaluation chart · dataset redistribution unverified · published source",
-      "رسم تقييم إجمالي فعلي · ترخيص البيانات غير متحقق · المصدر منشور"
+      "Historical real-game aggregate evaluation chart · current source verified on fictional fixture",
+      "رسم تقييم إجمالي تاريخي لبيانات اللعبة · المصدر الحالي متحقق بعينة وهمية"
     ],
     "noImage": false
   },

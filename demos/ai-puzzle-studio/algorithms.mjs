@@ -9,7 +9,7 @@ const key = s => s.join('');
 const GOAL_KEY = key(GOAL);
 export function validatePuzzle(board) {
   if (!Array.isArray(board) || board.length !== 9 ||
-      board.some(v => !Number.isInteger(v) || v < 0 || v > 8) ||
+      Array.from(board).some(v => !Number.isInteger(v) || v < 0 || v > 8) ||
       new Set(board).size !== 9) throw new Error('Enter every tile from 0 to 8 exactly once.');
 }
 export function inversions(board) {
@@ -54,6 +54,7 @@ export function solvePuzzle(board, method='astar', {maxExpanded=181440,depthLimi
   const size=()=>method==='bfs'?frontier.length-head:frontier.length;
   while(size()){
     const current=method==='bfs'?frontier[head++]:frontier.pop(),k=key(current.board);
+    if(method==='bfs')frontier[head-1]=null;
     if(current.depth!==seen.get(k))continue;
     if(expanded>=maxExpanded)return finish('limit');
     expanded++;
@@ -98,14 +99,19 @@ const ALL=0x1ff;
 const bits=mask=>Array.from({length:9},(_,i)=>1<<i).filter(x=>mask&x);
 const num=mask=>Math.log2(mask)+1;
 export function validateSudoku(board){
-  if(!Array.isArray(board)||board.length!==81||board.some(v=>!Number.isInteger(v)||v<0||v>9))throw new Error('Sudoku requires 81 cells, each blank or 1–9.');
+  if(!Array.isArray(board)||board.length!==81||Array.from(board).some(v=>!Number.isInteger(v)||v<0||v>9))throw new Error('Sudoku requires 81 cells, each blank or 1–9.');
   for(let i=0;i<81;i++)if(board[i]&&PEERS[i].some(j=>board[j]===board[i]))throw new Error('Conflicting givens in a row, column or box.');
 }
-export function solveSudoku(board,{maxBranches=100000,traceLimit=150}={}){
+export function solveSudoku(board,{maxBranches=100000,traceLimit=150,checkUniqueness=false}={}){
   validateSudoku(board);
   if(!Number.isInteger(maxBranches)||maxBranches<1||!Number.isInteger(traceLimit)||traceLimit<0)throw new Error('Invalid search limits.');
-  const started=performance.now(),trace=[];let revisions=0,branches=0,backtracks=0,pruned=0,limited=false;
-  const note=(kind,i,value)=>{if(trace.length<traceLimit)trace.push({kind,cell:i+1,row:Math.floor(i/9)+1,col:i%9+1,value});};
+  if(typeof checkUniqueness!=='boolean')throw new Error('Invalid uniqueness option.');
+  const started=performance.now(),trace=[],branchTrace=[];let revisions=0,branches=0,backtracks=0,pruned=0,limited=false,solutions=0,solution=null;
+  const note=(kind,i,value)=>{
+    const event={kind,cell:i+1,row:Math.floor(i/9)+1,col:i%9+1,value};
+    if(trace.length<traceLimit)trace.push(event);
+    if(kind==='branch'&&branchTrace.length<traceLimit)branchTrace.push(event);
+  };
   function ac3(dom,queue){
     for(let q=0;q<queue.length;q++){
       const [i,j]=queue[q];revisions++;
@@ -117,23 +123,24 @@ export function solveSudoku(board,{maxBranches=100000,traceLimit=150}={}){
     }return true;
   }
   function search(dom){
-    if(dom.some(x=>!x))return null;
+    if(dom.some(x=>!x))return;
     let varId=-1,min=10;
     for(let i=0;i<81;i++){const n=bits(dom[i]).length;if(n>1&&n<min){min=n;varId=i;}}
-    if(varId===-1)return dom.map(num);
+    if(varId===-1){solutions++;if(!solution)solution=dom.map(num);return;}
     for(const bit of bits(dom[varId])){
-      if(branches>=maxBranches){limited=true;return null;}
+      if(branches>=maxBranches){limited=true;return;}
       branches++;note('branch',varId,num(bit));
       const clone=dom.slice();clone[varId]=bit;
       // Copying per branch keeps failed forward checking and propagation isolated.
-      if(ac3(clone,PEERS[varId].map(k=>[k,varId]))){
-        const solved=search(clone);if(solved)return solved;
-      }
-      backtracks++;if(limited)return null;
-    }return null;
+      const before=solutions;
+      if(ac3(clone,PEERS[varId].map(k=>[k,varId])))search(clone);
+      if(solutions===before)backtracks++;
+      if(limited||solutions>=(checkUniqueness?2:1))return;
+    }
   }
   const domains=board.map(v=>v?1<<(v-1):ALL);
-  const solution=ac3(domains,PEERS.flatMap((ps,i)=>ps.map(j=>[i,j])))?search(domains):null;
-  return {status:solution?'solved':limited?'limit':'unsolvable',solution,revisions,branches,backtracks,pruned,trace,
-    elapsedMs:performance.now()-started,traceTruncated:trace.length<pruned+branches};
+  if(ac3(domains,PEERS.flatMap((ps,i)=>ps.map(j=>[i,j]))))search(domains);
+  const uniqueness=!checkUniqueness?'not-checked':solutions>=2?'multiple':limited?'unknown':solutions===1?'unique':'none';
+  return {status:solution?'solved':limited?'limit':'unsolvable',solution,revisions,branches,backtracks,pruned,trace,branchTrace,solutionsFound:solutions,uniqueness,
+    elapsedMs:performance.now()-started,traceTruncated:trace.length<pruned+branches,branchTraceTruncated:branchTrace.length<branches};
 }
