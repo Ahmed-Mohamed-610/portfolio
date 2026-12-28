@@ -1,0 +1,11 @@
+test_box_encoding (test_lambda.TestPipeline.test_box_encoding) ... ok
+test_invalid (test_lambda.TestPipeline.test_invalid) ... ok
+test_no_loop (test_lambda.TestPipeline.test_no_loop) ... ok
+test_oversize (test_lambda.TestPipeline.test_oversize) ... ok
+test_png_zero_faces (test_lambda.TestPipeline.test_png_zero_faces) ... ok
+test_skip (test_lambda.TestPipeline.test_skip) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.100s
+
+OK
