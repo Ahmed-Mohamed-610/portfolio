@@ -26,8 +26,8 @@ test('eight genuine projects: seven distinct GitHub sources plus public DEPI tea
  assert.ok(!projects.some(p=>/AWS face detection|vehicle cost/i.test(p.name[0])));
  const fifa=projectReleases['FIFA player model evaluation'];
  assert.equal(fifa.github,'https://github.com/Ahmed-Mohamed-610/fifa-player-modeling');
- assert.equal(fifa.demo,undefined);assert.match(fifa.changes[0],/excludes the original game dataset/);
- assert.match(fifa.changes[0],/not real-player scouting/);
+ assert.equal(fifa.demo,undefined);assert.match(fifa.changes[0],/raw game dataset and private rows remain excluded/);
+ assert.match(fifa.checks[0],/not real-player scouting/);
 });
 // The retained current local screenshots and authentic new browser captures must exist.
 for(const name of ['Hybrid movie recommender','Book page enhancement & OCR','House price modeling','MediTrack']){
@@ -38,13 +38,22 @@ for(const name of ['Hybrid movie recommender','Book page enhancement & OCR','Hou
 test('new featured projects, independent links, and working portable puzzle demo',()=>{
  const quiz=projectReleases.QuizArena,puzzle=projectReleases['AI Puzzle Studio'];
  assert.equal(quiz.github,'https://github.com/Ahmed-Mohamed-610/quizarena');
- assert.equal(quiz.demo,undefined);assert.match(quiz.checks[0],/15 backend tests/);
+ assert.equal(quiz.demo,undefined);assert.match(quiz.checks[0],/21 backend tests/);
  assert.equal(puzzle.github,'https://github.com/Ahmed-Mohamed-610/ai-puzzle-studio');
  assert.equal(puzzle.demo,'demos/ai-puzzle-studio/');
  for(const f of ['index.html','style.css','algorithms.mjs','app.mjs','worker.mjs']) assert.ok(fs.existsSync(p+'demos/ai-puzzle-studio/'+f),f);
  for(const release of [quiz,puzzle])for(const f of [release.mobileImage,release.resultImage])assert.ok(fs.existsSync(p+'assets/'+f),f);
  assert.ok(!projects.some(x=>['Student performance modeling','Mail Lab — Email Client'].includes(x.name[0])));
  for(const slug of ['mlflow-model-selection','explainable-ai-shap','smart-habit-tracker'])assert.ok(html.includes('https://github.com/Ahmed-Mohamed-610/'+slug),slug);
+});
+test('second engineering pass links verified test records and the accessible DEPI explorer',()=>{
+ const rows=Object.values(projectReleases);assert.equal(rows.length,8);
+ for(const r of rows)assert.match(r.verification,/^https:\/\/github\.com\/Ahmed-Mohamed-610\/[^/]+\/actions\/runs\/[1-9]\d*$/);
+ const d=projectReleases['Emergency Department Optimization in Egypt'];assert.equal(d.reportViewer,'demos/depi-report/');assert.equal(d.demo,undefined);
+ for(const f of ['index.html','style.css','app.js','report-data.js'])assert.ok(fs.existsSync(p+d.reportViewer+f),f);
+ for(const view of d.gallery)assert.ok(fs.readFileSync(p+d.reportViewer+view.image).equals(fs.readFileSync(p+'assets/'+view.image)),view.image);
+ const viewer=fs.readFileSync(p+d.reportViewer+'index.html','utf8');assert.match(viewer,/not a live Power BI report/);assert.doesNotMatch(viewer,/<(?:input|form)\b/);
+ assert.match(projectReleases.MediTrack.checks[0],/27 Flutter tests/);assert.match(projectReleases['House price modeling'].checks[0],/26 backend regression/);
 });
 test('original canonical house repo and no removed companion entries',()=>{
  assert.equal(projectReleases['House price modeling'].github,'https://github.com/Ahmed-Mohamed-610/house-price-prediction');
@@ -77,7 +86,7 @@ test('site uses specialization-first identity and bilingual search controls',()=
 test('both download links serve the approved canonical CV and unchanged original portrait',()=>{
  assert.equal((html.match(/href="Ahmed_Khater_CV.pdf"/g)||[]).length,2);
  assert.ok(fs.readFileSync(p+'Ahmed_Khater_CV.pdf').subarray(0,4).equals(Buffer.from('%PDF')));
- assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(p+'Ahmed_Khater_CV.pdf')).digest('hex'),'c3de77d5f6f0beaf6c4f6165255ab0d4ccd967ba45af03b9b733672439df272b');
+ assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(p+'Ahmed_Khater_CV.pdf')).digest('hex'),'7b0f048d738e1d8a176bae780f16fc00eb3e94d97bafe38ace1703cfddf7482d');
  assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(p+'assets/profile.jpg')).digest('hex'),'56f4f54189b368e214b2f47069981c45bde28c6c956a510b38559eceb7c65a9a');
 });
 

@@ -1491,3 +1491,5 @@ html[dir="rtl"] #history :is(h3, small) {
 
 /* Secondary repository links keep the eight-card showcase focused. */
 .more-repositories{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:24px;border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:#0d1829;color:var(--muted);font-size:14px}.more-repositories strong{color:#e0ecff;flex:0 0 auto}.more-repositories a{font-size:13px;color:#a6d2ff;border:1px solid #345278;border-radius:9px;padding:8px 12px;text-decoration:none;overflow-wrap:anywhere}.more-repositories a:hover{background:#193962;border-color:#8ac0ff}.more-repositories a:focus-visible{outline:3px solid #6de5ff;outline-offset:2px}@media(max-width:600px){.more-repositories strong{width:100%}.more-repositories a{flex:1 1 180px}}
+
+.project-repo-row .report-explorer{background:#153c3c;color:#a9f4e4;border-color:#377f76}.project-repo-row .report-explorer:hover{background:#205554}
