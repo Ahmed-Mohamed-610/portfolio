@@ -28,7 +28,7 @@ for(const viewport of [{width:1366,height:900},{width:390,height:844}]){
    assert.equal(await page.title(),'Ahmed Khater | Intelligent Systems · AI & Machine Learning');
    assert.equal(await page.locator('.contact-card').count(),4);assert.equal(await page.locator('.project-repo-row a[href^="https://github.com/"]').count(),8);assert.equal(await page.locator('.case-study-project').count(),1);assert.equal(await page.locator('.publication-project').count(),1);assert.equal(await page.locator('.dashboard-project').count(),1);assert.equal(await page.locator('#history article').count(),7);assert.equal(await page.locator('#credentials > div').count(),7);
    const pdf=await page.request.get(base+'/Ahmed_Khater_CV.pdf');assert.equal(pdf.status(),200);assert.ok((await pdf.body()).subarray(0,4).equals(Buffer.from('%PDF')));
-   assert.ok(await page.locator('canvas').isVisible());await shot('english-hero');
+   assert.ok(await page.locator('canvas').isVisible());await shot('english-hero');assert.equal(await page.locator('#skills .stack article').count(),6);assert.equal(await page.locator('.tools b').count(),6);await page.locator('#skills').scrollIntoViewIfNeeded();await shot('english-skills');await page.locator('#about').scrollIntoViewIfNeeded();await shot('english-about');
    await page.locator('#reset').click();
    if(viewport.width<500){await page.locator('#menu').click();assert.equal(await page.locator('#menu').getAttribute('aria-expanded'),'true');await page.locator('nav a[href="#projects"]').click();assert.equal(await page.locator('#menu').getAttribute('aria-expanded'),'false');}
    else await page.locator('nav a[href="#projects"]').click();await page.locator('#projects').scrollIntoViewIfNeeded();await shot('english-projects');
@@ -38,7 +38,7 @@ for(const viewport of [{width:1366,height:900},{width:390,height:844}]){
    await page.locator('.filters button[data-group="2"]').click();const filtered=await page.locator('.card').count();assert.ok(filtered>=1&&filtered<count);
    await page.locator('.filters button[data-group="0"]').click();assert.equal(await page.locator('.card').count(),count);
    await page.locator('.card').first().click();assert.ok(await page.locator('dialog').isVisible());assert.ok(await page.locator('#detail h2').textContent());await page.keyboard.press('Escape');assert.equal(await page.locator('dialog').isVisible(),false);
-   await page.locator('#lang').click();assert.equal(await page.locator('html').getAttribute('dir'),'rtl');assert.equal(await page.locator('#history article').count(),7);assert.equal(await page.locator('#credentials > div').count(),7);
+   await page.locator('#lang').click();assert.equal(await page.locator('html').getAttribute('dir'),'rtl');assert.equal(await page.locator('#skills .stack article').count(),6);assert.match(await page.locator('#skills').innerText(),/علوم الحاسب والبرمجة/);await page.locator('#skills').scrollIntoViewIfNeeded();await shot('arabic-skills');assert.equal(await page.locator('#history article').count(),7);assert.equal(await page.locator('#credentials > div').count(),7);
    await page.locator('#project-search').fill('الأفلام');assert.ok(await page.locator('.card').count()>=1);
    await page.locator('#project-clear').click();await page.locator('#projects').scrollIntoViewIfNeeded();await shot('arabic-projects');await page.locator('#lang').click();assert.equal(await page.locator('html').getAttribute('dir'),'ltr');
    for(const dir of ['ltr','rtl']){
