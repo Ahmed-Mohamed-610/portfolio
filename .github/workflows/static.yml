@@ -1,21 +1,44 @@
 name: Publish portfolio
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: github-pages
+  group: portfolio-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Verify source
+        run: node --test portfolio-selection.test.cjs
+      - name: Verify portable archive against source
+        run: |
+          python3 scripts/sync_portfolio_zip.py
+          unzip -q portfolio-source.zip -d _site
+          cmp Ahmed_Khater_CV.pdf _site/Ahmed_Khater_CV.pdf
+          cmp assets/profile.jpg _site/assets/profile.jpg
+          cd _site
+          node --test tests/portfolio-selection.test.cjs
+          test -f index.html
+          test -f demos/meditrack/index.html
   deploy:
+    if: github.event_name != 'pull_request'
+    needs: verify
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -23,13 +46,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
-      - name: Verify source
-        run: node --test portfolio-selection.test.cjs
       - name: Prepare complete static site
         run: |
           python3 scripts/sync_portfolio_zip.py
           unzip -q portfolio-source.zip -d _site
-          cp Ahmed_Khater_CV.pdf _site/Ahmed_Khater_CV.pdf
           cmp Ahmed_Khater_CV.pdf _site/Ahmed_Khater_CV.pdf
           cmp assets/profile.jpg _site/assets/profile.jpg
           cp portfolio-source.zip _site/portfolio-source.zip

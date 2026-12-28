@@ -53,7 +53,7 @@ const projectReleases = {
       "27 Flutter tests passed, analyzer exited successfully (legacy informational notices only), and the release web build compiled. Real Chromium desktop and mobile checked the dashboard, reset confirmation, search and appointment filters, with no uncaught errors, failed HTTP responses or external requests. Live Firebase and physical-device reminders are not verified.",
       "نجح ٢٧ اختبار Flutter وانتهى المحلل بنجاح (ملاحظات معلوماتية قديمة فقط) واكتمل بناء الويب. تحقق Chromium على الكمبيوتر والهاتف من لوحة التحكم وتأكيد إعادة الضبط وبحث المواعيد وفلاترها دون أخطاء غير معالجة أو طلبات HTTP فاشلة أو طلبات خارجية. لم يُتحقق من Firebase أو التنبيهات على أجهزة فعلية."
     ],
-    "demo": "https://ahmed-mohamed-610.github.io/portfolio/demos/meditrack/",
+    "demo": "demos/meditrack/",
     "resultImage": "meditrack-current-result.webp",
     "github": "https://github.com/Ahmed-Mohamed-610/meditrack-flutter",
     "historicalImage": "meditrack-dashboard.png",

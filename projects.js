@@ -2,36 +2,6 @@
 const projects = [
   {
     "group": 3,
-    "tool": "Python · Flask · Socket.IO · SQLite",
-    "image": "quizarena-host.jpg",
-    "metric": "Real-time",
-    "caption": [
-      "Two-player browser verification",
-      "تحقق مباشر في المتصفح بلاعبين"
-    ],
-    "name": [
-      "QuizArena",
-      "QuizArena — مسابقات متعددة اللاعبين"
-    ],
-    "question": [
-      "How can a host and multiple devices play a synchronized trivia game?",
-      "كيف يتزامن المضيف واللاعبون في مسابقة عبر أجهزة متعددة؟"
-    ],
-    "approach": [
-      "A CS50 coursework-derived full-stack multiplayer trivia platform. A host opens a room, players join on their phones with a room code, and Flask-SocketIO synchronizes rounds and scoring. SQLite persists questions and scores.",
-      "منصة مسابقات جماعية متكاملة مبنية على مشروع CS50. ينشئ المضيف غرفة، وينضم اللاعبون من هواتفهم برمز الغرفة، ويزامن Flask-SocketIO الجولات والنقاط. يحفظ SQLite الأسئلة والنتائج."
-    ],
-    "result": [
-      "A real local multi-client game verified rounds, reconnect and persistent scores; another run verified storage-failure recovery. The actual host screenshot shows a two-player test, not a hosted service.",
-      "تحقق تشغيل محلي متعدد العملاء من الجولات وإعادة الاتصال وحفظ النتائج؛ وتحقق تشغيل آخر من استعادة فشل التخزين. تعرض لقطة المضيف اختبارًا بلاعبين، لا خدمة مستضافة."
-    ],
-    "evidence": [
-      "Actual local multiplayer game · host view",
-      "لعبة جماعية محلية فعلية · واجهة المضيف"
-    ]
-  },
-  {
-    "group": 3,
     "groups": [
       2
     ],
@@ -61,6 +31,36 @@ const projects = [
     "evidence": [
       "Actual browser interface · working local search engine",
       "واجهة متصفح فعلية · محرك بحث محلي يعمل"
+    ]
+  },
+  {
+    "group": 3,
+    "tool": "Python · Flask · Socket.IO · SQLite",
+    "image": "quizarena-host.jpg",
+    "metric": "Real-time",
+    "caption": [
+      "Two-player browser verification",
+      "تحقق مباشر في المتصفح بلاعبين"
+    ],
+    "name": [
+      "QuizArena",
+      "QuizArena — مسابقات متعددة اللاعبين"
+    ],
+    "question": [
+      "How can a host and multiple devices play a synchronized trivia game?",
+      "كيف يتزامن المضيف واللاعبون في مسابقة عبر أجهزة متعددة؟"
+    ],
+    "approach": [
+      "A CS50 coursework-derived full-stack multiplayer trivia platform. A host opens a room, players join on their phones with a room code, and Flask-SocketIO synchronizes rounds and scoring. SQLite persists questions and scores.",
+      "منصة مسابقات جماعية متكاملة مبنية على مشروع CS50. ينشئ المضيف غرفة، وينضم اللاعبون من هواتفهم برمز الغرفة، ويزامن Flask-SocketIO الجولات والنقاط. يحفظ SQLite الأسئلة والنتائج."
+    ],
+    "result": [
+      "A real local multi-client game verified rounds, reconnect and persistent scores; another run verified storage-failure recovery. The actual host screenshot shows a two-player test, not a hosted service.",
+      "تحقق تشغيل محلي متعدد العملاء من الجولات وإعادة الاتصال وحفظ النتائج؛ وتحقق تشغيل آخر من استعادة فشل التخزين. تعرض لقطة المضيف اختبارًا بلاعبين، لا خدمة مستضافة."
+    ],
+    "evidence": [
+      "Actual local multiplayer game · host view",
+      "لعبة جماعية محلية فعلية · واجهة المضيف"
     ]
   },
   {
