@@ -44,12 +44,12 @@ npx playwright install chromium
 node --test portfolio-browser.test.cjs
 ```
 
-GitHub Pages regenerates the archive automatically before deployment. For a fresh local snapshot after modifying site files or project data, run `python scripts/sync_portfolio_zip.py`. The archive retains the compiled fictional-data MediTrack demo and copies the original canonical CV without editing it.
+GitHub Pages regenerates the archive automatically before deployment. For a fresh local snapshot after modifying site files or project data, run `python scripts/sync_portfolio_zip.py`. The archive retains the compiled fictional-data MediTrack demo and copies the approved canonical CV byte-for-byte.
 
 The included demos are educational. No private datasets, account tokens, Firebase credentials or unpublished coursework are included. Individual case studies identify original project work, team attribution, portfolio revisions and test limitations. Third-party assets retain their included notices.
 
 
-The original portfolio experience and credential entries were restored at the owner’s request. Unsupported numeric achievement claims are not repeated. The CV and previous repository history remain unchanged.
+The original portfolio experience and credential entries were restored at the owner’s request. Unsupported numeric achievement claims are not repeated. The approved current CV replaces the preceding PDF at the same canonical path; previous repository history remains intact.
 
 Local review verification: desktop (1366 × 900) and mobile (390 × 844) Chromium visitor-flow tests passed in English and Arabic against the extracted deployable archive. This verifies the staging build locally; it is not evidence of a completed remote deployment. The browser suite supports an optional PORTFOLIO_ROOT environment variable for testing an extracted archive and PORTFOLIO_SCREENSHOTS_DIR for genuine verification screenshots.
 

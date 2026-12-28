@@ -63,10 +63,11 @@ test('site uses specialization-first identity and bilingual search controls',()=
  assert.match(html,/id="project-search"/);assert.match(html,/id="project-count"[^>]*aria-live="polite"/);
  assert.match(app,/data-group/);assert.ok(projects.every(p=>p.name.length===2 && p.evidence.length===2));
 });
-test('download link references the unchanged canonical CV and profile exists',()=>{
+test('both download links serve the approved canonical CV and unchanged original portrait',()=>{
  assert.equal((html.match(/href="Ahmed_Khater_CV.pdf"/g)||[]).length,2);
  assert.ok(fs.readFileSync(p+'Ahmed_Khater_CV.pdf').subarray(0,4).equals(Buffer.from('%PDF')));
- assert.ok(fs.existsSync(p+'assets/profile.jpg'));
+ assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(p+'Ahmed_Khater_CV.pdf')).digest('hex'),'c3de77d5f6f0beaf6c4f6165255ab0d4ccd967ba45af03b9b733672439df272b');
+ assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(p+'assets/profile.jpg')).digest('hex'),'56f4f54189b368e214b2f47069981c45bde28c6c956a510b38559eceb7c65a9a');
 });
 
 test('original experience, credentials and additional coursework restored in both languages',()=>{
