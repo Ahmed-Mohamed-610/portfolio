@@ -28,6 +28,8 @@ jobs:
       - name: Prepare complete static site
         run: |
           unzip -q portfolio-source.zip -d _site
+          cp Ahmed_Khater_CV.pdf _site/Ahmed_Khater_CV.pdf
+          cmp Ahmed_Khater_CV.pdf _site/Ahmed_Khater_CV.pdf
           cd _site
           node --test tests/portfolio-selection.test.cjs
           test -f index.html
