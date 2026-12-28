@@ -128,10 +128,10 @@ test('each discipline can light the same mesh in a distinct palette without alte
  assert.ok(samples[1][1]>samples[0][1]&&samples[2][0]>samples[0][0]&&samples[0][2]>samples[0][0]);
 });
 
-test('documented CI evidence covers all eight curated projects and totals 138 real checks',()=>{
+test('documented CI evidence covers all eight curated projects and totals 140 real checks',()=>{
  const {counts}=require(p+'verified.js');
  assert.equal(Object.keys(counts).length,8);
- assert.equal(Object.values(counts).reduce((a,b)=>a+b,0),138);
+ assert.equal(Object.values(counts).reduce((a,b)=>a+b,0),140);
  for(const p of projects){
   assert.ok(Number.isInteger(counts[p.name[0]])&&counts[p.name[0]]>0);
   const r=projectReleases[p.name[0]];
@@ -139,7 +139,7 @@ test('documented CI evidence covers all eight curated projects and totals 138 re
   if(p.name[0]==='Emergency Department Optimization in Egypt') assert.equal(counts[p.name[0]],3);
   else assert.match(r.state[0],new RegExp('\\b'+counts[p.name[0]]+'\\b'));
  }
- assert.match(html,/data-value="138"/);
+ assert.match(html,/data-value="140"/);
  assert.match(html,/8\/8/);
 });
 test('K-means returns deterministic initial data, stable assignments and converges with non-increasing SSE',()=>{
@@ -186,7 +186,7 @@ test('professional English copy and natural Egyptian Arabic preserve the approve
  assert.doesNotMatch(html,/Alexandria University|B\.Sc\. in Data Science/);
  assert.match(html,/شوف كل مشروع بيحل مشكلة إيه/);
  assert.match(html,/خلّينا نشتغل مع بعض/);
- assert.match(projectReleases.MediTrack.checks[1],/نجح 27 اختبار Flutter/);
+ assert.match(projectReleases.MediTrack.checks[1],/نجح 28 اختبار Flutter/);
  assert.match(projectReleases['Emergency Department Optimization in Egypt'].checks[1],/مش معتمد طبيًا/);
  assert.match(projects.find(p=>p.name[0]==='AI Puzzle Studio').result[1],/4 حالات مقابل 11/);
 });

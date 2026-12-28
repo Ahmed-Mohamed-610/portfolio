@@ -42,23 +42,23 @@ const projectReleases = {
   },
   "MediTrack": {
     "state": [
-      "Verified · 27 Flutter tests",
-      "27 اختبار Flutter نجحوا"
+      "Verified · 28 Flutter tests",
+      "نجح 28 اختبار Flutter"
     ],
     "changes": [
       "The updated fictional-data organizer includes confirmed session reset, appointment search, date filters, explicit 12/24-hour time parsing and responsive layouts. It labels sample data, makes no external requests in the showcase and does not send actual reminders, upload medical documents or provide care recommendations.",
       "النسخة التجريبية المحدثة فيها تأكيد قبل إعادة ضبط الجلسة والبحث عن المواعيد وفلاتر التاريخ ودعم تنسيق الساعة 12 و24 وتصميم متجاوب. بنوضّح إنها بيانات تجريبية، والـDemo مش بيعمل طلبات خارجية أو يبعت تذكيرات حقيقية أو يرفع ملفات طبية أو يقدّم توصيات علاجية."
     ],
     "checks": [
-      "27 Flutter tests passed. The analyzer completed successfully with existing informational notices, and the production web build compiled. Desktop/mobile Chromium tests covered the dashboard, reset confirmation, search and appointment filters with no uncaught errors, failed HTTP responses or external requests. Live Firebase and physical-device reminders have not been verified.",
-      "نجح 27 اختبار Flutter، والـAnalyzer خلص بنجاح بملاحظات معلوماتية قديمة بس، وبناء نسخة الويب نجح. جربنا الداشبورد وتأكيد إعادة الضبط والبحث وفلاتر المواعيد على Chromium للكمبيوتر والموبايل من غير أخطاء غير معالجة أو طلبات HTTP فاشلة أو طلبات خارجية. لسه مش متأكدين من Firebase الحي أو التذكيرات على جهاز فعلي."
+      "28 Flutter tests passed, including a regression check for parsing warnings in connected mode. The fictional web demo is unchanged. The analyzer completed successfully with existing informational notices, and the production web build compiled. Desktop/mobile Chromium tests covered the dashboard, reset confirmation, search and appointment filters with no uncaught errors, failed HTTP responses or external requests. Live Firebase and physical-device reminders have not been verified.",
+      "نجح 28 اختبار Flutter بما فيها اختبار معالجة التحذيرات في وضع الاتصال. العرض ببيانات وهمية لم يتغير، والـAnalyzer خلص بنجاح بملاحظات معلوماتية قديمة بس، وبناء نسخة الويب نجح. جربنا الداشبورد وتأكيد إعادة الضبط والبحث وفلاتر المواعيد على Chromium للكمبيوتر والموبايل من غير أخطاء غير معالجة أو طلبات HTTP فاشلة أو طلبات خارجية. لسه مش متأكدين من Firebase الحي أو التذكيرات على جهاز فعلي."
     ],
     "demo": "demos/meditrack/",
     "resultImage": "meditrack-current-result.webp",
     "github": "https://github.com/Ahmed-Mohamed-610/meditrack-flutter",
     "historicalImage": "meditrack-dashboard.png",
     "mobileImage": "meditrack-current-mobile.webp",
-    "verification": "https://github.com/Ahmed-Mohamed-610/meditrack-flutter/actions/runs/52360481752"
+    "verification": "https://github.com/Ahmed-Mohamed-610/meditrack-flutter/actions/runs/52397795469"
   },
   "House price modeling": {
     "state": [
@@ -82,20 +82,20 @@ const projectReleases = {
   },
   "FIFA player model evaluation": {
     "state": [
-      "Verified · 11 tests",
-      "11 اختبار نجحوا"
+      "Verified · 12 tests",
+      "نجح 12 اختبارًا"
     ],
     "changes": [
       "The updated source normalizes group identities, rejects invalid targets, limits KNN parameter candidates and fixes four-tier macro-F1 reporting. Raw game data and private rows remain excluded; the full command-line workflow was tested with a clearly fictional 240-record dataset.",
       "الكود المحدث بيوحّد معرّفات المجموعات ويرفض الأهداف غير الصالحة ويحدد الخيارات لـKNN، وبيصلّح حساب macro-F1 للفئات الأربع. بيانات اللعبة الخام والصفوف الخاصة لسه مستبعدين. جربنا تشغيل الكود كامل من الـTerminal ببيانات تجريبية فيها 240 سجل."
     ],
     "checks": [
-      "11 tests passed, including a complete command-line run on 240 fictional rows. The chart’s historical results on 19,667 game-metadata rows predate the update and were not independently reproduced in this review. They are not real-player scouting results. GitHub Actions passed.",
-      "نجح 11 اختبار، منهم تشغيل الكود كامل من الـTerminal على 240 صف تجريبي. الأرقام القديمة المعروضة في الرسم من تقييم 19,667 صف من بيانات اللعبة قبل التحديث ومش أعِدنا إنتاجها في المراجعة دي. دي مش نتائج تقييم للاعبين حقيقيين. GitHub Actions نجح."
+      "12 tests passed, including a check that prevents overwriting the input file and a command-line run on 240 fictional rows. The chart’s historical results on 19,667 game-metadata rows predate the update and were not independently reproduced in this review. They are not real-player scouting results. GitHub Actions passed.",
+      "نجح 12 اختبار، منها حماية ملف الإدخال من الاستبدال وتشغيل الكود كامل من الـTerminal على 240 صف تجريبي. الأرقام القديمة المعروضة في الرسم من تقييم 19,667 صف من بيانات اللعبة قبل التحديث ومش أعِدنا إنتاجها في المراجعة دي. دي مش نتائج تقييم للاعبين حقيقيين. GitHub Actions نجح."
     ],
     "evaluation": "fifa-holdout-evaluation.svg",
     "github": "https://github.com/Ahmed-Mohamed-610/fifa-player-modeling",
-    "verification": "https://github.com/Ahmed-Mohamed-610/fifa-player-modeling/actions/runs/52359814829"
+    "verification": "https://github.com/Ahmed-Mohamed-610/fifa-player-modeling/actions/runs/52397725406"
   },
   "Emergency Department Optimization in Egypt": {
     "state": [

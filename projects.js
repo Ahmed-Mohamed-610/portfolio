@@ -127,7 +127,7 @@ const projects = [
   {
     "group": 3,
     "tool": "Flutter · Dart · Firebase",
-    "metric": "27 tests",
+    "metric": "28 tests",
     "caption": [
       "Flutter tests · fictional-data web demo",
       "اختبارات Flutter · نسخة ويب ببيانات تجريبية"
