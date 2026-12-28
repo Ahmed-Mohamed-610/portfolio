@@ -3,23 +3,30 @@ const p='./'; const html=fs.readFileSync(p+'index.html','utf8'), app=fs.readFile
 const ctx=vm.createContext({});
 vm.runInContext(fs.readFileSync(p+'projects.js','utf8')+'\n'+fs.readFileSync(p+'release-data.js','utf8')+'\nthis.result={projects,projectReleases}',ctx);
 const {projects,projectReleases}=ctx.result;
-test('eight curated projects with distinct public GitHub sources and authentic visual or test evidence',()=>{
+test('eight genuine projects: seven distinct GitHub sources plus public DEPI team dashboard',()=>{
  assert.equal(projects.length,8);assert.equal(new Set(projects.map(x=>x.name[0])).size,8);
  const links=new Set();
  for(const project of projects){
    const r=projectReleases[project.name[0]];assert.ok(r);assert.equal(r.state.length,2);
-   assert.match(r.github,/^https:\/\/github\.com\/Ahmed-Mohamed-610\/[^/]+$/);
-   links.add(r.github);
+   if (project.name[0]==='Emergency Department Optimization in Egypt'){
+     assert.equal(r.publication,'https://lnkd.in/p/e2RbPT2v');
+     assert.equal(r.dashboard,undefined);assert.equal(r.caseStudy,"https://github.com/Ahmed-Mohamed-610/Smart-Triage-Egypt/tree/main/docs/depi-dashboard");assert.equal(r.dashboardUnavailable,true);assert.match(r.checks[0],/content unavailable/);
+     assert.equal(r.github,undefined);assert.equal(r.demo,undefined);
+     assert.equal(r.gallery.length,5);for(const view of r.gallery)assert.ok(fs.existsSync(p+"assets/"+view.image));assert.ok(project.team);assert.match(project.result[0],/Mohamed Attia, Ahmed Khater, Seif El-Sabaa and Ahmed Shebl/);
+     assert.match(project.result[0],/Abdelrahman Elfarsy/);assert.match(project.result[0],/not presented here as a clinical decision tool/);
+   }else{
+     assert.match(r.github,/^https:\/\/github\.com\/Ahmed-Mohamed-610\/[^/]+$/);
+     links.add(r.github);assert.ok(project.image);
+   }
    assert.equal(project.pendingPublication,undefined);
    if(project.image)assert.ok(fs.existsSync(p+'assets/'+project.image),project.image);
-   else {assert.equal(project.name[0],'AWS face detection workflow');assert.equal(project.noImage,true);assert.ok(fs.existsSync(p+'assets/'+r.testLog));}
  }
- assert.equal(links.size,8);
- const aws=projectReleases['AWS face detection workflow'],fifa=projectReleases['FIFA player model evaluation'];
- assert.equal(aws.github,'https://github.com/Ahmed-Mohamed-610/aws-lambda-face-detection');
+ assert.equal(links.size,7);
+ assert.equal(projectReleases['AWS face detection workflow'],undefined);
+ assert.ok(!projects.some(p=>/AWS face detection|vehicle cost/i.test(p.name[0])));
+ const fifa=projectReleases['FIFA player model evaluation'];
  assert.equal(fifa.github,'https://github.com/Ahmed-Mohamed-610/fifa-player-modeling');
- assert.equal(aws.demo,undefined);assert.equal(fifa.demo,undefined);
- assert.match(fifa.changes[0],/excludes the original game dataset/);
+ assert.equal(fifa.demo,undefined);assert.match(fifa.changes[0],/excludes the original game dataset/);
  assert.match(fifa.changes[0],/not real-player scouting/);
 });
 // All six current local screenshots preserve exact image pixels from browser capture.
@@ -62,12 +69,10 @@ test('download link references the unchanged canonical CV and profile exists',()
  assert.ok(fs.existsSync(p+'assets/profile.jpg'));
 });
 
-test('confirmed training only; coursework not presented as credential',()=>{
- assert.match(app,/Data Analysis Training/);assert.match(app,/AI & Machine Learning Training/);
- assert.match(app,/Alexandria Petroleum Company/);
- assert.match(html,/Business English – Round 4/);assert.match(html,/Expected graduation in 2028/);
- assert.match(html,/CS50 coursework – Scratch project/);assert.match(html,/AWS S3 &amp; Lambda – image-processing lab/);
- assert.doesNotMatch(app+html,/CIB Egypt|CIB Summer|APRC|Amreya Petroleum|AWS Academy Graduate|CS50 Summer Trainee|at least three datasets|five or more dashboards|Data Analysis Intern|El Arish · Remote/);
- assert.match(app,/تدريب تحليل البيانات/);assert.match(app,/تدريب الذكاء الاصطناعي وتعلّم الآلة/);
- assert.match(html,/تطبيق CS50 باستخدام Scratch/);assert.match(html,/مختبر معالجة الصور/);
+test('original experience, credentials and additional coursework restored in both languages',()=>{
+ for(const claim of ['Data Analysis Intern','AI & Machine Learning Trainee','CIB Egypt','CS50 Summer Trainee','Alexandria Petroleum Company','Amreya Petroleum Refining Company','Huawei ICT Academy-Egypt'])assert.ok(app.includes(claim),claim);
+ for(const claim of ['AWS Academy Graduate – Cloud Foundations','Data Analytics – Data Analyst Specialist','Business English – Round 4','Generative AI Program','Summer Training Certificate','Summer Training Completion Certificate','HCIA-AI V4.0 – Certificate of Completion','Web Development Foundations','Introduction to Artificial Intelligence','Database Management & SQL','Expected graduation in 2028'])assert.ok(html.includes(claim),claim);
+ assert.doesNotMatch(app+html,/at least three datasets|five or more dashboards/);
+ for(const claim of ['متدرب تحليل بيانات','متدرب ذكاء اصطناعي وتعلّم آلة','شركة الإسكندرية للبترول','شركة العامرية لتكرير البترول'])assert.ok(app.includes(claim),claim);
+ assert.match(html,/الإنجليزية للأعمال – الدفعة الرابعة/);
 });

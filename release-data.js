@@ -47,13 +47,6 @@ const localChecks = {
 };
 for (const [name,check] of Object.entries(localChecks)) Object.assign(projectReleases[name],check);
 
-projectReleases['AWS face detection workflow']={
-  state:['Published source · 6 local tests passed','المصدر منشور · نجح ٦ اختبارات محلية'],
-  changes:['The local review checks the image annotation workflow while preserving the original S3/Lambda lab design.','تتحقق المراجعة المحلية من معالجة الصور مع الحفاظ على تصميم مختبر S3 وLambda الأصلي.'],
-  checks:['6 isolated local tests passed, including box encoding, invalid inputs, no repeated trigger, oversized image, zero-face PNG and event skipping. No live AWS deployment has been verified and no public demo is claimed.','نجحت ٦ اختبارات محلية معزولة تشمل ترميز المستطيلات والمدخلات الخاطئة ومنع التكرار والصورة كبيرة الحجم وصورة PNG بلا وجوه وتجاهل الحدث غير المطلوب. لم يُتحقق من نشر AWS حي ولا ندّعي وجود عرض عام.'],
-  testLog:'aws-local-tests.txt',
-  github:'https://github.com/Ahmed-Mohamed-610/aws-lambda-face-detection'
-};
 projectReleases['FIFA player model evaluation']={
   state:['Published source · 4 local tests passed','المصدر منشور · نجح ٤ اختبارات محلية'],
   changes:['The corrected split separates validation tuning from final hold-out evaluation. The public code excludes the original game dataset, row-level predictions and coursework report; an authorized dataset is required. This is game-metadata modeling, not real-player scouting or transfer valuation.','يفصل التقسيم المصحح ضبط النماذج على مجموعة التحقق عن التقييم النهائي. لا يتضمن المصدر العام بيانات اللعبة الأصلية أو التنبؤات الفردية أو تقرير المقرر؛ يلزم مصدر بيانات مصرح به. هذه نمذجة لبيانات اللعبة وليست تحليل كشافة أو تقييم انتقالات حقيقية.'],
@@ -69,3 +62,20 @@ Object.assign(projectReleases["Book page enhancement & OCR"],{"historicalImage":
 Object.assign(projectReleases["House price modeling"],{"historicalImage": "ghar-form.jpg", "mobileImage": "ghar-current-mobile.webp", "resultImage": "ghar-current-result.webp"});
 Object.assign(projectReleases["MediTrack"],{"historicalImage": "meditrack-dashboard.png", "mobileImage": "meditrack-current-mobile.webp", "resultImage": "meditrack-current-result.webp"});
 Object.assign(projectReleases["Mail Lab — Email Client"],{"historicalImage": "mail-lab-portfolio.jpg", "mobileImage": "mail-lab-current-mobile.webp"});
+
+
+projectReleases['Emergency Department Optimization in Egypt']={
+ state:['DEPI team dashboard · public source post','لوحة DEPI جماعية · منشور المصدر العام'],
+ changes:['The original team post documents field visits, a constructed workflow dataset and five Power BI report views: Overview, Non-Urgent, Crowding, Critical Cases and Transfers. Smart Triage was a historical prototype alongside the analytics work. This case study is descriptive operational analytics, not patient-facing medical guidance.','يوثق منشور الفريق الأصلي الزيارات الميدانية ومجموعة بيانات صُممت وفق سير العمل وخمس صفحات Power BI: Overview وNon-Urgent وCrowding وCritical Cases وTransfers. كان Smart Triage نموذجًا أوليًا سابقًا بجانب التحليل. تعرض دراسة الحالة تحليلًا تشغيليًا وصفيًا وليس إرشادًا طبيًا للمرضى.'],
+ checks:['Original team post reviewed for project title, five report pages and attribution. The team’s original Power BI share link showed content unavailable at verification, so the five published team screenshots are provided instead. No clinical validation or live diagnostic demo is offered.','تمت مراجعة منشور الفريق الأصلي للتحقق من عنوان المشروع وصفحات التقرير الخمس ونسبة العمل. أظهر رابط مشاركة Power BI الأصلي أن المحتوى غير متاح عند التحقق، لذا تعرض دراسة الحالة اللقطات الخمس التي نشرها الفريق. لا يوجد تحقق سريري أو عرض تشخيصي حي.'],
+ publication:'https://lnkd.in/p/e2RbPT2v',
+ dashboardUnavailable:true,
+ caseStudy:'https://github.com/Ahmed-Mohamed-610/Smart-Triage-Egypt/tree/main/docs/depi-dashboard',
+ gallery:[
+ {image:'depi-overview.jpg',label:['Overview','نظرة عامة']},
+ {image:'depi-non-urgent.jpg',label:['Non-Urgent','الحالات غير الطارئة']},
+ {image:'depi-crowding.jpg',label:['Crowding','الازدحام']},
+ {image:'depi-critical.jpg',label:['Critical Cases','الحالات الحرجة']},
+ {image:'depi-transfers.jpg',label:['Transfers','التحويلات']}
+ ]
+};

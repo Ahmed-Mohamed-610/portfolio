@@ -49,7 +49,7 @@ GitHub Pages regenerates the archive automatically before deployment. For a fres
 The included demos are educational. No private datasets, account tokens, Firebase credentials or unpublished coursework are included. Individual case studies identify original project work, team attribution, portfolio revisions and test limitations. Third-party assets retain their included notices.
 
 
-The portfolio lists confirmed training and coursework in neutral terms; unsupported dates, job titles, numeric achievement claims and credential names are omitted until independently confirmed. This does not change the CV or the previous repository history.
+The original portfolio experience and credential entries were restored at the owner’s request. Unsupported numeric achievement claims are not repeated. The CV and previous repository history remain unchanged.
 
 Local review verification: desktop (1366 × 900) and mobile (390 × 844) Chromium visitor-flow tests passed in English and Arabic against the extracted deployable archive. This verifies the staging build locally; it is not evidence of a completed remote deployment. The browser suite supports an optional PORTFOLIO_ROOT environment variable for testing an extracted archive and PORTFOLIO_SCREENSHOTS_DIR for genuine verification screenshots.
 
@@ -58,15 +58,25 @@ All six existing case-study cards now use actual fresh local browser capture fil
 Fresh screenshots and verification counts document the local review build. Linked source repositories are independent from the local portfolio verification, and deployment state is checked separately. Historical evaluations and current synthetic demos are identified independently; no local test result is presented as proof of a new remote deployment.
 
 
-## Source-only additional projects
+## Additional case studies
 
-Two distinct, publicly available source repositories are now included:
-[AWS S3/Lambda face detection workflow](https://github.com/Ahmed-Mohamed-610/aws-lambda-face-detection)
-and [FIFA player model evaluation](https://github.com/Ahmed-Mohamed-610/fifa-player-modeling).
-The AWS card provides its actual six-test local log, not a fabricated UI screenshot;
-no live AWS deployment or detection-accuracy claim is made. The FIFA card presents
-a chart of tested aggregate game-metadata evaluation results, not actual scouting or
-transfer valuation. The public FIFA source excludes the unverified-license raw data,
-row-level predictions, and original coursework report. Reproduction requires an
-authorized dataset. Neither project advertises a fake live demo. All eight cards link
-to real distinct public source repositories.
+FIFA player modeling has its own public source repository and the aggregate
+game-metadata evaluation chart. Raw data with unverified redistribution rights
+is excluded; this is not scouting or actual player valuation.
+
+Emergency Department Optimization in Egypt is the original DEPI team Power BI
+dashboard project. The [team post](https://lnkd.in/p/e2RbPT2v) verifies attribution
+and report workflow. The gallery links to the team's source post and dashboard
+report, not a clinical diagnostic application. No personal patient data is
+included and no patient-outcome or clinical accuracy claim is made.
+
+Project portfolio links represent distinct work. AWS face detection is removed
+from the featured gallery as requested; the original project repository and
+history are not deleted. The original experience and credential entries have
+been restored as supplied, without adding unsupported numeric achievements.
+
+The five DEPI dashboard screenshots are the published team report images, preserved byte-for-byte from the original public images. They depict a constructed dataset, not real patient records or verified operational outcomes. All seven experience and seven credential entries match the owner’s LinkedIn profile, including the Huawei course completion (not professional HCIA certification). Additional coursework is listed separately.
+
+The original Power BI share link was unavailable at verification; the live dashboard button is replaced with a local, working gallery of all five published team screenshots.
+
+The public DEPI dashboard case study (documentation only) is also available at https://github.com/Ahmed-Mohamed-610/Smart-Triage-Egypt/tree/main/docs/depi-dashboard.

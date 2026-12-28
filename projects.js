@@ -27,18 +27,8 @@ Object.assign(projects.find(p=>p.name[0]==='MediTrack'),{image:'meditrack-dashbo
 const projectOrder=['Hybrid movie recommender','Book page enhancement & OCR','Student performance modeling','MediTrack','House price modeling','Mail Lab — Email Client'];
 projects.sort((a,b)=>projectOrder.indexOf(a.name[0])-projectOrder.indexOf(b.name[0]));
 
-// Additional independently hosted source projects: local results, no live deployment claim.
+// Independently sourced projects; FIFA source is public, and the DEPI dashboard has a public team post.
 projects.push(
- {
-   group:5, groups:[3], tool:'AWS S3 · Lambda · Python · OpenCV', metric:'6 tests',
-   caption:['Local verification only','تحقق محلي فقط'],
-   name:['AWS face detection workflow','مسار اكتشاف الوجوه على AWS'],
-   question:['How can an event-driven workflow annotate an uploaded image?','كيف يمكن لمسار يعتمد على الأحداث تحديد الوجوه في صورة مرفوعة؟'],
-   approach:['Course lab: upload to an input S3 bucket, trigger a Lambda function using OpenCV, draw bounding boxes and save the annotated image in a separate output bucket.','تطبيق مختبري: رفع صورة إلى S3 لتشغيل Lambda باستخدام OpenCV، ثم رسم مستطيلات حول الوجوه وحفظ الناتج في حاوية إخراج مستقلة.'],
-   result:['The current isolated local checks passed 6 tests. The source is public, but this does not verify a deployed AWS environment or a live cloud service.','نجحت ٦ اختبارات محلية معزولة حاليًا. المصدر عام، لكن لا يمثل ذلك تحققًا من بيئة AWS منشورة أو خدمة سحابية حية.'],
-   evidence:['Genuine course lab · local test results · published source','مختبر جامعي فعلي · نتائج اختبار محلي · المصدر منشور'],
-   noImage:true
- },
  {
    group:2, groups:[4], tool:'Python · Machine learning · Model evaluation', image:'fifa-holdout-evaluation.svg', metric:'0.8266 macro-F1',
    caption:['Hold-out classification evaluation','تقييم تصنيف على عينة اختبار'],
@@ -58,3 +48,16 @@ Object.assign(projects.find(p=>p.name[0]==="Book page enhancement & OCR"),{"imag
 Object.assign(projects.find(p=>p.name[0]==="House price modeling"),{"image": "ghar-current.webp", "evidence": ["Actual current local browser · synthetic property model", "لقطة المتصفح المحلية الحالية · نموذج عقاري اصطناعي"], "result": ["The current local browser received an actual backend scenario estimate; the model card shows the historical synthetic evaluation with 1,011 held-out rows, MAE ₹4.37M versus ₹5.41M median baseline and R² 0.133. These synthetic results remain substantial errors and establish no real-market validation.", "استقبل المتصفح المحلي الحالي تقديرًا حقيقيًا من الخادم؛ تعرض بطاقة النموذج التقييم الاصطناعي السابق على ١٬٠١١ صف اختبار، MAE ‏٤٫٣٧ مليون روبية مقابل ٥٫٤١ مليون للمرجع، وR² ‏٠٫١٣٣. تظل الأخطاء كبيرة ولا يوجد تحقق من سوق حقيقي."]});
 Object.assign(projects.find(p=>p.name[0]==="MediTrack"),{"image": "meditrack-current.webp", "metric": "Demo mode", "caption": ["Current browser recheck · compiled edition", "إعادة تحقق بالمتصفح · النسخة المبنية"], "evidence": ["Actual current browser · compiled fictional-data demo", "لقطة المتصفح الحالية · نسخة مبنية ببيانات وهمية"], "result": ["The previously compiled fictional-data demo was opened in the current local browser; the dashboard and fictional drug-label finder were rechecked. The earlier Flutter suite recorded 20 passing tests and the historical Dart public-reference smoke returned 16 labels. Flutter compilation/tests were not rerun due to an unavailable SDK; live Firebase, actual reminders and clinical use are not verified.", "فُتحت نسخة العرض المبنية سابقًا ببيانات وهمية على المتصفح المحلي الحالي؛ أُعيد التحقق من لوحة التحكم والبحث عن الملصقات الوهمية. سجلت اختبارات Flutter السابقة نجاح ٢٠ اختبارًا وأعاد اختبار Dart المرجعي العام السابق ١٦ نتيجة. لم تُعد عملية البناء أو الاختبارات لعدم توفر SDK، ولم يُتحقق من Firebase والتنبيهات الفعلية أو الاستخدام الطبي."]});
 Object.assign(projects.find(p=>p.name[0]==="Mail Lab — Email Client"),{"image": "mail-lab-current.webp", "evidence": ["Actual current local browser · fictional lab messages", "لقطة المتصفح المحلية الحالية · رسائل مختبرية وهمية"], "result": ["Current browser verification shows a local inbox with three fictional sandbox messages; the earlier local SMTP/IMAP send/fetch and four-message screenshot are retained as historical evidence. Current checks use loopback lab accounts only, not a public production email service.", "يعرض التحقق الحالي بالمتصفح صندوقًا محليًا يضم ثلاث رسائل وهمية؛ يظل الإرسال والاستقبال المحلي السابق عبر SMTP وIMAP ولقطة الرسائل الأربع توثيقًا تاريخيًا. تستخدم الاختبارات الحالية حسابات مختبرية محلية فقط وليست خدمة بريد عامة."]});
+
+
+// DEPI team project: authentic operational analytics work, not a clinical product.
+projects.push({
+ group:4, tool:'Power BI · Data analytics · Business intelligence',
+ metric:'5 pages',caption:['Operational dashboard views','صفحات لوحة التحليل التشغيلي'],
+ name:['Emergency Department Optimization in Egypt','تحسين أداء أقسام الطوارئ في مصر'],
+ question:['How can emergency-department workflows and crowding be understood with operational data?','كيف يمكن فهم سير العمل والازدحام في أقسام الطوارئ باستخدام البيانات التشغيلية؟'],
+ approach:['DEPI team project. The team constructed a dataset reflecting the workflow and field visits described in its public post, then used Power BI for descriptive analysis. Views: Overview, Non-Urgent, Crowding, Critical Cases, and Transfers.','مشروع جماعي ضمن مبادرة رواد مصر الرقمية. صمّم الفريق مجموعة بيانات تعكس سير العمل والزيارات الميدانية الموضحة في منشوره العام، واستخدم Power BI للتحليل الوصفي. الصفحات: النظرة العامة والحالات غير الطارئة والازدحام والحالات الحرجة والتحويلات.'],
+ result:['The report explores operational patterns and team recommendations. Smart Triage was a historical team prototype; it is not presented here as a clinical decision tool. No patient outcome improvement, prediction accuracy, or medical advice is claimed. Team: Mohamed Attia, Ahmed Khater, Seif El-Sabaa and Ahmed Shebl; mentor: Abdelrahman Elfarsy.','يستعرض التقرير الأنماط التشغيلية وتوصيات الفريق. كان Smart Triage نموذجًا أوليًا سابقًا للفريق؛ لا يُقدَّم هنا كأداة اتخاذ قرار طبي. لا ندّعي تحسن نتائج المرضى أو دقة تنبؤ أو نصيحة طبية. الفريق: Mohamed Attia وAhmed Khater وSeif El-Sabaa وAhmed Shebl؛ الإشراف: Abdelrahman Elfarsy.'],
+ evidence:['Published team dashboard screenshots · constructed dataset','لقطات منشورة للوحة الفريق · مجموعة بيانات مصممة'],
+ image:'depi-overview.jpg', noImage:false, team:true
+});
